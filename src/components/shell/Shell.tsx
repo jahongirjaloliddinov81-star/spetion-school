@@ -1,0 +1,216 @@
+"use client";
+import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
+import { useEffect, useMemo, useRef, useState, useTransition } from "react";
+import { useTranslations } from "next-intl";
+import { ChevronsLeft, ChevronsRight, LogOut, Menu, Search, X } from "lucide-react";
+import { cn } from "@/lib/cn";
+import type { Role } from "@/lib/types";
+import { Avatar } from "@/components/ui";
+import { navFor, type NavItem } from "./nav";
+import { NotificationBell } from "./NotificationBell";
+import { LanguageSwitcher } from "./LanguageSwitcher";
+import { Logo } from "./Logo";
+import { setSidebarCollapsed, signOut } from "@/app/actions";
+
+interface Props {
+  role: Role; userId: string; fullName: string; collapsed: boolean; unread: number; children: React.ReactNode;
+}
+
+const isActive = (path: string, href: string) => (href === "/portal" ? path === "/portal" : path === href || path.startsWith(href + "/"));
+
+export function Shell({ role, userId, fullName, collapsed: initialCollapsed, unread, children }: Props) {
+  const t = useTranslations();
+  const path = usePathname();
+  const items = useMemo(() => navFor(role), [role]);
+  const [collapsed, setCollapsed] = useState(initialCollapsed);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  useEffect(() => { setMobileOpen(false); }, [path]);
+
+  const toggle = () => {
+    setCollapsed((c) => { void setSidebarCollapsed(!c); return !c; });
+  };
+  const current = items.filter((i) => isActive(path, i.href)).sort((a, b) => b.href.length - a.href.length)[0];
+  const groups: NavItem["group"][] = ["main", "learning", "school", "admin", "account"];
+
+  const nav = (compact: boolean) => (
+    <nav aria-label={t("nav.primary")} className="flex-1 space-y-5 overflow-y-auto px-3 pb-4">
+      {groups.map((g) => {
+        const list = items.filter((i) => i.group === g);
+        if (!list.length) return null;
+        return (
+          <div key={g}>
+            {!compact && <p className="px-3 pb-1.5 text-[0.7rem] font-semibold uppercase tracking-wider text-muted">{t(`nav.group.${g}`)}</p>}
+            <ul className="space-y-0.5">
+              {list.map((i) => {
+                const active = current?.href === i.href;
+                return (
+                  <li key={i.href}>
+                    <Link
+                      href={i.href}
+                      title={compact ? t(`nav.${i.key}`) : undefined}
+                      aria-current={active ? "page" : undefined}
+                      className={cn(
+                        "group flex items-center gap-3 rounded-[10px] px-3 py-2 text-sm font-medium transition-colors",
+                        active ? "bg-primary-soft text-primary" : "text-muted hover:bg-surface-2 hover:text-fg",
+                        compact && "justify-center px-0",
+                      )}
+                    >
+                      <i.icon className="size-[18px] shrink-0" aria-hidden />
+                      {!compact && <span className="truncate">{t(`nav.${i.key}`)}</span>}
+                      {!compact && i.key === "notifications" && unread > 0 && (
+                        <span className="ml-auto rounded-full bg-primary px-1.5 text-[0.7rem] text-on-primary">{unread}</span>
+                      )}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        );
+      })}
+    </nav>
+  );
+
+  return (
+    <div className="flex min-h-dvh">
+      {/* Desktop sidebar */}
+      <aside className={cn("sticky top-0 hidden h-dvh shrink-0 flex-col border-r border-line bg-surface transition-[width] duration-200 lg:flex", collapsed ? "w-[76px]" : "w-64")}>
+        <div className={cn("flex h-16 items-center px-5", collapsed && "justify-center px-0")}>
+          <Link href="/portal"><Logo compact={collapsed} /></Link>
+        </div>
+        {nav(collapsed)}
+        <div className="border-t border-line p-3">
+          <button onClick={toggle} className="flex w-full items-center justify-center gap-2 rounded-[10px] py-2 text-xs text-muted hover:bg-surface-2" aria-label={collapsed ? t("nav.expand") : t("nav.collapse")}>
+            {collapsed ? <ChevronsRight className="size-4" /> : <><ChevronsLeft className="size-4" />{t("nav.collapse")}</>}
+          </button>
+        </div>
+      </aside>
+
+      {/* Mobile drawer */}
+      {mobileOpen && (
+        <div className="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-label={t("nav.primary")}>
+          <div className="absolute inset-0 bg-navy/40 backdrop-blur-sm" onClick={() => setMobileOpen(false)} />
+          <aside className="animate-rise absolute inset-y-0 left-0 flex w-[min(20rem,85vw)] flex-col bg-surface shadow-lift">
+            <div className="flex h-16 items-center justify-between px-5">
+              <Logo />
+              <button onClick={() => setMobileOpen(false)} className="grid size-10 place-items-center rounded-full hover:bg-surface-2" aria-label={t("common.close")}><X className="size-5" /></button>
+            </div>
+            {nav(false)}
+          </aside>
+        </div>
+      )}
+
+      <div className="flex min-w-0 flex-1 flex-col">
+        <header className="glass sticky top-0 z-40 border-b border-line">
+          <div className="flex h-16 items-center gap-3 px-4 sm:px-6">
+            <button onClick={() => setMobileOpen(true)} className="grid size-10 place-items-center rounded-full hover:bg-surface-2 lg:hidden" aria-label={t("nav.open")}><Menu className="size-5" /></button>
+            <nav aria-label={t("nav.breadcrumbs")} className="hidden min-w-0 text-sm md:block">
+              <ol className="flex items-center gap-1.5 text-muted">
+                <li><Link href="/portal" className="hover:text-fg">Spetion</Link></li>
+                {current && current.href !== "/portal" && (<><li aria-hidden>/</li><li className="truncate font-medium text-fg">{t(`nav.${current.key}`)}</li></>)}
+              </ol>
+            </nav>
+            <div className="ml-auto flex items-center gap-1.5 sm:gap-2">
+              <QuickSearch items={items} />
+              <LanguageSwitcher />
+              <NotificationBell userId={userId} initialUnread={unread} />
+              <UserMenu name={fullName} role={role} />
+            </div>
+          </div>
+        </header>
+        <main id="main" className="mx-auto w-full max-w-[1400px] flex-1 px-4 pb-24 pt-6 sm:px-6 lg:pb-10">{children}</main>
+      </div>
+
+      {/* Mobile bottom bar */}
+      <nav aria-label={t("nav.quick")} className="glass fixed inset-x-0 bottom-0 z-40 border-t border-line pb-[env(safe-area-inset-bottom)] lg:hidden">
+        <ul className="grid grid-cols-4">
+          {items.filter((i) => i.group === "main").slice(0, 3).concat(items.filter((i) => i.key === "notifications")).map((i) => (
+            <li key={i.href}>
+              <Link href={i.href} className={cn("flex flex-col items-center gap-0.5 py-2 text-[0.68rem] font-medium", current?.href === i.href ? "text-primary" : "text-muted")}>
+                <i.icon className="size-5" aria-hidden />
+                <span className="max-w-full truncate px-1">{t(`nav.${i.key}`)}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </div>
+  );
+}
+
+function QuickSearch({ items }: { items: NavItem[] }) {
+  const t = useTranslations();
+  const router = useRouter();
+  const [open, setOpen] = useState(false);
+  const [q, setQ] = useState("");
+  const ref = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); setOpen(true); }
+      if (e.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+  useEffect(() => { if (open) setTimeout(() => ref.current?.focus(), 10); else setQ(""); }, [open]);
+  const results = items.filter((i) => t(`nav.${i.key}`).toLowerCase().includes(q.toLowerCase()));
+  return (
+    <>
+      <button onClick={() => setOpen(true)} className="flex h-10 items-center gap-2 rounded-full border border-line bg-surface px-3 text-sm text-muted hover:border-line-strong">
+        <Search className="size-4" aria-hidden /><span className="sr-only xl:hidden">{t("search.open")}</span><span className="hidden xl:inline">{t("search.placeholder")}</span>
+        <kbd className="hidden rounded border border-line px-1.5 text-[0.65rem] xl:inline" aria-hidden>Ctrl K</kbd>
+      </button>
+      {open && (
+        <div className="fixed inset-0 z-50 grid place-items-start bg-navy/30 px-4 pt-[12vh] backdrop-blur-sm" onClick={() => setOpen(false)} role="dialog" aria-modal="true" aria-label={t("search.open")}>
+          <div className="card animate-rise mx-auto w-full max-w-lg !p-2 shadow-lift" onClick={(e) => e.stopPropagation()}>
+            <div className="flex items-center gap-2 border-b border-line px-2 pb-2">
+              <Search className="size-4 text-muted" />
+              <input ref={ref} value={q} onChange={(e) => setQ(e.target.value)} placeholder={t("search.placeholder")}
+                className="h-10 flex-1 bg-transparent text-sm outline-none" aria-label={t("search.placeholder")}
+                onKeyDown={(e) => { if (e.key === "Enter" && results[0]) { router.push(results[0].href); setOpen(false); } }} />
+            </div>
+            <ul className="max-h-80 overflow-y-auto py-1">
+              {results.map((i) => (
+                <li key={i.href}>
+                  <Link href={i.href} onClick={() => setOpen(false)} className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm hover:bg-surface-2">
+                    <i.icon className="size-4 text-primary" />{t(`nav.${i.key}`)}
+                  </Link>
+                </li>
+              ))}
+              {results.length === 0 && <li className="px-3 py-6 text-center text-sm text-muted">{t("search.none")}</li>}
+            </ul>
+          </div>
+        </div>
+      )}
+    </>
+  );
+}
+
+function UserMenu({ name, role }: { name: string; role: Role }) {
+  const t = useTranslations();
+  const [open, setOpen] = useState(false);
+  const [pending, start] = useTransition();
+  return (
+    <div className="relative">
+      <button onClick={() => setOpen((o) => !o)} className="flex items-center gap-2 rounded-full p-0.5 pr-2 hover:bg-surface-2" aria-haspopup="menu" aria-expanded={open}>
+        <Avatar name={name} />
+        <span className="hidden text-left leading-tight md:block">
+          <span className="block max-w-36 truncate text-sm font-medium">{name}</span>
+          <span className="block text-xs text-muted">{t(`roles.${role}`)}</span>
+        </span>
+      </button>
+      {open && (
+        <>
+          <div className="fixed inset-0 z-40" onClick={() => setOpen(false)} />
+          <div role="menu" className="card animate-rise absolute right-0 z-50 mt-2 w-56 !p-1.5 shadow-lift">
+            <Link role="menuitem" href="/portal/settings" onClick={() => setOpen(false)} className="block rounded-lg px-3 py-2 text-sm hover:bg-surface-2">{t("nav.settings")}</Link>
+            <button role="menuitem" disabled={pending} onClick={() => start(() => signOut())} className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm text-danger-ink hover:bg-danger-soft">
+              <LogOut className="size-4" />{t("auth.signOut")}
+            </button>
+          </div>
+        </>
+      )}
+    </div>
+  );
+}
