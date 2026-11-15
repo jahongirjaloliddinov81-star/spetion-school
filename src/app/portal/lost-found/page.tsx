@@ -8,6 +8,8 @@ import { requireSession } from "@/lib/session";
 import { createClient } from "@/lib/supabase/server";
 import { cn } from "@/lib/cn";
 
+import { isStaticMedia, staticMediaUrl } from "@/lib/media";
+
 export const metadata = { title: "Lost & found" };
 
 async function report(form: FormData) {
@@ -35,11 +37,11 @@ export default async function LostFound({ searchParams }: { searchParams: Promis
   const s = await requireSession();
   const staff = ["director", "admin", "teacher"].includes(s.profile.role);
   const kind = sp.kind === "lost" || sp.kind === "found" ? sp.kind : undefined;
-  let q = s.supabase.from("lost_found_items").select("id, kind, title, description, location, occurred_on, status, reported_by").order("created_at", { ascending: false }).limit(100);
+  let q = s.supabase.from("lost_found_items").select("id, kind, title, description, location, occurred_on, image_path, status, reported_by").order("created_at", { ascending: false }).limit(100);
   if (kind) q = q.eq("kind", kind);
   if (!sp.all) q = q.neq("status", "returned");
   const { data } = await q;
-  const items = (data ?? []) as { id: string; kind: string; title: string; description: string; location: string | null; occurred_on: string; status: string; reported_by: string }[];
+  const items = (data ?? []) as { id: string; kind: string; title: string; description: string; location: string | null; occurred_on: string; image_path: string | null; status: string; reported_by: string }[];
   return (
     <div>
       <PageHeader title={t("nav.lostFound")} subtitle={t("lostFound.subtitle")} />
@@ -52,6 +54,10 @@ export default async function LostFound({ searchParams }: { searchParams: Promis
           {items.length === 0 ? <EmptyState icon={PackageSearch} title={t("lostFound.empty")} /> : (
             <ul className="grid gap-3 md:grid-cols-2">{items.map((i) => (
               <li key={i.id}><Card className="h-full">
+                {isStaticMedia(i.image_path) && (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={staticMediaUrl(i.image_path)} alt="" width={400} height={260} loading="lazy" className="-mx-[var(--card-pad)] -mt-[var(--card-pad)] mb-3 aspect-[40/26] w-[calc(100%+2*var(--card-pad))] max-w-none rounded-t-[var(--radius)] object-cover" />
+                )}
                 <div className="flex items-start justify-between gap-2"><Badge tone={i.kind === "lost" ? "warning" : "success"}>{t(`lostFound.${i.kind}`)}</Badge><Badge>{t(`lostFound.status.${i.status}`)}</Badge></div>
                 <p className="mt-2 font-semibold">{i.title}</p>
                 {i.description && <p className="text-sm text-muted">{i.description}</p>}

@@ -2,10 +2,11 @@ import { getLocale, getTranslations } from "next-intl/server";
 import Link from "next/link";
 import { BookMarked, BookOpen, Bookmark, BookmarkCheck, ExternalLink, FileDown, Library, Search, Trash2 } from "lucide-react";
 import { Badge, Card, CardHeader, EmptyState, PageHeader } from "@/components/ui";
-import { className, pick } from "@/lib/format";
+import { className, fmtDate, pick } from "@/lib/format";
 import { getStudentClass, getSubjects } from "@/lib/queries";
 import { requireSession } from "@/lib/session";
 import { cn } from "@/lib/cn";
+import { isStaticMedia, staticMediaUrl } from "@/lib/media";
 import { AddResource } from "./AddResource";
 import { removeResource, toggleBookmark } from "./actions";
 import { Progress } from "./Progress";
@@ -21,7 +22,7 @@ export default async function LibraryPage({ searchParams }: { searchParams: Prom
   const myClass = s.profile.role === "student" ? await getStudentClass(s.supabase, s.profile.id) : null;
   const grade = sp.grade === "all" ? null : Number(sp.grade ?? myClass?.grade ?? 0) || null;
   const subjects = await getSubjects(s.supabase);
-  let q = s.supabase.from("library_items").select("id, title, author, description, kind, grade, subject_id, locale, url, storage_path, class_id, created_by").order("grade").order("title").limit(200);
+  let q = s.supabase.from("library_items").select("id, title, author, description, kind, grade, subject_id, locale, url, storage_path, cover_path, class_id, created_by, created_at").order("grade").order("title").limit(200);
   if (grade) q = q.or(`grade.eq.${grade},grade.is.null`);
   if (sp.subject) q = q.eq("subject_id", sp.subject);
   if (sp.kind) q = q.eq("kind", sp.kind);
@@ -36,9 +37,10 @@ export default async function LibraryPage({ searchParams }: { searchParams: Prom
   const shelf = sp.shelf === "1";
   if (shelf) q = q.in("id", marked.size ? [...marked] : ["00000000-0000-0000-0000-000000000000"]);
   const { data } = await q;
-  const items = (data ?? []) as { id: string; title: string; author: string | null; description: string; kind: string; grade: number | null; subject_id: string | null; locale: string | null; url: string | null; storage_path: string | null; class_id: string | null; created_by: string }[];
+  const items = (data ?? []) as { id: string; title: string; author: string | null; description: string; kind: string; grade: number | null; subject_id: string | null; locale: string | null; url: string | null; storage_path: string | null; cover_path: string | null; class_id: string | null; created_by: string; created_at: string }[];
   const links = new Map<string, string>();
-  await Promise.all(items.filter((i) => i.storage_path).map(async (i) => { const { data: u } = await s.supabase.storage.from("library-books").createSignedUrl(i.storage_path!, 900); if (u) links.set(i.id, u.signedUrl); }));
+  items.forEach((i) => { if (isStaticMedia(i.storage_path)) links.set(i.id, staticMediaUrl(i.storage_path)); });
+  await Promise.all(items.filter((i) => i.storage_path && !isStaticMedia(i.storage_path)).map(async (i) => { const { data: u } = await s.supabase.storage.from("library-books").createSignedUrl(i.storage_path!, 900); if (u) links.set(i.id, u.signedUrl); }));
   const subjectBy = new Map(subjects.map((x) => [x.id, x]));
   let classes: { id: string; label: string }[] = [];
   if (staff) {
@@ -77,11 +79,15 @@ export default async function LibraryPage({ searchParams }: { searchParams: Prom
             <ul className="grid gap-3 md:grid-cols-2">
               {items.map((i) => (
                 <li key={i.id}><Card className="flex h-full gap-3">
-                  <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-primary-soft text-primary"><BookOpen className="size-5" /></span>
+                  {isStaticMedia(i.cover_path)
+                    // eslint-disable-next-line @next/next/no-img-element
+                    ? <img src={staticMediaUrl(i.cover_path)} alt="" width={96} height={62} loading="lazy" className="h-[62px] w-24 shrink-0 rounded-lg border border-line object-cover" />
+                    : <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-primary-soft text-primary"><BookOpen className="size-5" /></span>}
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap gap-1"><Badge>{t(`library.kind.${i.kind}`)}</Badge>{i.grade && <Badge tone="primary">{t("notes.gradeN", { n: i.grade })}</Badge>}{i.subject_id && <Badge>{pick(subjectBy.get(i.subject_id)?.name, locale)}</Badge>}</div>
                     <p className="mt-1.5 font-semibold">{i.title}</p>
                     {i.author && <p className="text-xs text-muted">{i.author}</p>}
+                    <p className="text-xs text-muted">{t("library.published")}: {fmtDate(i.created_at, locale)}</p>
                     {i.description && <p className="mt-1 text-sm text-muted">{i.description}</p>}
                     <div className="mt-2 flex flex-wrap items-center gap-3 text-sm">
                       <form action={toggleBookmark.bind(null, "item", i.id)}><button className={cn("inline-flex items-center gap-1 text-sm", marked.has(i.id) ? "text-primary" : "text-muted hover:text-primary")} aria-pressed={marked.has(i.id)}>{marked.has(i.id) ? <BookmarkCheck className="size-4" /> : <Bookmark className="size-4" />}{marked.has(i.id) ? t("library.saved") : t("library.save")}</button></form>
