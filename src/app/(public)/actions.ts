@@ -1,6 +1,7 @@
 "use server";
 import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
+import { createAdminClient } from "@/lib/supabase/admin";
 import { visitorKey } from "@/lib/rate-limit";
 
 export type ContactState = { ok?: boolean; error?: boolean; rate?: boolean };
@@ -16,7 +17,8 @@ export async function sendContactMessage(_: ContactState, form: FormData): Promi
   if (!parsed.success) return { error: true };
   const supabase = await createClient();
   // At most 5 messages per visitor per hour (plus a global limit enforced by the database).
-  const { data: allowed } = await supabase.rpc("check_rate_limit", { p_key: await visitorKey(), p_max: 5, p_window: 3600 });
+  // The per-visitor check runs with the server-only key; visitors cannot call it directly.
+  const { data: allowed } = await createAdminClient().rpc("check_rate_limit", { p_key: await visitorKey(), p_max: 5, p_window: 3600 });
   if (allowed === false) return { error: true, rate: true };
   const { error } = await supabase.from("contact_messages").insert(parsed.data);
   if (error?.code === "P0429") return { error: true, rate: true };

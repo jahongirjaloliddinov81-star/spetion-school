@@ -468,8 +468,16 @@ do $$ declare v_item uuid; v_draft uuid; v_doc uuid; i int; v_ok boolean; begin
     raise exception 'FAIL: 11 tickets allowed';
   exception when sqlstate 'P0429' then perform tests.check(true, 'help-centre requests are rate limited (10 per hour)'); end;
   perform tests.login(null);
+  begin
+    perform check_rate_limit('0123456789abcdef0123', 3, 60);
+    raise exception 'FAIL: visitors can call check_rate_limit';
+  exception when insufficient_privilege then perform tests.check(true, 'visitors cannot call the rate-limit check directly'); end;
+  perform set_config('role', 'service_role', true);
   select bool_and(check_rate_limit('0123456789abcdef0123', 3, 60)) into v_ok from generate_series(1, 3);
-  perform tests.check(v_ok and not check_rate_limit('0123456789abcdef0123', 3, 60), 'per-visitor limit blocks the 4th request');
+  v_ok := v_ok and not check_rate_limit('0123456789abcdef0123', 3, 60);
+  perform set_config('role', 'postgres', true);
+  perform tests.check(v_ok, 'per-visitor limit blocks the 4th request (server only)');
+  perform tests.login(null);
 
   -- error log
   insert into error_events (source, message, path) values ('client', 'TypeError: x is undefined', '/portal');
