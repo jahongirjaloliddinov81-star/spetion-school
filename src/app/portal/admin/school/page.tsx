@@ -1,11 +1,12 @@
 import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Badge, Button, Card, CardHeader, Input, PageHeader, Select } from "@/components/ui";
-import { className, fmtDate } from "@/lib/format";
+import { className, fmtDate, pick } from "@/lib/format";
 import { requireSession } from "@/lib/session";
 import { cn } from "@/lib/cn";
 import type { L10n } from "@/lib/types";
 import { DeleteClassButton } from "../logins/DeleteButtons";
+import { DeleteButton } from "@/components/ui/DeleteButton";
 import { addClass, addTerm, addYear, saveBells, saveSettings, saveSubject, setCurrentYear, setSupervisor } from "./actions";
 
 export const metadata = { title: "School setup" };
@@ -29,8 +30,9 @@ export default async function SchoolSetup({ searchParams }: { searchParams: Prom
         {years.map((y) => (
           <Card key={y.id}>
             <div className="flex flex-wrap items-center gap-2"><p className="font-semibold">{y.name}</p><span className="text-sm text-muted">{fmtDate(y.starts_on, locale)} – {fmtDate(y.ends_on, locale)}</span>
-              {y.is_current ? <Badge tone="success">{t("setup.current")}</Badge> : <form action={setCurrentYear.bind(null, y.id)} className="ml-auto"><Button size="sm" variant="secondary">{t("setup.makeCurrent")}</Button></form>}</div>
-            <ul className="mt-2 flex flex-wrap gap-2 text-sm">{y.academic_terms.sort((a, b) => a.starts_on.localeCompare(b.starts_on)).map((tm) => <li key={tm.id}><Badge>{tm.name}: {fmtDate(tm.starts_on, locale)} – {fmtDate(tm.ends_on, locale)}</Badge></li>)}</ul>
+              {y.is_current ? <Badge tone="success">{t("setup.current")}</Badge> : <form action={setCurrentYear.bind(null, y.id)} className="ml-auto"><Button size="sm" variant="secondary">{t("setup.makeCurrent")}</Button></form>}
+              <DeleteButton kind="year" id={y.id} name={y.name} warning={t("deleting.warn.year")} confirmWord={y.name} className={y.is_current ? "ml-auto" : undefined} /></div>
+            <ul className="mt-2 flex flex-wrap gap-2 text-sm">{y.academic_terms.sort((a, b) => a.starts_on.localeCompare(b.starts_on)).map((tm) => <li key={tm.id} className="flex items-center gap-0.5"><Badge>{tm.name}: {fmtDate(tm.starts_on, locale)} – {fmtDate(tm.ends_on, locale)}</Badge><DeleteButton kind="term" id={tm.id} name={tm.name} /></li>)}</ul>
             <form action={addTerm} className="mt-3 flex flex-wrap gap-2"><input type="hidden" name="yearId" value={y.id} />
               <Input name="name" placeholder={t("setup.termName")} required className="w-32" aria-label={t("setup.termName")} />
               <Input name="starts" type="date" required className="w-40" aria-label={t("setup.starts")} /><Input name="ends" type="date" required className="w-40" aria-label={t("setup.ends")} />
@@ -47,7 +49,7 @@ export default async function SchoolSetup({ searchParams }: { searchParams: Prom
     const { data } = await s.supabase.from("subjects").select("id, code, name, color, is_active").order("code");
     const subs = (data ?? []) as { id: string; code: string; name: L10n; color: string; is_active: boolean }[];
     const row = (x?: (typeof subs)[number]) => (
-      <form key={x?.id ?? "new"} action={saveSubject} className="grid items-center gap-2 border-b border-line py-2 sm:grid-cols-[7rem_1fr_1fr_1fr_3rem_5rem_auto]">
+      <form key={x?.id ?? "new"} action={saveSubject} className="grid items-center gap-2 border-b border-line py-2 sm:grid-cols-[7rem_1fr_1fr_1fr_3rem_5rem_auto_2rem]">
         <input type="hidden" name="id" value={x?.id ?? ""} />
         <Input name="code" defaultValue={x?.code} placeholder="code" required aria-label={t("setup.code")} />
         <Input name="uz" defaultValue={x?.name.uz} placeholder="O‘zbekcha" required aria-label="uz" />
@@ -56,6 +58,7 @@ export default async function SchoolSetup({ searchParams }: { searchParams: Prom
         <input name="color" type="color" defaultValue={x?.color ?? "#EF233C"} className="h-10 w-12 rounded border border-line" aria-label={t("setup.color")} />
         <label className="flex items-center gap-1 text-xs"><input type="checkbox" name="active" defaultChecked={x?.is_active ?? true} />{t("setup.active")}</label>
         <Button size="sm" variant={x ? "secondary" : "primary"}>{x ? t("common.save") : t("setup.add")}</Button>
+        {x ? <DeleteButton kind="subject" id={x.id} name={pick(x.name, locale)} warning={t("deleting.warn.subject")} /> : <span />}
       </form>
     );
     body = <Card>{subs.map((x) => row(x))}{row()}</Card>;
@@ -102,7 +105,8 @@ export default async function SchoolSetup({ searchParams }: { searchParams: Prom
       {Array.from({ length: 8 }, (_, i) => i + 1).map((p) => (
         <div key={p} className="flex items-center gap-2"><span className="w-20 text-sm font-medium">{t("timetable.period", { n: p })}</span>
           <Input name={`s${p}`} type="time" defaultValue={by.get(p)?.starts_at.slice(0, 5)} className="w-32" aria-label={`${p} start`} /><span>–</span>
-          <Input name={`e${p}`} type="time" defaultValue={by.get(p)?.ends_at.slice(0, 5)} className="w-32" aria-label={`${p} end`} /></div>
+          <Input name={`e${p}`} type="time" defaultValue={by.get(p)?.ends_at.slice(0, 5)} className="w-32" aria-label={`${p} end`} />
+          {by.has(p) && <DeleteButton kind="bell" id={p} name={t("timetable.period", { n: p })} warning={t("deleting.warn.bell")} />}</div>
       ))}
       <Button>{t("common.save")}</Button><p className="text-xs text-muted">{t("setup.bellsHint")}</p></form></Card>;
   }

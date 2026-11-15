@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { DeleteButton } from "@/components/ui/DeleteButton";
 import { getLocale, getTranslations } from "next-intl/server";
 import { BellOff, Bell, CalendarClock, CalendarDays, FileQuestion, MessagesSquare, ClipboardList, GraduationCap, LifeBuoy, Megaphone, UserCheck } from "lucide-react";
 import { Button, Card, EmptyState, PageHeader } from "@/components/ui";
@@ -36,8 +37,8 @@ export default async function NotificationsPage() {
             {rows.map((n) => {
               const Icon = icons[n.kind] ?? Bell;
               return (
-                <li key={n.id}>
-                  <Link href={`/portal/notifications/open/${n.id}`} prefetch={false} className={cn("flex items-start gap-3 px-4 py-3 hover:bg-surface-2", !n.read_at && "bg-primary-soft/40")}>
+                <li key={n.id} className={cn("flex items-center gap-1 pr-3", !n.read_at && "bg-primary-soft/40")}>
+                  <Link href={`/portal/notifications/open/${n.id}`} prefetch={false} className="flex min-w-0 flex-1 items-start gap-3 px-4 py-3 hover:bg-surface-2">
                     <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-primary-soft text-primary"><Icon className="size-4" /></span>
                     <span className="min-w-0 flex-1">
                       <span className="block text-sm font-medium">{n.title}</span>
@@ -46,6 +47,7 @@ export default async function NotificationsPage() {
                     </span>
                     {!n.read_at && <span className="mt-2 size-2 rounded-full bg-primary" aria-label={t("notifications.new")} />}
                   </Link>
+                  <DeleteButton kind="notification" id={n.id} name={n.title} />
                 </li>
               );
             })}

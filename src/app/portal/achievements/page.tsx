@@ -1,4 +1,5 @@
 import { getLocale, getTranslations } from "next-intl/server";
+import { DeleteButton } from "@/components/ui/DeleteButton";
 import * as Icons from "lucide-react";
 import { Award } from "lucide-react";
 import { Card, EmptyState, PageHeader } from "@/components/ui";
@@ -30,7 +31,8 @@ export default async function AchievementsPage({ searchParams }: { searchParams:
       <div className="grid gap-4 lg:grid-cols-[1fr_22rem]">
         <div><PageHeader title={t("nav.achievements")} subtitle={t("achievements.staffSubtitle")} />
           <Card className="!p-0"><ul className="divide-y divide-line">{((recent ?? []) as unknown as { id: string; awarded_on: string; student: { full_name: string }; achievement: { name: L10n } }[]).map((r) => (
-            <li key={r.id} className="row-y flex items-center gap-3 px-4"><Award className="size-4 text-primary" /><span className="flex-1 text-sm"><b>{r.student.full_name}</b> · {pick(r.achievement.name, locale)}</span><span className="text-xs text-muted">{fmtDate(r.awarded_on, locale)}</span><a href={`/portal/achievements/${r.id}/certificate`} className="text-xs text-primary hover:underline">{t("achievements.certificate")}</a></li>
+            <li key={r.id} className="row-y flex items-center gap-3 px-4"><Award className="size-4 text-primary" /><span className="flex-1 text-sm"><b>{r.student.full_name}</b> · {pick(r.achievement.name, locale)}</span><span className="text-xs text-muted">{fmtDate(r.awarded_on, locale)}</span><a href={`/portal/achievements/${r.id}/certificate`} className="text-xs text-primary hover:underline">{t("achievements.certificate")}</a>
+              <DeleteButton kind="award" id={r.id} name={`${pick(r.achievement.name, locale)} · ${r.student.full_name}`} /></li>
           ))}</ul>{!(recent ?? []).length && <p className="p-4 text-sm text-muted">{t("achievements.noneAwarded")}</p>}</Card></div>
         <Card className="h-fit">{students.length ? <><CardHeader title={t("achievements.awardTitle")} /><AwardForm students={students.map((x) => ({ id: x.id, label: x.full_name }))} achievements={((ach ?? []) as { id: string; name: L10n }[]).map((a) => ({ id: a.id, label: pick(a.name, locale) }))} /></>
           : <p className="text-sm text-muted">{t("achievements.onlySupervisors")}</p>}</Card>

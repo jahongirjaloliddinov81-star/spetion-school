@@ -1,4 +1,5 @@
 import { getLocale, getTranslations } from "next-intl/server";
+import { DeleteButton } from "@/components/ui/DeleteButton";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { PackageSearch } from "lucide-react";
@@ -58,7 +59,7 @@ export default async function LostFound({ searchParams }: { searchParams: Promis
                   // eslint-disable-next-line @next/next/no-img-element
                   <img src={staticMediaUrl(i.image_path)} alt="" width={400} height={260} loading="lazy" className="-mx-[var(--card-pad)] -mt-[var(--card-pad)] mb-3 aspect-[40/26] w-[calc(100%+2*var(--card-pad))] max-w-none rounded-t-[var(--radius)] object-cover" />
                 )}
-                <div className="flex items-start justify-between gap-2"><Badge tone={i.kind === "lost" ? "warning" : "success"}>{t(`lostFound.${i.kind}`)}</Badge><Badge>{t(`lostFound.status.${i.status}`)}</Badge></div>
+                <div className="flex items-start justify-between gap-2"><Badge tone={i.kind === "lost" ? "warning" : "success"}>{t(`lostFound.${i.kind}`)}</Badge><div className="flex items-center gap-1"><Badge>{t(`lostFound.status.${i.status}`)}</Badge>{(i.reported_by === s.profile.id || staff) && <DeleteButton kind="lostFound" id={i.id} name={i.title} />}</div></div>
                 <p className="mt-2 font-semibold">{i.title}</p>
                 {i.description && <p className="text-sm text-muted">{i.description}</p>}
                 <p className="mt-2 text-xs text-muted">{[i.location, fmtDate(i.occurred_on, locale)].filter(Boolean).join(" · ")}</p>

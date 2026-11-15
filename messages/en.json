@@ -1399,7 +1399,9 @@
     "assignments": "Teachers of {klass}",
     "assignmentsHint": "Teachers listed here can enter marks and homework for the subject in this class. Lessons in the timetable add them automatically.",
     "remove": "Remove",
-    "addAssignment": "Add teacher"
+    "addAssignment": "Add teacher",
+    "removeLesson": "Remove lesson",
+    "removeHint": "Removed lessons disappear when you press Save."
   },
   "whiteboard": {
     "teacherSubtitle": "Draw and write during lessons; save and share boards with your class.",
@@ -1843,6 +1845,26 @@
       "inUse": "This account has school records (marks, lessons or homework). Disable it instead.",
       "confirm": "The class name you typed does not match.",
       "generic": "Could not delete. Please try again."
+    },
+    "delete": "Delete",
+    "deleteItem": "Delete “{name}”",
+    "itemText": "Delete “{name}”? This cannot be undone.",
+    "itemError": {
+      "notAllowed": "You are not allowed to delete this.",
+      "inUse": "This is still used elsewhere (for example in lessons, marks or homework), so it cannot be deleted. Turn it off or remove those first.",
+      "generic": "Could not delete. Please try again."
+    },
+    "warn": {
+      "year": "Its terms are deleted too. A year that still has classes cannot be deleted.",
+      "subject": "Its topics and teacher assignments are deleted too. If it is used in the timetable, marks, homework or exams it cannot be deleted — untick “Active” instead.",
+      "assignment": "All student submissions, files and scores for this homework are deleted too.",
+      "exam": "All questions, student attempts and answers are deleted too.",
+      "assessment": "All marks students received for this work are deleted too.",
+      "slot": "Bookings for this time are cancelled and deleted too.",
+      "whiteboard": "All saved versions and notes of this board are deleted too.",
+      "event": "Its participant list is deleted too.",
+      "achievement": "Badges already given to students must be removed first.",
+      "bell": "If lessons in the timetable use this period, it cannot be deleted."
     }
   }
 }

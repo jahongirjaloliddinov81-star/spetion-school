@@ -2,24 +2,10 @@
 import { useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { Loader2, Trash2, X } from "lucide-react";
+import { Loader2, Trash2 } from "lucide-react";
 import { Alert, Button, Input } from "@/components/ui";
+import { DeleteDialog as Dialog } from "@/components/ui/DeleteButton";
 import { deleteAccount, deleteClass, type DeleteResult } from "./actions";
-
-function Dialog({ open, onClose, title, children }: { open: boolean; onClose: () => void; title: string; children: React.ReactNode }) {
-  if (!open) return null;
-  return (
-    <div className="fixed inset-0 z-[70] grid place-items-center bg-black/70 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-label={title} onClick={onClose}>
-      <div className="card animate-rise w-full max-w-md !p-6 shadow-lift" onClick={(e) => e.stopPropagation()}>
-        <div className="mb-3 flex items-start justify-between gap-3">
-          <h2 className="flex items-center gap-2 text-lg font-semibold"><Trash2 className="size-5 text-danger-ink" />{title}</h2>
-          <button type="button" onClick={onClose} className="grid size-8 place-items-center rounded-full hover:bg-white/5" aria-label="×"><X className="size-4" /></button>
-        </div>
-        {children}
-      </div>
-    </div>
-  );
-}
 
 /** Delete one account after confirmation. */
 export function DeleteAccountButton({ userId, name, compact = false }: { userId: string; name: string; compact?: boolean }) {

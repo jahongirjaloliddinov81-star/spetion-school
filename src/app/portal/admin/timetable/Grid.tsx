@@ -1,7 +1,7 @@
 "use client";
 import { useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
-import { Loader2, Save } from "lucide-react";
+import { Loader2, Save, Trash2 } from "lucide-react";
 import { Alert, Button } from "@/components/ui";
 import { cn } from "@/lib/cn";
 import { saveTimetable, type TTResult } from "./actions";
@@ -30,7 +30,11 @@ export function Grid({ classId, periods, days, initial, subjects, teachers }: {
                 const k = `${d.n}:${p.period}`; const c = cells[k] ?? { subjectId: "", teacherId: "", room: "" };
                 return (
                   <td key={k} className={cn("space-y-1 border-l border-line p-1.5", conflicts.has(k) && "bg-danger-soft")}>
-                    <select className={sel} value={c.subjectId} onChange={(e) => set(k, { subjectId: e.target.value })} aria-label={`${d.label} ${p.period} ${t("subject")}`}><option value="">—</option>{subjects.map((x) => <option key={x.id} value={x.id}>{x.label}</option>)}</select>
+                    <div className="flex gap-1">
+                      <select className={sel} value={c.subjectId} onChange={(e) => set(k, { subjectId: e.target.value })} aria-label={`${d.label} ${p.period} ${t("subject")}`}><option value="">—</option>{subjects.map((x) => <option key={x.id} value={x.id}>{x.label}</option>)}</select>
+                      {c.subjectId && <button type="button" onClick={() => set(k, { subjectId: "", teacherId: "", room: "" })} title={t("removeLesson")} aria-label={`${t("removeLesson")}: ${d.label} ${p.period}`}
+                        className="grid size-8 shrink-0 place-items-center rounded-md text-muted hover:bg-danger-soft hover:text-danger-ink"><Trash2 className="size-3.5" /></button>}
+                    </div>
                     {c.subjectId && <>
                       <select className={sel} value={c.teacherId} onChange={(e) => set(k, { teacherId: e.target.value })} aria-label={`${d.label} ${p.period} ${t("teacher")}`}><option value="">{t("chooseTeacher")}</option>{teachers.map((x) => <option key={x.id} value={x.id}>{x.label}</option>)}</select>
                       <input className={sel} value={c.room} maxLength={20} placeholder={t("room")} onChange={(e) => set(k, { room: e.target.value })} aria-label={`${d.label} ${p.period} ${t("room")}`} />
@@ -50,7 +54,7 @@ export function Grid({ classId, periods, days, initial, subjects, teachers }: {
           const list = days.flatMap((d) => periods.map((p) => { const c = cells[`${d.n}:${p.period}`] ?? { subjectId: "", teacherId: "", room: "" }; return { weekday: d.n, period: p.period, ...c }; }));
           setRes(await saveTimetable(classId, list));
         })}>{pending ? <Loader2 className="size-4 animate-spin" /> : <Save className="size-4" />}{t("save")}</Button>
-        <span className="text-xs text-muted">{t("historyNote")}</span>
+        <span className="text-xs text-muted">{t("removeHint")} {t("historyNote")}</span>
       </div>
     </div>
   );

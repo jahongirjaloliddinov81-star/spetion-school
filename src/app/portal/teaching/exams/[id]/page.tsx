@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { DeleteButton } from "@/components/ui/DeleteButton";
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Badge, Card, CardHeader, PageHeader } from "@/components/ui";
@@ -96,7 +97,7 @@ export default async function TeacherExam({ params, searchParams }: { params: Pr
   return (
     <div>
       <PageHeader title={e.title} subtitle={`${className(e.klass)} · ${pick(e.subject.name, locale)} · ${fmtDateTime(e.opens_at, locale)} – ${fmtDateTime(e.closes_at, locale)}`}
-        actions={<><Badge tone={e.status === "draft" ? "neutral" : "success"}>{t(`exams.state.${e.status === "draft" ? "draft" : e.status === "published" ? "open" : "results"}`)}</Badge>{e.is_practice && <Badge>{t("exams.practice")}</Badge>}</>} />
+        actions={<><Badge tone={e.status === "draft" ? "neutral" : "success"}>{t(`exams.state.${e.status === "draft" ? "draft" : e.status === "published" ? "open" : "results"}`)}</Badge>{e.is_practice && <Badge>{t("exams.practice")}</Badge>}<DeleteButton kind="exam" id={e.id} name={e.title} warning={t("deleting.warn.exam")} look="pill" redirectTo="/portal/exams" /></>} />
       <div className="mb-4 flex flex-wrap items-center gap-3">
         <nav className="flex gap-1 rounded-xl bg-surface-2 p-1" aria-label={t("examBuilder.tabs")}>
           {(["questions", "results"] as const).map((x) => <Link key={x} href={`?tab=${x}`} className={cn("rounded-lg px-4 py-1.5 text-sm font-medium", tab === x ? "bg-surface shadow-sm" : "text-muted")}>{t(`examBuilder.tab.${x}`)}</Link>)}

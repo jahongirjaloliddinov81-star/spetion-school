@@ -4,6 +4,7 @@ import { useTranslations } from "next-intl";
 import { AlertTriangle, Check, Loader2, Save } from "lucide-react";
 import { Alert, Button } from "@/components/ui";
 import { cn } from "@/lib/cn";
+import { DeleteButton } from "@/components/ui/DeleteButton";
 import { saveGrades } from "../actions";
 
 interface Assessment { id: string; title: string; kind: string; held_on: string; max_score: number; label: string }
@@ -12,6 +13,7 @@ interface Student { id: string; full_name: string }
 /** Spreadsheet-style marking. Edits are kept locally and saved per assessment in one transaction. */
 export function GradeGrid({ students, assessments, initial }: { students: Student[]; assessments: Assessment[]; initial: Record<string, number> }) {
   const t = useTranslations("gradebook");
+  const tDel = useTranslations("deleting");
   const [values, setValues] = useState<Record<string, string>>(() =>
     Object.fromEntries(Object.entries(initial).map(([k, v]) => [k, String(Number(v))])));
   const [pending, start] = useTransition();
@@ -71,6 +73,7 @@ export function GradeGrid({ students, assessments, initial }: { students: Studen
                   <span className="block text-[0.7rem] font-semibold text-muted">{a.label}</span>
                   <span className="block truncate text-xs font-medium">{t(`kind.${a.kind}`)}</span>
                   <span className="block text-[0.65rem] text-muted">/{Number(a.max_score)}</span>
+                  <DeleteButton kind="assessment" id={a.id} name={a.title || t(`kind.${a.kind}`)} warning={tDel("warn.assessment")} className="mx-auto mt-1 !size-6" />
                 </th>
               ))}
             </tr>
