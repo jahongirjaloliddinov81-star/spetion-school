@@ -75,7 +75,8 @@
     "consents": "Consent records",
     "errorLog": "Error log",
     "aiDocs": "AI sources",
-    "aiSettings": "AI settings"
+    "aiSettings": "AI settings",
+    "studentLogins": "Student logins"
   },
   "search": {
     "open": "Search",
@@ -1132,7 +1133,8 @@
     "savedNotes": "Saved study notes",
     "progress": "Read",
     "notStarted": "Not started",
-    "finished": "Finished"
+    "finished": "Finished",
+    "published": "Published"
   },
   "lostFound": {
     "subtitle": "Report lost things and see what has been found.",
@@ -1247,7 +1249,8 @@
       "in_progress": "In progress",
       "completed": "Completed",
       "cancelled": "Cancelled"
-    }
+    },
+    "progress": "Progress"
   },
   "reports": {
     "title": "Academic report",
@@ -1615,5 +1618,78 @@
     "how3": "The AI only receives the question, the grade, the language and approved school materials — never marks, attendance or names.",
     "how4": "Each person can ask at most 40 questions per hour. Set a monthly budget in Vercel → AI Gateway to cap spending.",
     "how5": "If credits run out, the assistant keeps guiding students to pages and materials, and the error appears in the Error log."
+  },
+  "welcome": {
+    "step": "First sign-in",
+    "title": "Welcome to Spetion!",
+    "subtitle": "Please fill in your details once. Your teachers and the school office will see them.",
+    "firstName": "First name",
+    "lastName": "Surname",
+    "gender": "Gender",
+    "genders": {
+      "male": "Boy",
+      "female": "Girl"
+    },
+    "class": "Class",
+    "chooseClass": "Choose your class",
+    "birthDate": "Date of birth",
+    "phone": "Your phone (optional)",
+    "phoneHint": "Only if you have your own phone.",
+    "save": "Save and continue",
+    "privacy": "Only school staff can see this information.",
+    "error": {
+      "name": "Write your first name and surname (at least 2 letters each).",
+      "gender": "Choose your gender.",
+      "class": "Choose your class.",
+      "birth": "Check your date of birth.",
+      "phone": "Check the phone number (digits, +, spaces).",
+      "generic": "Could not save. Please try again."
+    }
+  },
+  "logins": {
+    "title": "Student logins",
+    "subtitle": "Ready-made student accounts: create them for a class, hand one out, and look up any login and password.",
+    "class": "Class",
+    "chooseClass": "Choose a class",
+    "count": "How many",
+    "create": "Create accounts",
+    "createdN": "{n} accounts created.",
+    "print": "Print sheet",
+    "printClass": "Print logins",
+    "sheetTitle": "New student logins",
+    "take": "Give me a free login",
+    "takeTitle": "Hand out a login",
+    "takeText": "Picks one unused account of the class at random and marks it as given. The student fills in their name on first sign-in.",
+    "createTitle": "Create accounts for a class",
+    "createText": "Logins look like 8b-01, 8b-02… Each gets its own password.",
+    "login": "Login",
+    "password": "Password",
+    "name": "Name",
+    "site": "Website",
+    "status": "Status",
+    "show": "Show",
+    "notStored": "not stored — use “New password” on the Users page",
+    "changed": "changed by the student",
+    "freeN": "{n} free",
+    "empty": "No accounts in this class yet. Create some on the right.",
+    "noClasses": "Create classes first (School setup → Classes).",
+    "state": {
+      "free": "Not given",
+      "given": "Given out",
+      "active": "Profile filled"
+    },
+    "sqlTitle": "Do it in Supabase",
+    "sqlText": "Supabase → SQL Editor → paste one line → Run.",
+    "sqlCreate": "create 25 accounts for class 8-B",
+    "sqlTake": "give me one free login of 8-B",
+    "sqlClass": "all logins and passwords of 8-B",
+    "sqlSearch": "find by name, login or student code",
+    "sqlSafety": "Passwords are stored encrypted. Only the administrator can read them, and every lookup is logged.",
+    "error": {
+      "notAllowed": "Only the administrator can do this.",
+      "invalid": "Check the class and the number (1–60).",
+      "noFree": "No free logins left in this class. Create more first.",
+      "generic": "Something went wrong. Please try again."
+    }
   }
 }

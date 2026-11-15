@@ -5,9 +5,7 @@ import { Eye, EyeOff, Loader2 } from "lucide-react";
 import { Alert, Button, Field, Input } from "@/components/ui";
 import { requestPasswordReset, signIn, type AuthState } from "./actions";
 
-const DEMO = ["student", "teacher", "parent", "director", "admin"] as const;
-
-export function LoginForm({ next, demo }: { next?: string; demo: boolean }) {
+export function LoginForm({ next }: { next?: string }) {
   const t = useTranslations("auth");
   const [mode, setMode] = useState<"signin" | "reset">("signin");
   const [state, action, pending] = useActionState<AuthState, FormData>(signIn, {});
@@ -59,20 +57,6 @@ export function LoginForm({ next, demo }: { next?: string; demo: boolean }) {
         <Button className="w-full" disabled={pending}>{pending && <Loader2 className="size-4 animate-spin" />}{t("signIn")}</Button>
       </form>
 
-      {demo && (
-        <div className="rounded-[var(--radius)] border border-dashed border-warning/50 bg-warning-soft/40 p-4">
-          <p className="text-xs font-semibold uppercase tracking-wide text-warning-ink">{t("demoTitle")}</p>
-          <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-3">
-            {DEMO.map((r) => (
-              <button key={r} type="button" className="rounded-lg border border-line bg-surface px-2 py-1.5 text-xs font-medium hover:border-primary"
-                onClick={() => { setEmail(`${r}@demo.spetion.uz`); setPassword("SpetionDemo#2026"); }}>
-                {t(`demo.${r}`)}
-              </button>
-            ))}
-          </div>
-          <p className="mt-2 text-xs text-muted">{t("demoNote")}</p>
-        </div>
-      )}
     </div>
   );
 }

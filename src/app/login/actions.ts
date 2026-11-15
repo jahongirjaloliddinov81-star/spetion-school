@@ -44,5 +44,6 @@ export async function updatePassword(_: AuthState, form: FormData): Promise<Auth
   const supabase = await createClient();
   const { error } = await supabase.auth.updateUser({ password: pw.data });
   if (error) return { error: "generic" };
+  await supabase.rpc("mark_my_password_changed");   // the password the school issued is no longer valid
   redirect("/portal");
 }

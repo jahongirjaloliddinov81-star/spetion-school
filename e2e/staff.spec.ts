@@ -185,3 +185,66 @@ for (const [role, paths] of [
     for (const p of paths) { await page.goto(p); await noHorizontalOverflow(page); }
   });
 }
+
+test("student login pool: admin creates and hands out a login, the student completes the profile on first sign-in", async ({ page }) => {
+  const w = watchErrors(page);
+  await login(page, "admin");
+  await page.goto("/portal/admin/logins");
+  await expect(page.getByRole("heading", { name: "Student logins" })).toBeVisible();
+  // create 3 ready-made accounts for 9-A
+  await page.locator("#cp-class").selectOption({ label: "9-A" });
+  await page.locator("#cp-count").fill("3");
+  await page.getByRole("button", { name: "Create accounts" }).click();
+  await expect(page.getByTestId("created-logins")).toContainText("3 accounts created");
+  await expect(page.getByTestId("created-logins")).toContainText("9a-01");
+  // hand one out
+  await page.locator("#tf-class").selectOption({ label: "9-A" });
+  await page.getByRole("button", { name: "Give me a free login" }).click();
+  const card = page.getByTestId("credentials");
+  await expect(card).toBeVisible();
+  const [loginName, password] = await card.locator("dd").allTextContents();
+  expect(loginName).toMatch(/^9a-0[1-3]$/);
+  expect(password).toMatch(/^[A-Za-z0-9]{10}$/);
+  // the class list shows it as given; the password can be revealed again later
+  await page.goto("/portal/admin/logins?class=" + new URL(page.url()).searchParams.get("class"));
+  await page.getByRole("link", { name: "9-A" }).click();
+  const row = page.locator("tr", { hasText: loginName });
+  await expect(row).toContainText("Given out");
+  await row.getByRole("button", { name: "Show" }).click();
+  await expect(row.getByTestId("revealed")).toHaveText(password);
+  w.assertClean();
+
+  // the student signs in with the handed-out login and must complete the profile first
+  await page.context().clearCookies();
+  await page.context().addCookies([{ name: "spetion_locale", value: "en", url: "http://localhost:3000" }]);
+  await page.goto("/login");
+  await page.getByLabel("Login or email").fill(loginName);
+  await page.getByLabel("Password", { exact: true }).fill(password);
+  await page.getByRole("button", { name: "Sign in" }).click();
+  await page.waitForURL(/\/welcome/);
+  await page.goto("/portal/homework");                    // every portal page sends them back to the form
+  await page.waitForURL(/\/welcome/);
+  await expect(page.locator("#w-class")).toHaveValue(/.+/); // their class is preselected
+  await page.locator("#w-first").fill("Bekzod");
+  await page.locator("#w-last").fill("Nurmatov");
+  await page.locator("input[name=gender][value=male]").check();   // new accounts start in Uzbek
+  await page.locator("#w-birth").fill("2012-04-18");
+  await page.locator("#w-phone").fill("+998 90 111 22 33");
+  await page.locator("form button[type=submit], form button:not([type])").last().click();
+  await page.waitForURL(/\/portal$/);
+  await expect(page.getByText("Bekzod Nurmatov").first()).toBeVisible();
+  w.assertClean();
+
+  // the administrator now sees the real name and the filled profile
+  await login(page, "admin");
+  await page.goto("/portal/admin/logins");
+  await page.getByRole("link", { name: "9-A" }).click();
+  await expect(page.locator("tr", { hasText: loginName })).toContainText("Bekzod Nurmatov");
+  await expect(page.locator("tr", { hasText: loginName })).toContainText("Profile filled");
+});
+
+test("only the administrator can open student logins", async ({ page }) => {
+  await login(page, "director");
+  await page.goto("/portal/admin/logins");
+  await expect(page.getByRole("heading", { name: "Student logins" })).toHaveCount(0);
+});

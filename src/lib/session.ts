@@ -9,7 +9,7 @@ export const getSession = cache(async () => {
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return null;
   const [{ data: profile }, { data: prefs }] = await Promise.all([
-    supabase.from("profiles").select("id, role, full_name, student_code, phone, avatar_path, bio").eq("id", user.id).single(),
+    supabase.from("profiles").select("id, role, full_name, student_code, phone, avatar_path, bio, profile_completed").eq("id", user.id).single(),
     supabase.from("user_preferences").select("*").eq("user_id", user.id).maybeSingle(),
   ]);
   if (!profile) return null;

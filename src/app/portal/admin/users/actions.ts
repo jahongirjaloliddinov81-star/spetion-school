@@ -50,6 +50,8 @@ export async function createUser(_: UserState, form: FormData): Promise<UserStat
   if (d.role === "student" && d.classId) await supabase.from("class_students").insert({ class_id: d.classId, student_id: created.user.id });
   if (d.role === "parent" && d.childId) await supabase.from("parent_student_links").insert({ parent_id: created.user.id, student_id: d.childId });
   if (d.role === "teacher" && d.homeroomClassId) await supabase.from("class_supervisors").upsert({ class_id: d.homeroomClassId, teacher_id: created.user.id }, { onConflict: "class_id" });
+  // encrypted copy so the administrator can look the password up later (see Student logins)
+  if (method === "login") await supabase.rpc("admin_store_credential", { p_user: created.user.id, p_login: d.login, p_password: password });
   revalidatePath("/portal/admin/users");
   return { ok: true, tempPassword: password, login: method === "login" ? d.login : email, fullName: d.fullName };
 }
@@ -70,5 +72,7 @@ export async function resetUserPassword(userId: string): Promise<{ password?: st
   const password = generatePassword();
   const { error } = await createAdminClient().auth.admin.updateUserById(userId, { password });
   if (error) return { error: "generic" };
+  const { data: p } = await supabase.from("profiles").select("login").eq("id", userId).single();
+  if (p?.login) await supabase.rpc("admin_store_credential", { p_user: userId, p_login: p.login, p_password: password });
   return { password };   // Supabase Auth records the change in its own audit log
 }

@@ -4,6 +4,7 @@ export type L10n = Partial<Record<"en" | "uz" | "ru", string>>;
 export interface Profile {
   id: string; role: Role; full_name: string; student_code: string | null;
   phone: string | null; avatar_path: string | null; bio: string | null;
+  profile_completed?: boolean;
 }
 export interface Preferences {
   user_id: string; theme: "light" | "dark" | "system";
