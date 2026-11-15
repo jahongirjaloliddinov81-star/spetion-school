@@ -668,6 +668,8 @@ begin
   perform tests.login(tests.id('admin'));
   select count(*) into n from public.create_student_logins(v_class::text, 2);
   perform tests.check(n = 2, 'the administrator can create ready-made student accounts');
+  perform tests.check((select bool_and(length(password) = 10) from public.find_logins(v_class::text) where password is not null),
+                      'every generated password has exactly 10 characters');
   perform tests.check((select count(*) from public.take_free_login(v_class::text)) = 1, 'the administrator can hand out a free login');
   perform tests.check((select count(*) from public.find_logins(v_class::text) where password is not null) >= 2, 'the administrator can look passwords up');
   perform tests.check(exists (select 1 from audit_logs where action = 'view_credentials'), 'every password lookup is written to the audit log');

@@ -40,12 +40,19 @@ export default async function TimetableEditor({ searchParams }: { searchParams: 
         <p className="mb-3 text-xs text-muted">{t("ttEditor.assignmentsHint")}</p>
         <ul className="mb-3 divide-y divide-line">{((assigns ?? []) as unknown as { id: string; teacher: { full_name: string }; subject: { name: L10n } }[]).map((a) => (
           <li key={a.id} className="row-y flex items-center gap-2 text-sm"><span className="flex-1"><b>{pick(a.subject.name, locale)}</b> · {a.teacher.full_name}</span>
-            <form action={removeAssignment.bind(null, a.id)}><button className="text-muted hover:text-danger-ink" aria-label={t("ttEditor.remove")}><Trash2 className="size-4" /></button></form></li>
+            <form action={removeAssignment.bind(null, a.id)}><Button bare className="text-muted hover:text-danger-ink" aria-label={t("ttEditor.remove")}><Trash2 className="size-4" /></Button></form></li>
         ))}</ul>
+        {subjOpts.length === 0 || teacherOpts.length === 0 ? (
+          <p className="rounded-xl border border-[#f59e0b]/40 bg-warning-soft px-4 py-3 text-sm">
+            {subjOpts.length === 0 ? t("ttEditor.noSubjects") : t("ttEditor.noTeachers")}{" "}
+            <a href={subjOpts.length === 0 ? "/portal/admin/school?tab=subjects" : "/portal/admin/users"} className="font-semibold text-primary hover:underline">{subjOpts.length === 0 ? t("ttEditor.goSubjects") : t("ttEditor.goUsers")}</a>
+          </p>
+        ) : (
         <form action={addAssignment.bind(null, klass.id)} className="flex flex-wrap gap-2">
-          <Select name="subjectId" className="w-48" aria-label={t("ttEditor.subject")}>{subjOpts.map((x) => <option key={x.id} value={x.id}>{x.label}</option>)}</Select>
-          <Select name="teacherId" className="w-56" aria-label={t("ttEditor.teacher")}>{teacherOpts.map((x) => <option key={x.id} value={x.id}>{x.label}</option>)}</Select>
+          <Select name="subjectId" required className="w-48" aria-label={t("ttEditor.subject")}>{subjOpts.map((x) => <option key={x.id} value={x.id}>{x.label}</option>)}</Select>
+          <Select name="teacherId" required className="w-56" aria-label={t("ttEditor.teacher")}>{teacherOpts.map((x) => <option key={x.id} value={x.id}>{x.label}</option>)}</Select>
           <Button variant="secondary">{t("ttEditor.addAssignment")}</Button></form>
+        )}
       </Card>
     </div>
   );

@@ -1,5 +1,5 @@
 import { getTranslations } from "next-intl/server";
-import { Alert, Badge, Card, CardHeader, PageHeader } from "@/components/ui";
+import { Alert, Badge, Card, CardHeader, PageHeader, Button } from "@/components/ui";
 import { className } from "@/lib/format";
 import { requireSession } from "@/lib/session";
 import { cn } from "@/lib/cn";
@@ -51,7 +51,7 @@ export default async function UsersPage({ searchParams }: { searchParams: Promis
                   <td className="px-4 py-2 text-right">{u.id !== s.profile.id && configured && (
                     <div className="flex flex-col items-end gap-1">
                       <ResetPassword userId={u.id} name={u.full_name} login={u.login} />
-                      <form action={setActive.bind(null, u.id, !u.is_active)}><button className="text-xs font-medium text-primary hover:underline">{u.is_active ? t("admin.disable") : t("admin.enable")}</button></form>
+                      <form action={setActive.bind(null, u.id, !u.is_active)}><Button bare className="text-xs font-medium text-primary hover:underline">{u.is_active ? t("admin.disable") : t("admin.enable")}</Button></form>
                       <DeleteAccountButton userId={u.id} name={u.full_name} />
                     </div>
                   )}</td>

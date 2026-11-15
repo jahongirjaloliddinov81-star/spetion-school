@@ -51,16 +51,16 @@ export default async function PlannerPage() {
                 return (
                   <li key={g.id} className="row-y flex items-center gap-3">
                     <form action={toggleGoal.bind(null, g.id, !g.done_at)}>
-                      <button className={cn("grid size-6 place-items-center rounded-md border-2", g.done_at ? "border-success bg-success text-white" : "border-line-strong hover:border-primary")} aria-label={g.done_at ? t("planner.undo") : t("planner.complete")}>
+                      <Button bare className={cn("grid size-6 place-items-center rounded-md border-2", g.done_at ? "border-success bg-success text-white" : "border-line-strong hover:border-primary")} aria-label={g.done_at ? t("planner.undo") : t("planner.complete")}>
                         {g.done_at && <Check className="size-3.5" />}
-                      </button>
+                      </Button>
                     </form>
                     <div className={cn("min-w-0 flex-1", g.done_at && "text-muted line-through")}>
                       <p className="text-sm font-medium">{g.title}</p>
                       <p className="text-xs text-muted">{g.subject_id ? pick(subjectBy.get(g.subject_id)?.name, locale) : ""}{g.due_on ? ` · ${fmtDate(g.due_on, locale)}` : ""}</p>
                     </div>
                     {overdue && <Badge tone="danger">{t("homework.overdue")}</Badge>}
-                    <form action={deleteGoal.bind(null, g.id)}><button className="grid size-8 place-items-center rounded-md text-muted hover:bg-danger-soft hover:text-danger-ink" aria-label={t("planner.delete")}><Trash2 className="size-4" /></button></form>
+                    <form action={deleteGoal.bind(null, g.id)}><Button bare className="grid size-8 place-items-center rounded-md text-muted hover:bg-danger-soft hover:text-danger-ink" aria-label={t("planner.delete")}><Trash2 className="size-4" /></Button></form>
                   </li>
                 );
               })}
@@ -76,7 +76,7 @@ export default async function PlannerPage() {
                 <span><span className="font-medium">{e.title}</span><span className="block text-xs text-muted">{fmtDateTime(e.starts_at, locale)}</span></span>
                 <form action={addGoal}><input type="hidden" name="title" value={t("planner.prepareFor", { exam: e.title })} /><input type="hidden" name="subjectId" value="" />
                   <input type="hidden" name="dueOn" value={new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Tashkent" }).format(new Date(e.starts_at))} />
-                  <button className="rounded-full border border-line px-2.5 py-1 text-xs font-medium hover:border-primary hover:text-primary">{t("planner.addPrep")}</button></form>
+                  <Button bare className="rounded-full border border-line px-2.5 py-1 text-xs font-medium hover:border-primary hover:text-primary">{t("planner.addPrep")}</Button></form>
               </li>
             ))}
           </ul>

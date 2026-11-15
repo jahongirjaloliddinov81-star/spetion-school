@@ -3,20 +3,10 @@ import type { ComponentProps, ReactNode } from "react";
 import type { LucideIcon } from "lucide-react";
 import { cn } from "@/lib/cn";
 
-type Variant = "primary" | "secondary" | "ghost" | "danger";
-const btn = (variant: Variant = "primary", size: "sm" | "md" = "md") =>
-  cn(
-    "inline-flex items-center justify-center gap-2 rounded-full font-medium transition-all active:scale-[.98] disabled:opacity-50 disabled:pointer-events-none whitespace-nowrap",
-    size === "sm" ? "h-8 px-3.5 text-sm" : "h-10 px-5 text-sm",
-    variant === "primary" && "bg-primary-fill text-on-primary shadow-[0_0_28px_-8px_var(--c-glow)] hover:brightness-110",
-    variant === "secondary" && "bg-white/[0.04] text-fg border border-line hover:border-line-strong hover:bg-white/[0.07]",
-    variant === "ghost" && "text-fg hover:bg-surface-2",
-    variant === "danger" && "bg-danger text-white hover:opacity-90",
-  );
+import { btn, type Variant } from "./buttonStyles";
+export { Button } from "./Button";
+export { Toaster } from "./Toaster";
 
-export function Button({ variant, size, className, ...p }: ComponentProps<"button"> & { variant?: Variant; size?: "sm" | "md" }) {
-  return <button className={cn(btn(variant, size), className)} {...p} />;
-}
 export function LinkButton({ variant, size, className, ...p }: ComponentProps<typeof Link> & { variant?: Variant; size?: "sm" | "md" }) {
   return <Link className={cn(btn(variant, size), className)} {...p} />;
 }
@@ -136,5 +126,5 @@ export function Avatar({ name, className }: { name: string; className?: string }
 }
 
 export function Alert({ tone = "primary", children }: { tone?: Tone; children: ReactNode }) {
-  return <div role="status" className={cn("rounded-[10px] px-4 py-3 text-sm", tones[tone])}>{children}</div>;
+  return <div role="status" data-tone={tone} className={cn("rounded-[10px] px-4 py-3 text-sm", tones[tone])}>{children}</div>;
 }

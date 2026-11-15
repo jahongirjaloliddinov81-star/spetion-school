@@ -1,6 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { revalidatePath } from "next/cache";
-import { Card, PageHeader } from "@/components/ui";
+import { Card, PageHeader, Button } from "@/components/ui";
 import { requireSession } from "@/lib/session";
 import { createClient } from "@/lib/supabase/server";
 import { cn } from "@/lib/cn";
@@ -35,8 +35,8 @@ export default async function PermissionsPage() {
             <tr key={u.id}><td className="px-4 py-2"><p className="font-medium">{u.full_name}</p><p className="text-xs text-muted">{t(`roles.${u.role}`)}</p></td>
               {PERMS.map((p) => { const on = has.has(`${u.id}:${p}`); return (
                 <td key={p} className="px-2 py-2 text-center"><form action={toggle.bind(null, u.id, p, !on)}>
-                  <button role="switch" aria-checked={on} aria-label={`${u.full_name}: ${t(`perms.${p}`)}`} className={cn("relative h-6 w-11 rounded-full transition-colors", on ? "bg-primary" : "bg-line-strong")}>
-                    <span className={cn("absolute top-0.5 size-5 rounded-full bg-white shadow transition-[left]", on ? "left-[22px]" : "left-0.5")} /></button></form></td>); })}
+                  <Button bare role="switch" aria-checked={on} aria-label={`${u.full_name}: ${t(`perms.${p}`)}`} className={cn("relative h-6 w-11 rounded-full transition-colors", on ? "bg-primary" : "bg-line-strong")}>
+                    <span className={cn("absolute top-0.5 size-5 rounded-full bg-white shadow transition-[left]", on ? "left-[22px]" : "left-0.5")} /></Button></form></td>); })}
             </tr>
           ))}</tbody>
         </table>

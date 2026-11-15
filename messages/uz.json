@@ -13,7 +13,8 @@
     "save": "Saqlash",
     "saved": "Saqlandi",
     "viewAll": "Barchasini ko‘rish",
-    "error": "Xatolik yuz berdi. Qayta urinib ko‘ring."
+    "error": "Xatolik yuz berdi. Qayta urinib ko‘ring.",
+    "done": "Bajarildi"
   },
   "roles": {
     "student": "O‘quvchi",
@@ -1401,7 +1402,11 @@
     "remove": "Olib tashlash",
     "addAssignment": "O‘qituvchi qo‘shish",
     "removeLesson": "Darsni olib tashlash",
-    "removeHint": "Olib tashlangan darslar “Saqlash” bosilganda o‘chadi."
+    "removeHint": "Olib tashlangan darslar “Saqlash” bosilganda o‘chadi.",
+    "noSubjects": "Hali fanlar yo‘q, shuning uchun tanlash uchun hech narsa yo‘q.",
+    "noTeachers": "Hali o‘qituvchilar yo‘q.",
+    "goSubjects": "Fanlarni qo‘shing (Maktab sozlamalari → Fanlar)",
+    "goUsers": "O‘qituvchilarni qo‘shing (Foydalanuvchilar)"
   },
   "whiteboard": {
     "teacherSubtitle": "Darsda chizing va yozing; doskalarni saqlang va sinf bilan ulashing.",

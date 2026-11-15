@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { NextIntlClientProvider } from "next-intl";
+import { Toaster } from "@/components/ui/Toaster";
 import { getLocale } from "next-intl/server";
 import { getSession } from "@/lib/session";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
@@ -27,7 +28,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       suppressHydrationWarning
     >
       <body className="min-h-dvh">
-        <NextIntlClientProvider>{children}</NextIntlClientProvider>
+        <NextIntlClientProvider>{children}<Toaster /></NextIntlClientProvider>
       </body>
     </html>
   );

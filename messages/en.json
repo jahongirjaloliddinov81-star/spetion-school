@@ -13,7 +13,8 @@
     "save": "Save",
     "saved": "Saved",
     "viewAll": "View all",
-    "error": "Something went wrong. Please try again."
+    "error": "Something went wrong. Please try again.",
+    "done": "Done"
   },
   "roles": {
     "student": "Student",
@@ -1401,7 +1402,11 @@
     "remove": "Remove",
     "addAssignment": "Add teacher",
     "removeLesson": "Remove lesson",
-    "removeHint": "Removed lessons disappear when you press Save."
+    "removeHint": "Removed lessons disappear when you press Save.",
+    "noSubjects": "There are no subjects yet, so there is nothing to choose.",
+    "noTeachers": "There are no teachers yet.",
+    "goSubjects": "Add subjects (School setup → Subjects)",
+    "goUsers": "Add teachers (Users)"
   },
   "whiteboard": {
     "teacherSubtitle": "Draw and write during lessons; save and share boards with your class.",

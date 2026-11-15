@@ -1,7 +1,7 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import Link from "next/link";
 import { BookMarked, BookOpen, Bookmark, BookmarkCheck, ExternalLink, FileDown, Library, Search, Trash2 } from "lucide-react";
-import { Badge, Card, CardHeader, EmptyState, PageHeader } from "@/components/ui";
+import { Badge, Card, CardHeader, EmptyState, PageHeader, Button } from "@/components/ui";
 import { className, fmtDate, pick } from "@/lib/format";
 import { getStudentClass, getSubjects } from "@/lib/queries";
 import { requireSession } from "@/lib/session";
@@ -90,11 +90,11 @@ export default async function LibraryPage({ searchParams }: { searchParams: Prom
                     <p className="text-xs text-muted">{t("library.published")}: {fmtDate(i.created_at, locale)}</p>
                     {i.description && <p className="mt-1 text-sm text-muted">{i.description}</p>}
                     <div className="mt-2 flex flex-wrap items-center gap-3 text-sm">
-                      <form action={toggleBookmark.bind(null, "item", i.id)}><button className={cn("inline-flex items-center gap-1 text-sm", marked.has(i.id) ? "text-primary" : "text-muted hover:text-primary")} aria-pressed={marked.has(i.id)}>{marked.has(i.id) ? <BookmarkCheck className="size-4" /> : <Bookmark className="size-4" />}{marked.has(i.id) ? t("library.saved") : t("library.save")}</button></form>
+                      <form action={toggleBookmark.bind(null, "item", i.id)}><Button bare className={cn("inline-flex items-center gap-1 text-sm", marked.has(i.id) ? "text-primary" : "text-muted hover:text-primary")} aria-pressed={marked.has(i.id)}>{marked.has(i.id) ? <BookmarkCheck className="size-4" /> : <Bookmark className="size-4" />}{marked.has(i.id) ? t("library.saved") : t("library.save")}</Button></form>
                       <Progress itemId={i.id} value={progress.get(i.id) ?? null} />
                       {links.get(i.id) && <a href={links.get(i.id)} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-primary hover:underline"><FileDown className="size-4" />{t("library.open")}</a>}
                       {i.url && <a href={i.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-primary hover:underline"><ExternalLink className="size-4" />{t("library.openLink")}</a>}
-                      {(i.created_by === s.profile.id || s.profile.role === "admin") && <form action={removeResource.bind(null, i.id)} className="ml-auto"><button className="text-muted hover:text-danger-ink" aria-label={t("library.remove")}><Trash2 className="size-4" /></button></form>}
+                      {(i.created_by === s.profile.id || s.profile.role === "admin") && <form action={removeResource.bind(null, i.id)} className="ml-auto"><Button bare className="text-muted hover:text-danger-ink" aria-label={t("library.remove")}><Trash2 className="size-4" /></Button></form>}
                     </div>
                   </div>
                 </Card></li>

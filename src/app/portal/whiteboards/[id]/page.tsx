@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
-import { Card, CardHeader, PageHeader } from "@/components/ui";
+import { Card, CardHeader, PageHeader, Button } from "@/components/ui";
 import { className, fmtDateTime, pick } from "@/lib/format";
 import { requireSession } from "@/lib/session";
 import type { L10n } from "@/lib/types";
@@ -25,14 +25,14 @@ export default async function BoardPage({ params }: { params: Promise<{ id: stri
   return (
     <div>
       <PageHeader title={b.title} subtitle={[b.klass && className(b.klass), b.subject && pick(b.subject.name, locale), b.topic].filter(Boolean).join(" · ")}
-        actions={owner ? <form action={setShared.bind(null, id, !b.is_shared)}><button className="h-10 rounded-[10px] border border-line bg-surface px-4 text-sm font-medium">{b.is_shared ? t("whiteboard.unshare") : t("whiteboard.share")}</button></form> : undefined} />
+        actions={owner ? <form action={setShared.bind(null, id, !b.is_shared)}><Button bare className="h-10 rounded-[10px] border border-line bg-surface px-4 text-sm font-medium">{b.is_shared ? t("whiteboard.unshare") : t("whiteboard.share")}</Button></form> : undefined} />
       <BoardClient boardId={id} title={b.title} readOnly={!owner} data={vs[0]?.data ?? { pages: [{ bg: "grid", items: [] }] }} />
       <div className="mt-4 grid gap-4 md:grid-cols-2">
         <Card><CardHeader title={t("whiteboard.myNotes")} /><NoteBox boardId={id} initial={note?.body ?? ""} /></Card>
         {owner && <Card><CardHeader title={t("whiteboard.versions")} />
           <ul className="space-y-1 text-sm">{vs.map((v, i) => (
             <li key={v.version} className="flex items-center justify-between gap-2"><span>v{v.version} · {fmtDateTime(v.created_at, locale)}</span>
-              {i > 0 && <form action={restoreVersion.bind(null, id, v.version)}><button className="text-xs font-medium text-primary hover:underline">{t("whiteboard.restore")}</button></form>}</li>
+              {i > 0 && <form action={restoreVersion.bind(null, id, v.version)}><Button bare className="text-xs font-medium text-primary hover:underline">{t("whiteboard.restore")}</Button></form>}</li>
           ))}</ul></Card>}
       </div>
     </div>

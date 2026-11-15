@@ -6,7 +6,7 @@ import remarkMath from "remark-math";
 import rehypeKatex from "rehype-katex";
 import { Bookmark, BookmarkCheck, ShieldCheck } from "lucide-react";
 import { toggleBookmark } from "../../library/actions";
-import { Badge, Card } from "@/components/ui";
+import { Badge, Card, Button } from "@/components/ui";
 import { fmtDate, pick } from "@/lib/format";
 import { requireSession } from "@/lib/session";
 import type { L10n } from "@/lib/types";
@@ -25,7 +25,7 @@ export default async function StudyNote({ params }: { params: Promise<{ id: stri
     <article className="mx-auto max-w-3xl">
       <Card className="!p-6 sm:!p-10">
         <div className="flex flex-wrap items-center gap-1.5"><Badge>{pick(n.subject.name, locale)}</Badge><Badge tone="primary">{t("notes.gradeN", { n: n.grade })}</Badge><Badge>{n.locale.toUpperCase()}</Badge>
-          <span className="ml-auto flex gap-2 no-print">{n.status === "published" && <form action={toggleBookmark.bind(null, "note", id)}><button aria-pressed={!!bm} className="inline-flex items-center gap-1 rounded-full border border-line px-3 py-1 text-xs font-medium hover:bg-surface-2">{bm ? <BookmarkCheck className="size-3.5 text-primary" /> : <Bookmark className="size-3.5" />}{bm ? t("library.saved") : t("library.save")}</button></form>}{["teacher", "director", "admin"].includes(s.profile.role) && <a href={`/portal/study-notes/${id}/edit`} className="inline-flex items-center rounded-full border border-line px-3 py-1 text-xs font-medium hover:bg-surface-2">{t("notes.edit")}</a>}<PrintButton label={t("notes.print")} /></span></div>
+          <span className="ml-auto flex gap-2 no-print">{n.status === "published" && <form action={toggleBookmark.bind(null, "note", id)}><Button bare aria-pressed={!!bm} className="inline-flex items-center gap-1 rounded-full border border-line px-3 py-1 text-xs font-medium hover:bg-surface-2">{bm ? <BookmarkCheck className="size-3.5 text-primary" /> : <Bookmark className="size-3.5" />}{bm ? t("library.saved") : t("library.save")}</Button></form>}{["teacher", "director", "admin"].includes(s.profile.role) && <a href={`/portal/study-notes/${id}/edit`} className="inline-flex items-center rounded-full border border-line px-3 py-1 text-xs font-medium hover:bg-surface-2">{t("notes.edit")}</a>}<PrintButton label={t("notes.print")} /></span></div>
         <h1 className="mt-4 text-3xl font-bold">{n.title}</h1>
         <p className="mt-2 text-muted">{n.summary}</p>
         {/* Markdown is rendered without raw HTML (react-markdown escapes it), so teacher content cannot inject scripts. */}

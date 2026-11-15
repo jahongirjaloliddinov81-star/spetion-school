@@ -64,7 +64,7 @@ export default async function LostFound({ searchParams }: { searchParams: Promis
                 {i.description && <p className="text-sm text-muted">{i.description}</p>}
                 <p className="mt-2 text-xs text-muted">{[i.location, fmtDate(i.occurred_on, locale)].filter(Boolean).join(" · ")}</p>
                 {(i.reported_by === s.profile.id || staff) && i.status !== "returned" && (
-                  <form action={setStatus.bind(null, i.id, i.status === "open" ? "claimed" : "returned")} className="mt-2"><button className="text-xs font-medium text-primary hover:underline">{i.status === "open" ? t("lostFound.markClaimed") : t("lostFound.markReturned")}</button></form>
+                  <form action={setStatus.bind(null, i.id, i.status === "open" ? "claimed" : "returned")} className="mt-2"><Button bare className="text-xs font-medium text-primary hover:underline">{i.status === "open" ? t("lostFound.markClaimed") : t("lostFound.markReturned")}</Button></form>
                 )}
               </Card></li>
             ))}</ul>

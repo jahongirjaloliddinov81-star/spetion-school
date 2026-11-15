@@ -48,7 +48,7 @@ export default async function FaqPage({ searchParams }: { searchParams: Promise<
             <div className="border-t border-line px-4 py-3 text-sm">
               <p className="whitespace-pre-wrap text-muted">{pick(f.answer, locale)}</p>
               <div className="mt-2 flex items-center gap-3">{f.link && <Link href={f.link} className="text-primary hover:underline">{t("faq.open")}</Link>}
-                {leader && <form action={removeFaq.bind(null, f.id)} className="ml-auto"><button className="text-muted hover:text-danger-ink" aria-label={t("faq.delete")}><Trash2 className="size-4" /></button></form>}</div>
+                {leader && <form action={removeFaq.bind(null, f.id)} className="ml-auto"><Button bare className="text-muted hover:text-danger-ink" aria-label={t("faq.delete")}><Trash2 className="size-4" /></Button></form>}</div>
             </div>
           </details>
         ))}</div>

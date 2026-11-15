@@ -290,3 +290,18 @@ test("the account card sits at the bottom of the side menu", async ({ page }) =>
   await card.click();
   await expect(page.getByRole("menuitem")).toHaveCount(2);   // settings + sign out (any language)
 });
+
+test("saving shows a green confirmation", async ({ page }) => {
+  await login(page, "admin");
+  await page.goto("/portal/admin/school?tab=classes");
+  await page.locator("li form").first().locator("button").first().click();   // class supervisor "Save"
+  await expect(page.getByTestId("toast")).toBeVisible();
+  await expect(page.getByTestId("toast")).toHaveText(/Saved|Saqlandi|Сохранено/);
+  // a form that shows its own error message does not also say "Saved"
+  await page.goto("/portal/admin/logins");
+  await page.locator("#tf-class").selectOption({ index: 1 });
+  await page.getByRole("button", { name: /free login|Bo‘sh login|свободный/ }).click();
+  await expect(page.locator('[data-tone="warning"]')).toBeVisible();
+  await page.waitForTimeout(400);
+  await expect(page.getByTestId("toast")).toHaveCount(0);
+});
