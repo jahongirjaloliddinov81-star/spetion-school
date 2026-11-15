@@ -3,7 +3,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
-import { ChevronsLeft, ChevronsRight, LogOut, Menu, Search, X } from "lucide-react";
+import { LogOut, Menu, Search, X } from "lucide-react";
 import { cn } from "@/lib/cn";
 import type { Role } from "@/lib/types";
 import { Avatar } from "@/components/ui";
@@ -88,14 +88,20 @@ export function Shell({ role, userId, fullName, collapsed: initialCollapsed, unr
       {/* Desktop sidebar */}
       <aside className={cn("glass sticky top-0 hidden h-dvh shrink-0 flex-col border-r border-line transition-[width] duration-200 md:flex", compactSide ? "w-[76px]" : "w-64")}>
         <div className={cn("flex h-16 items-center px-5", compactSide && "justify-center px-0")}>
-          <Link href="/portal"><Logo compact={compactSide} /></Link>
+          {narrow ? (
+            <Link href="/portal"><Logo compact /></Link>
+          ) : (
+            // clicking the logo collapses / expands the side menu
+            <button type="button" onClick={toggle} aria-expanded={!collapsed}
+              aria-label={collapsed ? t("nav.expand") : t("nav.collapse")} title={collapsed ? t("nav.expand") : t("nav.collapse")}
+              className="rounded-[12px] outline-offset-4 transition-opacity hover:opacity-85">
+              <Logo compact={compactSide} />
+            </button>
+          )}
         </div>
         {nav(compactSide)}
-        <div className="space-y-1 border-t border-line p-3">
+        <div className="border-t border-line p-3">
           <UserMenu name={fullName} role={role} placement="sidebar" compact={compactSide} />
-          <button onClick={toggle} hidden={narrow} className="flex w-full items-center justify-center gap-2 rounded-[10px] py-2 text-xs text-muted hover:bg-surface-2" aria-label={collapsed ? t("nav.expand") : t("nav.collapse")}>
-            {collapsed ? <ChevronsRight className="size-4" /> : <><ChevronsLeft className="size-4" />{t("nav.collapse")}</>}
-          </button>
         </div>
       </aside>
 
