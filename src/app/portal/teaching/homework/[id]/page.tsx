@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { DeleteButton } from "@/components/ui/DeleteButton";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Paperclip } from "lucide-react";
 import { Badge, Card, CardHeader, PageHeader } from "@/components/ui";
@@ -34,7 +35,7 @@ export default async function ReviewHomework({ params }: { params: Promise<{ id:
   return (
     <div>
       <PageHeader title={as.title} subtitle={`${className(as.klass)} · ${pick(as.subject.name, locale)} · ${t("homework.due")} ${fmtDateTime(as.due_at, locale)}`}
-        actions={<Badge tone="primary">{t("teacher.submittedOf", { n: submitted.length, total: students.length })}</Badge>} />
+        actions={<><Badge tone="primary">{t("teacher.submittedOf", { n: submitted.length, total: students.length })}</Badge><DeleteButton kind="assignment" id={id} name={as.title} warning={t("deleting.warn.assignment")} look="pill" redirectTo="/portal/teaching/homework" /></>} />
       <div className="grid gap-4 lg:grid-cols-[1fr_18rem]">
         <ul className="space-y-3">
           {submitted.map((st) => {

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { DeleteButton } from "@/components/ui/DeleteButton";
 import { getLocale, getTranslations } from "next-intl/server";
 import { FileQuestion, Plus } from "lucide-react";
 import { Badge, Card, EmptyState, LinkButton, PageHeader, type Tone } from "@/components/ui";
@@ -47,7 +48,7 @@ export default async function ExamsPage({ searchParams }: { searchParams: Promis
           {exams.map((e) => {
             const [label, tone] = state(e);
             return (
-              <li key={e.id}><Link href={isTeacher ? `/portal/teaching/exams/${e.id}` : `/portal/exams/${e.id}${ctx?.children.length ? `?child=${ctx.studentId}` : ""}`}>
+              <li key={e.id} className="relative"><Link href={isTeacher ? `/portal/teaching/exams/${e.id}` : `/portal/exams/${e.id}${ctx?.children.length ? `?child=${ctx.studentId}` : ""}`}>
                 <Card className="h-full hover:shadow-card">
                   <div className="flex items-start gap-3">
                     <span className="mt-1 size-2.5 shrink-0 rounded-full" style={{ background: e.subject.color }} />
@@ -59,7 +60,8 @@ export default async function ExamsPage({ searchParams }: { searchParams: Promis
                     <div className="flex flex-col items-end gap-1"><Badge tone={tone}>{label}</Badge>{e.is_practice && <Badge>{t("exams.practice")}</Badge>}</div>
                   </div>
                 </Card>
-              </Link></li>
+              </Link>
+                {isTeacher && <DeleteButton kind="exam" id={e.id} name={e.title} warning={t("deleting.warn.exam")} className="absolute bottom-2 right-2" />}</li>
             );
           })}
         </ul>

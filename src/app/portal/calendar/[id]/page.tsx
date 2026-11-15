@@ -1,10 +1,11 @@
 import { notFound } from "next/navigation";
+import { DeleteButton } from "@/components/ui/DeleteButton";
 import { getLocale, getTranslations } from "next-intl/server";
-import { CalendarDays, Trash2 } from "lucide-react";
+import { CalendarDays } from "lucide-react";
 import { Badge, Button, Card, CardHeader, Input } from "@/components/ui";
 import { className, fmtDateTime } from "@/lib/format";
 import { requireSession } from "@/lib/session";
-import { deleteEvent, respond } from "../actions";
+import { respond } from "../actions";
 
 export default async function EventPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -23,7 +24,7 @@ export default async function EventPage({ params }: { params: Promise<{ id: stri
     <div className="mx-auto max-w-3xl space-y-4">
       <Card className="!p-6">
         <div className="flex flex-wrap items-center gap-2"><Badge tone="primary">{t(`calendar.kind.${e.kind}`)}</Badge>{e.klass && <Badge>{className(e.klass)}</Badge>}
-          {manager && <form action={deleteEvent.bind(null, id)} className="ml-auto"><button className="inline-flex items-center gap-1 text-xs text-danger-ink hover:underline"><Trash2 className="size-3.5" />{t("calendar.delete")}</button></form>}</div>
+          {manager && <DeleteButton kind="event" id={id} name={e.title} warning={t("deleting.warn.event")} redirectTo="/portal/calendar" className="ml-auto" />}</div>
         <h1 className="mt-3 text-2xl font-bold">{e.title}</h1>
         <p className="mt-2 flex items-center gap-2 text-sm text-muted"><CalendarDays className="size-4" />{fmtDateTime(e.starts_at, locale)} – {fmtDateTime(e.ends_at, locale)} · {e.creator.full_name}</p>
         {e.description && <p className="mt-4 whitespace-pre-wrap">{e.description}</p>}

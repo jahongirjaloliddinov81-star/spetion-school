@@ -1,4 +1,5 @@
 import { getLocale, getTranslations } from "next-intl/server";
+import { DeleteButton } from "@/components/ui/DeleteButton";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { FolderKanban } from "lucide-react";
@@ -54,7 +55,8 @@ export default async function ProjectsPage() {
               )}
               <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-2"><p className="font-semibold">{p.name}</p><Badge tone={tone[p.status]}>{t(`projects.status.${p.status}`)}</Badge>
-                {p.deadline && <span className="ml-auto text-xs text-muted">{t("projects.deadline")}: {fmtDate(p.deadline, locale, { day: "numeric", month: "long" })}</span>}</div>
+                {p.deadline && <span className="ml-auto text-xs text-muted">{t("projects.deadline")}: {fmtDate(p.deadline, locale, { day: "numeric", month: "long" })}</span>}
+                {(leader || p.responsible_id === s.profile.id) && <DeleteButton kind="project" id={p.id} name={p.name} className={p.deadline ? undefined : "ml-auto"} />}</div>
               {p.description && <p className="mt-1 text-sm text-muted">{p.description}</p>}
               <div className="mt-3 flex items-center gap-3"><Progress value={p.progress} label={t("projects.progress")} /><span className="w-10 text-right text-xs font-semibold tabular-nums">{p.progress}%</span></div>
               <p className="mt-2 text-xs text-muted">{t("projects.responsible")}: {p.responsible?.full_name ?? "—"} · {t("projects.participants")}: {p.participants || "—"}</p>

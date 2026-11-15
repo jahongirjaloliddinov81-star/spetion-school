@@ -1,4 +1,5 @@
 import { getLocale, getTranslations } from "next-intl/server";
+import { DeleteButton } from "@/components/ui/DeleteButton";
 import { CalendarClock, MapPin, Users } from "lucide-react";
 import { Badge, Card, CardHeader, EmptyState, PageHeader } from "@/components/ui";
 import { fmtDate, fmtDateTime, pick, schoolToday } from "@/lib/format";
@@ -47,7 +48,7 @@ export default async function ConsultationsPage() {
           <div className="flex flex-col items-end gap-2">
             <Badge tone={mine ? "success" : "primary"}>{mine ? t("consultations.booked") : t("consultations.seats", { taken: taken.get(x.id) ?? 0, capacity: x.capacity })}</Badge>
             {x.is_cancelled ? <Badge tone="danger">{t("timetable.cancelled")}</Badge>
-              : isTeacher ? <CancelSlotButton slotId={x.id} /> : <BookButton slotId={x.id} booked={mine} full={!mine && (taken.get(x.id) ?? 0) >= x.capacity} />}
+              : isTeacher ? <><CancelSlotButton slotId={x.id} /><DeleteButton kind="slot" id={x.id} name={fmtDateTime(x.starts_at, locale)} warning={t("deleting.warn.slot")} /></> : <BookButton slotId={x.id} booked={mine} full={!mine && (taken.get(x.id) ?? 0) >= x.capacity} />}
           </div>
         </div>
       </Card></li>

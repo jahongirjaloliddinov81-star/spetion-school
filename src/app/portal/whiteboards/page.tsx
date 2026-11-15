@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { DeleteButton } from "@/components/ui/DeleteButton";
 import { getLocale, getTranslations } from "next-intl/server";
 import { PenLine } from "lucide-react";
 import { Badge, Card, CardHeader, EmptyState, PageHeader } from "@/components/ui";
@@ -32,12 +33,13 @@ export default async function BoardsPage() {
         {boards.length === 0 ? <EmptyState icon={PenLine} title={t("whiteboard.empty")} /> : (
           <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
             {boards.map((b) => (
-              <li key={b.id}><Link href={`/portal/whiteboards/${b.id}`}><Card className="h-full overflow-hidden !p-0 hover:shadow-card">
+              <li key={b.id} className="relative"><Link href={`/portal/whiteboards/${b.id}`}><Card className="h-full overflow-hidden !p-0 hover:shadow-card">
                 <div className="bg-grid h-20 bg-surface-2" />
                 <div className="p-4"><p className="font-semibold">{b.title}</p>
                   <p className="text-xs text-muted">{[b.klass && className(b.klass), b.subject && pick(b.subject.name, locale), b.topic].filter(Boolean).join(" · ")}</p>
                   <div className="mt-2 flex items-center justify-between text-xs text-muted">{fmtDateTime(b.updated_at, locale)}{isTeacher && <Badge tone={b.is_shared ? "success" : "neutral"}>{b.is_shared ? t("whiteboard.shared") : t("whiteboard.private")}</Badge>}</div></div>
-              </Card></Link></li>
+              </Card></Link>
+                {isTeacher && <DeleteButton kind="whiteboard" id={b.id} name={b.title} warning={t("deleting.warn.whiteboard")} className="absolute right-2 top-2 bg-surface/80 backdrop-blur" />}</li>
             ))}
           </ul>
         )}

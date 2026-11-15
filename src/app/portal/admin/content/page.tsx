@@ -3,6 +3,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { Alert, Badge, Button, Card, CardHeader, Input, PageHeader, Select, Textarea } from "@/components/ui";
+import { DeleteButton } from "@/components/ui/DeleteButton";
 import { fmtDate, pick } from "@/lib/format";
 import { requireSession } from "@/lib/session";
 import { createClient } from "@/lib/supabase/server";
@@ -77,7 +78,8 @@ export default async function ContentPage({ searchParams }: { searchParams: Prom
         <ul className="mb-4 divide-y divide-line">{((news ?? []) as { id: string; title: L10n; kind: string; is_published: boolean; published_at: string | null }[]).map((n) => (
           <li key={n.id} className="row-y flex items-center gap-2 text-sm"><Badge>{t(`public.news.kind.${n.kind}`)}</Badge><span className="flex-1">{pick(n.title, locale)}</span>
             {n.published_at && <span className="text-xs text-muted">{fmtDate(n.published_at, locale)}</span>}
-            <form action={toggleNews.bind(null, n.id, !n.is_published)}><Button size="sm" variant="secondary">{n.is_published ? t("content.unpublish") : t("content.publish")}</Button></form></li>
+            <form action={toggleNews.bind(null, n.id, !n.is_published)}><Button size="sm" variant="secondary">{n.is_published ? t("content.unpublish") : t("content.publish")}</Button></form>
+            <DeleteButton kind="news" id={n.id} name={pick(n.title, locale)} /></li>
         ))}</ul>
         <form action={addNews} className="space-y-2">
           <Select name="kind" className="w-48" aria-label={t("content.kind")}>{["news", "achievement", "competition", "project", "event"].map((k) => <option key={k} value={k}>{t(`public.news.kind.${k}`)}</option>)}</Select>
@@ -89,7 +91,8 @@ export default async function ContentPage({ searchParams }: { searchParams: Prom
       <Card><CardHeader title={t("content.messages")} />
         {((messages ?? []) as { id: string; name: string; contact: string; message: string; created_at: string }[]).length === 0 ? <p className="text-sm text-muted">{t("content.noMessages")}</p> : (
           <ul className="divide-y divide-line">{((messages ?? []) as { id: string; name: string; contact: string; message: string; created_at: string }[]).map((m) => (
-            <li key={m.id} className="row-y text-sm"><p><b>{m.name}</b> · {m.contact} · <span className="text-xs text-muted">{fmtDate(m.created_at, locale)}</span></p><p className="text-muted">{m.message}</p></li>
+            <li key={m.id} className="row-y flex items-start gap-2 text-sm"><div className="min-w-0 flex-1"><p><b>{m.name}</b> · {m.contact} · <span className="text-xs text-muted">{fmtDate(m.created_at, locale)}</span></p><p className="text-muted">{m.message}</p></div>
+              <DeleteButton kind="contact" id={m.id} name={m.name} /></li>
           ))}</ul>)}</Card>
     </div>
   );

@@ -1399,7 +1399,9 @@
     "assignments": "{klass} o‘qituvchilari",
     "assignmentsHint": "Bu yerdagi o‘qituvchilar shu sinfda tegishli fandan baho va vazifa kirita oladi. Jadvaldagi darslar ularni avtomatik qo‘shadi.",
     "remove": "Olib tashlash",
-    "addAssignment": "O‘qituvchi qo‘shish"
+    "addAssignment": "O‘qituvchi qo‘shish",
+    "removeLesson": "Darsni olib tashlash",
+    "removeHint": "Olib tashlangan darslar “Saqlash” bosilganda o‘chadi."
   },
   "whiteboard": {
     "teacherSubtitle": "Darsda chizing va yozing; doskalarni saqlang va sinf bilan ulashing.",
@@ -1843,6 +1845,26 @@
       "inUse": "Bu hisobda maktab yozuvlari bor (baholar, darslar yoki uy vazifalari). Uning o‘rniga o‘chirib qo‘ying (Disable).",
       "confirm": "Yozilgan sinf nomi mos kelmadi.",
       "generic": "O‘chirib bo‘lmadi. Qayta urinib ko‘ring."
+    },
+    "delete": "O‘chirish",
+    "deleteItem": "“{name}”ni o‘chirish",
+    "itemText": "“{name}” o‘chirilsinmi? Buni qaytarib bo‘lmaydi.",
+    "itemError": {
+      "notAllowed": "Sizga buni o‘chirishga ruxsat berilmagan.",
+      "inUse": "Bu hali boshqa joyda ishlatilmoqda (masalan, darslar, baholar yoki uy vazifalarida), shuning uchun o‘chirib bo‘lmaydi. Uni o‘chirib qo‘ying yoki avval o‘shalarni olib tashlang.",
+      "generic": "O‘chirib bo‘lmadi. Qaytadan urinib ko‘ring."
+    },
+    "warn": {
+      "year": "Uning choraklari ham o‘chiriladi. Sinflari bor o‘quv yilini o‘chirib bo‘lmaydi.",
+      "subject": "Uning mavzulari va o‘qituvchi biriktiruvlari ham o‘chiriladi. Dars jadvali, baholar, uy vazifalari yoki imtihonlarda ishlatilgan bo‘lsa, o‘chirib bo‘lmaydi — o‘rniga “Faol” belgisini olib tashlang.",
+      "assignment": "Bu uy vazifasi bo‘yicha o‘quvchilarning barcha javoblari, fayllari va ballari ham o‘chiriladi.",
+      "exam": "Barcha savollar, o‘quvchilar urinishlari va javoblari ham o‘chiriladi.",
+      "assessment": "O‘quvchilar bu ish uchun olgan barcha baholar ham o‘chiriladi.",
+      "slot": "Bu vaqtga yozilganlar ham bekor qilinadi va o‘chiriladi.",
+      "whiteboard": "Doskaning barcha saqlangan versiyalari va eslatmalari ham o‘chiriladi.",
+      "event": "Ishtirokchilar ro‘yxati ham o‘chiriladi.",
+      "achievement": "Avval o‘quvchilarga berilgan nishonlarni olib tashlash kerak.",
+      "bell": "Agar dars jadvalida bu dars soati ishlatilsa, uni o‘chirib bo‘lmaydi."
     }
   }
 }

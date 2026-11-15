@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { DeleteButton } from "@/components/ui/DeleteButton";
 import { getLocale, getTranslations } from "next-intl/server";
 import { ClipboardList, Plus } from "lucide-react";
 import { Badge, Card, EmptyState, LinkButton, PageHeader } from "@/components/ui";
@@ -24,7 +25,7 @@ export default async function TeacherHomeworkList() {
           {rows.map((r) => {
             const toReview = r.assignment_submissions.filter((x) => x.status === "submitted").length;
             return (
-              <li key={r.id}><Link href={`/portal/teaching/homework/${r.id}`}><Card className="h-full hover:shadow-card">
+              <li key={r.id} className="relative"><Link href={`/portal/teaching/homework/${r.id}`}><Card className="h-full hover:shadow-card">
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
                     <p className="text-xs font-medium text-muted">{className(r.klass)} · {pick(r.subject.name, locale)}</p>
@@ -36,7 +37,8 @@ export default async function TeacherHomeworkList() {
                     {toReview > 0 && <Badge tone="warning">{t("teacher.toReviewN", { n: toReview })}</Badge>}
                   </div>
                 </div>
-              </Card></Link></li>
+              </Card></Link>
+                <DeleteButton kind="assignment" id={r.id} name={r.title} warning={t("deleting.warn.assignment")} className="absolute bottom-2 right-2" /></li>
             );
           })}
         </ul>
