@@ -641,5 +641,30 @@ begin
   perform tests.logout();
 end $$;
 
+-- ---------------------------------------------------------------------
+-- STUDENT LOGIN POOL AND ENCRYPTED PASSWORDS (administrator only)
+do $$
+declare v_class uuid; n int; denied int := 0; r record;
+begin
+  select c.id into v_class from classes c join academic_years y on y.id = c.year_id and y.is_current order by c.grade limit 1;
+  for r in select unnest(array['student', 'teacher', 'parent', 'director']) as who loop
+    perform tests.login(tests.id(r.who));
+    begin perform public.find_logins(v_class::text); exception when insufficient_privilege then denied := denied + 1; end;
+    begin perform public.take_free_login(v_class::text); exception when insufficient_privilege then denied := denied + 1; end;
+    begin perform public.create_student_logins(v_class::text, 1); exception when insufficient_privilege then denied := denied + 1; end;
+    begin perform public.login_pool(v_class); exception when insufficient_privilege then denied := denied + 1; end;
+    begin perform public.admin_store_credential(tests.id(r.who), 'x', 'y'); exception when insufficient_privilege then denied := denied + 1; end;
+    begin select count(*) into n from private.issued_credentials; exception when insufficient_privilege then denied := denied + 1; end;
+  end loop;
+  perform tests.check(denied = 24, 'only the administrator can create, hand out or read student logins and passwords');
+  perform tests.login(tests.id('admin'));
+  select count(*) into n from public.create_student_logins(v_class::text, 2);
+  perform tests.check(n = 2, 'the administrator can create ready-made student accounts');
+  perform tests.check((select count(*) from public.take_free_login(v_class::text)) = 1, 'the administrator can hand out a free login');
+  perform tests.check((select count(*) from public.find_logins(v_class::text) where password is not null) >= 2, 'the administrator can look passwords up');
+  perform tests.check(exists (select 1 from audit_logs where action = 'view_credentials'), 'every password lookup is written to the audit log');
+  perform tests.logout();
+end $$;
+
 rollback;
 \echo 'All RLS tests passed.'

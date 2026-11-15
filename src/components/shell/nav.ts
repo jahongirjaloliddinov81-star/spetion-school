@@ -1,4 +1,4 @@
-import { Images,
+import { KeyRound, Images,
   Bot, Brain, Bug, Building2, FileSearch, FileSignature, ShieldCheck, FileQuestion, FileText, FolderKanban, Globe, HelpCircle, KeySquare, Library, MessagesSquare, PackageSearch, PenLine, Table2,
   Award, BarChart3, BellRing, BookMarked, BookOpenCheck, CalendarDays, CalendarClock, ClipboardCheck,
   ClipboardList, Clock3, GraduationCap, LayoutDashboard, LifeBuoy, Megaphone, NotebookPen, Settings,
@@ -45,6 +45,7 @@ export const NAV: NavItem[] = [
   { href: "/portal/admin/content", key: "siteContent", icon: Globe, roles: ["admin", "director"], group: "admin" },
   { href: "/portal/admin/gallery", key: "gallery", icon: Images, roles: ["admin", "director"], group: "admin" },
   { href: "/portal/admin/consents", key: "consents", icon: FileSignature, roles: ["admin", "director"], group: "admin" },
+  { href: "/portal/admin/logins", key: "studentLogins", icon: KeyRound, roles: ["admin"], group: "admin" },
   { href: "/portal/admin/ai", key: "aiSettings", icon: Bot, roles: ["admin"], group: "admin" },
   { href: "/portal/admin/errors", key: "errorLog", icon: Bug, roles: ["admin"], group: "admin" },
   { href: "/portal/consent", key: "consent", icon: ShieldCheck, roles: ["parent"], group: "account" },

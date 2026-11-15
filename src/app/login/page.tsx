@@ -34,7 +34,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
         <div className="mx-auto my-auto w-full max-w-sm py-10">
           {!isSupabaseConfigured && <div className="mb-4"><Alert tone="warning">{t("notConfigured")}</Alert></div>}
           {sp.link === "expired" && <div className="mb-4"><Alert tone="warning">{t("linkExpired")}</Alert></div>}
-          <LoginForm next={sp.next} demo={process.env.NEXT_PUBLIC_DEMO_MODE === "true"} />
+          <LoginForm next={sp.next} />
           <p className="mt-8 text-center text-xs text-muted">{t("accountsNote")}</p>
         </div>
       </section>

@@ -75,7 +75,8 @@
     "consents": "Rozilik qaydlari",
     "errorLog": "Xatolar jurnali",
     "aiDocs": "AI manbalari",
-    "aiSettings": "AI sozlamalari"
+    "aiSettings": "AI sozlamalari",
+    "studentLogins": "O‘quvchi loginlari"
   },
   "search": {
     "open": "Qidirish",
@@ -1132,7 +1133,8 @@
     "savedNotes": "Saqlangan konspektlar",
     "progress": "O‘qildi",
     "notStarted": "Boshlanmagan",
-    "finished": "Tugatildi"
+    "finished": "Tugatildi",
+    "published": "Joylangan"
   },
   "lostFound": {
     "subtitle": "Yo‘qolgan narsalar haqida xabar bering va topilganlarni ko‘ring.",
@@ -1247,7 +1249,8 @@
       "in_progress": "Jarayonda",
       "completed": "Yakunlangan",
       "cancelled": "Bekor qilingan"
-    }
+    },
+    "progress": "Bajarilishi"
   },
   "reports": {
     "title": "O‘zlashtirish hisoboti",
@@ -1615,5 +1618,78 @@
     "how3": "AI faqat savol, sinf, til va tasdiqlangan maktab materiallarini oladi — hech qachon baholar, davomat yoki ismlarni emas.",
     "how4": "Har bir kishi soatiga ko‘pi bilan 40 ta savol bera oladi. Xarajatni cheklash uchun Vercel → AI Gateway’da oylik byudjet belgilang.",
     "how5": "Kredit tugasa, yordamchi o‘quvchilarni sahifalar va materiallarga yo‘naltirishda davom etadi, xato esa Xatolar jurnalida ko‘rinadi."
+  },
+  "welcome": {
+    "step": "Birinchi kirish",
+    "title": "Spetion’ga xush kelibsiz!",
+    "subtitle": "Ma’lumotlaringizni bir marta to‘ldiring. Ularni o‘qituvchilaringiz va maktab ma’muriyati ko‘radi.",
+    "firstName": "Ism",
+    "lastName": "Familiya",
+    "gender": "Jins",
+    "genders": {
+      "male": "O‘g‘il bola",
+      "female": "Qiz bola"
+    },
+    "class": "Sinf",
+    "chooseClass": "Sinfingizni tanlang",
+    "birthDate": "Tug‘ilgan sana",
+    "phone": "Telefoningiz (ixtiyoriy)",
+    "phoneHint": "Faqat o‘z telefoningiz bo‘lsa.",
+    "save": "Saqlash va davom etish",
+    "privacy": "Bu ma’lumotlarni faqat maktab xodimlari ko‘radi.",
+    "error": {
+      "name": "Ism va familiyangizni yozing (kamida 2 harfdan).",
+      "gender": "Jinsingizni tanlang.",
+      "class": "Sinfingizni tanlang.",
+      "birth": "Tug‘ilgan sanani tekshiring.",
+      "phone": "Telefon raqamini tekshiring (raqamlar, +, bo‘sh joy).",
+      "generic": "Saqlab bo‘lmadi. Qayta urinib ko‘ring."
+    }
+  },
+  "logins": {
+    "title": "O‘quvchi loginlari",
+    "subtitle": "Tayyor o‘quvchi hisoblari: sinf uchun yarating, bittasini bering va istalgan login va parolni toping.",
+    "class": "Sinf",
+    "chooseClass": "Sinfni tanlang",
+    "count": "Nechta",
+    "create": "Hisoblar yaratish",
+    "createdN": "{n} ta hisob yaratildi.",
+    "print": "Varaqni chop etish",
+    "printClass": "Loginlarni chop etish",
+    "sheetTitle": "Yangi o‘quvchi loginlari",
+    "take": "Bo‘sh login bering",
+    "takeTitle": "Login berish",
+    "takeText": "Sinfning ishlatilmagan hisoblaridan birini tasodifiy tanlab, berilgan deb belgilaydi. O‘quvchi birinchi kirishda ismini yozadi.",
+    "createTitle": "Sinf uchun hisoblar yaratish",
+    "createText": "Loginlar 8b-01, 8b-02… ko‘rinishida bo‘ladi. Har biriga alohida parol.",
+    "login": "Login",
+    "password": "Parol",
+    "name": "Ism",
+    "site": "Sayt",
+    "status": "Holat",
+    "show": "Ko‘rsatish",
+    "notStored": "saqlanmagan — Foydalanuvchilar sahifasida «Yangi parol»ni bosing",
+    "changed": "o‘quvchi o‘zgartirgan",
+    "freeN": "{n} ta bo‘sh",
+    "empty": "Bu sinfda hali hisob yo‘q. O‘ng tomonda yarating.",
+    "noClasses": "Avval sinflarni yarating (Maktab sozlamalari → Sinflar).",
+    "state": {
+      "free": "Berilmagan",
+      "given": "Berilgan",
+      "active": "Ma’lumot to‘ldirilgan"
+    },
+    "sqlTitle": "Supabase’da bajarish",
+    "sqlText": "Supabase → SQL Editor → bitta qatorni qo‘ying → Run.",
+    "sqlCreate": "8-B sinfi uchun 25 ta hisob yaratish",
+    "sqlTake": "8-B dan bitta bo‘sh login berish",
+    "sqlClass": "8-B ning barcha login va parollari",
+    "sqlSearch": "ism, login yoki o‘quvchi kodi bo‘yicha qidirish",
+    "sqlSafety": "Parollar shifrlangan holda saqlanadi. Ularni faqat administrator o‘qiy oladi va har bir ko‘rish qayd etiladi.",
+    "error": {
+      "notAllowed": "Buni faqat administrator bajara oladi.",
+      "invalid": "Sinf va sonni tekshiring (1–60).",
+      "noFree": "Bu sinfda bo‘sh login qolmadi. Avval yana yarating.",
+      "generic": "Xatolik yuz berdi. Qayta urinib ko‘ring."
+    }
   }
 }
