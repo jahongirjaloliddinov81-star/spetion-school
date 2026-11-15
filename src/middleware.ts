@@ -22,9 +22,11 @@ export async function middleware(request: NextRequest) {
     },
   });
 
-  // Validates the JWT with Supabase Auth (do not trust getSession() on the server).
-  const { data } = await supabase.auth.getUser();
-  if (isPortal && !data.user) {
+  // Verifies the JWT signature (locally with the project's signing keys, or with
+  // Supabase Auth when the project still uses a shared secret) and refreshes an
+  // expired session. Never trust getSession() on the server.
+  const { data } = await supabase.auth.getClaims();
+  if (isPortal && !data?.claims?.sub) {
     const login = new URL("/login", request.url);
     login.searchParams.set("next", request.nextUrl.pathname + request.nextUrl.search);
     return NextResponse.redirect(login);
