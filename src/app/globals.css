@@ -21,7 +21,7 @@
   --c-bg: #050505;
   --c-surface: #0b0b0d;
   --c-surface-2: #131316;
-  --c-glass: rgb(11 11 13 / 0.62);
+  --c-glass: rgb(11 11 13 / 0.88);
   --c-line: rgb(255 255 255 / 0.09);
   --c-line-strong: rgb(255 255 255 / 0.18);
   --c-fg: #f5f5f6;
@@ -63,7 +63,7 @@
   --c-bg: #f6f6f7;
   --c-surface: #ffffff;
   --c-surface-2: #f1f1f3;
-  --c-glass: rgb(255 255 255 / 0.75);
+  --c-glass: rgb(255 255 255 / 0.9);
   --c-line: #e4e4e7;
   --c-line-strong: #d4d4d8;
   --c-fg: #18181b;
@@ -171,6 +171,10 @@ h1, h2, h3, .font-display { font-family: var(--font-display); letter-spacing: -0
   background: var(--c-glass);
   backdrop-filter: saturate(160%) blur(14px);
   -webkit-backdrop-filter: saturate(160%) blur(14px);
+}
+/* browsers without blur: a solid bar, so page text never shows through the top bar */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass { background: var(--c-surface); }
 }
 .row-y { padding-top: var(--row-y); padding-bottom: var(--row-y); }
 

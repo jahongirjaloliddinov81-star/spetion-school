@@ -3,7 +3,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
-import { LogOut, Menu, Search, X } from "lucide-react";
+import { LogOut, PanelLeftClose, PanelLeftOpen, Search } from "lucide-react";
 import { cn } from "@/lib/cn";
 import type { Role } from "@/lib/types";
 import { Avatar } from "@/components/ui";
@@ -36,6 +36,12 @@ export function Shell({ role, userId, fullName, collapsed: initialCollapsed, unr
   const compactSide = collapsed || narrow;
   const [mobileOpen, setMobileOpen] = useState(false);
   useEffect(() => { setMobileOpen(false); }, [path]);
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setMobileOpen(false); };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [mobileOpen]);
 
   const toggle = () => {
     setCollapsed((c) => { void setSidebarCollapsed(!c); return !c; });
@@ -87,17 +93,12 @@ export function Shell({ role, userId, fullName, collapsed: initialCollapsed, unr
       <Backdrop />
       {/* Desktop sidebar */}
       <aside className={cn("glass sticky top-0 hidden h-dvh shrink-0 flex-col border-r border-line transition-[width] duration-200 md:flex", compactSide ? "w-[76px]" : "w-64")}>
-        <div className={cn("flex h-16 items-center px-5", compactSide && "justify-center px-0")}>
-          {narrow ? (
-            <Link href="/portal"><Logo compact /></Link>
-          ) : (
-            // clicking the logo collapses / expands the side menu
-            <button type="button" onClick={toggle} aria-expanded={!collapsed}
-              aria-label={collapsed ? t("nav.expand") : t("nav.collapse")} title={collapsed ? t("nav.expand") : t("nav.collapse")}
-              className="rounded-[12px] outline-offset-4 transition-opacity hover:opacity-85">
-              <Logo compact={compactSide} />
-            </button>
-          )}
+        <div className={cn("flex h-16 items-center px-4", compactSide && "justify-center px-0")}>
+          {/* the logo opens / hides the menu at every width: on desktop it collapses the
+              side menu, on tablets (icon-only menu) it opens the full menu over the page */}
+          <LogoToggle compact={compactSide} expanded={!compactSide}
+            label={compactSide ? t("nav.expand") : t("nav.collapse")}
+            onClick={narrow ? () => setMobileOpen(true) : toggle} />
         </div>
         {nav(compactSide)}
         <div className="border-t border-line p-3">
@@ -107,12 +108,11 @@ export function Shell({ role, userId, fullName, collapsed: initialCollapsed, unr
 
       {/* Mobile drawer */}
       {mobileOpen && (
-        <div className="fixed inset-0 z-50 md:hidden" role="dialog" aria-modal="true" aria-label={t("nav.primary")}>
+        <div className="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-label={t("nav.primary")}>
           <div className="absolute inset-0 bg-navy/40 backdrop-blur-sm" onClick={() => setMobileOpen(false)} />
           <aside className="animate-rise absolute inset-y-0 left-0 flex w-[min(20rem,85vw)] flex-col border-r border-line bg-surface shadow-lift">
-            <div className="flex h-16 items-center justify-between px-5">
-              <Logo />
-              <button onClick={() => setMobileOpen(false)} className="grid size-10 place-items-center rounded-full hover:bg-surface-2" aria-label={t("common.close")}><X className="size-5" /></button>
+            <div className="flex h-16 items-center px-4">
+              <LogoToggle compact={false} expanded label={t("nav.collapse")} onClick={() => setMobileOpen(false)} />
             </div>
             {nav(false)}
             <div className="border-t border-line p-3"><UserMenu name={fullName} role={role} placement="sidebar" /></div>
@@ -123,7 +123,8 @@ export function Shell({ role, userId, fullName, collapsed: initialCollapsed, unr
       <div className="flex min-w-0 flex-1 flex-col">
         <header className="glass sticky top-0 z-40 border-b border-line">
           <div className="flex h-16 items-center gap-3 px-4 sm:px-6">
-            <button onClick={() => setMobileOpen(true)} className="grid size-10 place-items-center rounded-full hover:bg-surface-2 md:hidden" aria-label={t("nav.open")}><Menu className="size-5" /></button>
+            <button type="button" onClick={() => setMobileOpen(true)} aria-expanded={mobileOpen} aria-label={t("nav.open")} title={t("nav.open")}
+              className="rounded-[12px] transition-opacity hover:opacity-85 md:hidden"><Logo compact /></button>
             <nav aria-label={t("nav.breadcrumbs")} className="hidden min-w-0 text-sm md:block">
               <ol className="flex items-center gap-1.5 text-muted">
                 <li><Link href="/portal" className="hover:text-fg">Spetion</Link></li>
@@ -155,6 +156,24 @@ export function Shell({ role, userId, fullName, collapsed: initialCollapsed, unr
         </ul>
       </nav>
     </div>
+  );
+}
+
+/** The Spetion logo as the one control that opens and hides the menu. */
+function LogoToggle({ compact, expanded, label, onClick }: { compact: boolean; expanded: boolean; label: string; onClick: () => void }) {
+  return (
+    <button type="button" onClick={onClick} aria-expanded={expanded} aria-label={label} title={label}
+      className={cn("group/logo flex items-center gap-2 rounded-[14px] p-1 transition-colors hover:bg-white/[0.05]", !compact && "w-full justify-between")}>
+      <span className="relative">
+        <Logo compact={compact} />
+        {compact && (
+          <span className="absolute inset-y-0 left-0 grid size-9 place-items-center rounded-[11px] bg-surface-2 text-fg opacity-0 transition-opacity group-hover/logo:opacity-100 group-focus-visible/logo:opacity-100" aria-hidden>
+            <PanelLeftOpen className="size-5" />
+          </span>
+        )}
+      </span>
+      {!compact && <PanelLeftClose className="size-[18px] shrink-0 text-muted transition-colors group-hover/logo:text-fg" aria-hidden />}
+    </button>
   );
 }
 
