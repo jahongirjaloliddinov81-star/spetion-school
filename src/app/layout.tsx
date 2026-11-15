@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   description: "Spetion Private School — Uchkurgan, Namangan Region. Grades 1–11.",
 };
 export const viewport: Viewport = {
-  themeColor: [{ media: "(prefers-color-scheme: light)", color: "#155EEF" }, { media: "(prefers-color-scheme: dark)", color: "#0b1220" }],
+  themeColor: "#050505",
 };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
@@ -19,7 +19,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   return (
     <html
       lang={locale}
-      data-theme={prefs?.theme ?? "system"}
+      data-theme={prefs?.theme ?? "dark"}
       data-accent={prefs?.accent ?? "spetion"}
       data-density={prefs?.density ?? "comfortable"}
       data-motion={prefs?.reduced_motion ? "reduced" : "full"}

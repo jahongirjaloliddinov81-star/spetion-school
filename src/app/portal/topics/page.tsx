@@ -12,7 +12,7 @@ import type { L10n } from "@/lib/types";
 
 export const metadata = { title: "My topics" };
 const LEVELS = ["not_understood", "need_practice", "partial", "understood", "mastered"] as const;
-const COLORS = ["bg-danger text-white", "bg-warning text-white", "bg-[#EAB308] text-white", "bg-primary text-on-primary", "bg-success text-white"];
+const COLORS = ["bg-danger text-white", "bg-warning text-white", "bg-[#EAB308] text-white", "bg-primary-fill text-on-primary", "bg-success text-white"];
 
 async function setLevel(topicId: string, level: string) {
   "use server";

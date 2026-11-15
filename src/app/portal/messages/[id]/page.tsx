@@ -45,7 +45,7 @@ export default async function ConversationPage({ params, searchParams }: { param
           return (
             <li key={m.id} className={cn("flex gap-2", mine && "flex-row-reverse")}>
               <Avatar name={nameOf(m.author_id)} className="size-8" />
-              <div className={cn("max-w-[80%] rounded-2xl px-4 py-2.5 text-sm", mine ? "bg-primary text-on-primary" : "border border-line bg-surface")}>
+              <div className={cn("max-w-[80%] rounded-2xl px-4 py-2.5 text-sm", mine ? "bg-primary-fill text-on-primary" : "border border-line bg-surface")}>
                 <p className="whitespace-pre-wrap">{m.body}</p>
                 {filesOf(m.id).length > 0 && (
                   <ul className="mt-2 space-y-1.5">

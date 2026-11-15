@@ -44,7 +44,7 @@
     "gradebook": "Baholash jurnali",
     "takeAttendance": "Davomatni belgilash",
     "teacherHomework": "Uy vazifalari",
-    "classes": "Sinflar",
+    "classes": "Sinflar va reyting",
     "users": "Foydalanuvchilar",
     "studyNotes": "Qisqa konspektlar",
     "planner": "O‘quv rejasi",
@@ -76,7 +76,9 @@
     "errorLog": "Xatolar jurnali",
     "aiDocs": "AI manbalari",
     "aiSettings": "AI sozlamalari",
-    "studentLogins": "O‘quvchi loginlari"
+    "studentLogins": "O‘quvchi loginlari",
+    "attendanceOverview": "Davomat tahlili",
+    "teachersPage": "O‘qituvchilar"
   },
   "search": {
     "open": "Qidirish",
@@ -159,13 +161,18 @@
       "gallery": "Galereya",
       "library": "Kutubxona",
       "contact": "Aloqa",
-      "login": "Kirish"
+      "login": "Kirish",
+      "programmes": "Dasturlar",
+      "approach": "Yondashuv",
+      "ecosystem": "Raqamli ta’lim",
+      "facilities": "Imkoniyatlar",
+      "achievements": "Yutuqlar"
     },
     "hero": {
       "badge": "1–11-sinflar · Uchqo‘rg‘on",
-      "headline": "Bilimni shakllantiramiz, kelajakni yaratamiz.",
-      "intro": "Namangan viloyati, Uchqo‘rg‘on tumanidagi 1–11-sinflar uchun xususiy maktab.",
-      "explore": "Maktab bilan tanishish",
+      "headline": "Chegarasiz ta’lim. Chegarasiz kelajak.",
+      "intro": "O‘quvchilarni bilim, ijodkorlik, texnologiya va hayotiy ko‘nikmalar bilan qurollantiruvchi innovatsion ta’lim muhiti.",
+      "explore": "Maktab bilan tanishing",
       "portal": "O‘quvchi portali",
       "location": "O‘zbekiston, Namangan viloyati, Uchqo‘rg‘on tumani"
     },
@@ -188,7 +195,10 @@
       "primary": "Boshlang‘ich",
       "middle": "O‘rta",
       "senior": "Yuqori",
-      "subjects": "Fanlar"
+      "subjects": "Fanlar",
+      "primaryText": "O‘qish, yozish, matematika va olamga qiziqish.",
+      "middleText": "Tillar, tabiiy va ijtimoiy fanlar bo‘yicha keng o‘quv dasturi.",
+      "seniorText": "Chuqur o‘rganish va maktabdan keyingi bosqichga tayyorgarlik."
     },
     "features": {
       "journal": {
@@ -214,6 +224,14 @@
       "parents": {
         "title": "Ota-onalar portali",
         "text": "Ota-onalar farzandining o‘zlashtirishini kuzatadi va o‘qituvchilar bilan aloqada bo‘ladi."
+      },
+      "exams": {
+        "title": "Onlayn imtihonlar",
+        "text": "Avtomatik saqlanadigan va darhol natija beradigan vaqtli testlar."
+      },
+      "assistant": {
+        "title": "AI o‘quv yordamchisi",
+        "text": "Tasdiqlangan maktab materiallariga asoslangan bosqichma-bosqich tushuntirishlar."
       }
     },
     "teachers": {
@@ -239,7 +257,10 @@
       "title": "Maktab hayoti",
       "empty": "Tasdiqlangan suratlar shu yerda paydo bo‘ladi.",
       "consent": "O‘quvchilar suratlarini faqat ota-onalar roziligi bilan e’lon qilamiz.",
-      "video": "Video"
+      "video": "Video",
+      "close": "Yopish",
+      "previous": "Oldingi rasm",
+      "next": "Keyingi rasm"
     },
     "library": {
       "title": "Raqamli kutubxona va konspektlar",
@@ -261,7 +282,46 @@
       "privacy": "Ma’lumotlaringizdan faqat xabaringizga javob berish uchun foydalanamiz."
     },
     "footer": {
-      "privacy": "O‘quvchilar ma’lumotlari maxfiy va himoyalangan."
+      "privacy": "O‘quvchilar ma’lumotlari maxfiy va himoyalangan.",
+      "school": "Maktab",
+      "platform": "Platforma"
+    },
+    "approach": {
+      "title": "Har bir o‘quvchini qanday qo‘llab-quvvatlaymiz",
+      "subtitle": "O‘qituvchilar, o‘quvchilar va ota-onalar yagona muhitda birga ishlaydi.",
+      "personal": {
+        "title": "Shaxsiy e’tibor",
+        "text": "Har bir o‘quvchining baholari, uy vazifalari va davomati alohida kuzatiladi."
+      },
+      "progress": {
+        "title": "Ko‘rinadigan natija",
+        "text": "Aniq izohlar va grafiklar nima yaxshi ekanini va nimani mashq qilish kerakligini ko‘rsatadi."
+      },
+      "family": {
+        "title": "Oila ishtiroki",
+        "text": "Ota-onalar farzandining natijalarini ko‘radi va o‘qituvchilar bilan bevosita gaplashadi."
+      },
+      "safe": {
+        "title": "Xavfsiz va maxfiy",
+        "text": "O‘quvchi ma’lumotlari himoyalangan; har kim faqat ruxsat etilganini ko‘radi."
+      }
+    },
+    "ecosystem": {
+      "title": "Butun maktab uchun yagona raqamli muhit",
+      "subtitle": "O‘quvchilar, ota-onalar va o‘qituvchilarga kerak bo‘lgan hamma narsa — o‘zbek, rus va ingliz tillarida, istalgan qurilmada."
+    },
+    "facilities": {
+      "title": "Maktab imkoniyatlari",
+      "pending": "Maktab imkoniyatlari haqidagi ma’lumotni maktab ma’muriyati e’lon qiladi."
+    },
+    "achievements": {
+      "title": "O‘quvchilar yutuqlari",
+      "empty": "O‘quvchilar yutuqlari maktab tomonidan shu yerda e’lon qilinadi."
+    },
+    "cta": {
+      "title": "Biz bilan o‘qishga tayyormisiz?",
+      "text": "Qabul haqida so‘rash uchun maktab bilan bog‘laning yoki o‘quvchi portaliga kiring.",
+      "contact": "Maktab bilan bog‘lanish"
     }
   },
   "clock": {
@@ -1303,7 +1363,11 @@
       "full": "O‘rinni ko‘rsatish (faqat o‘ziniki)"
     },
     "weights": "Baholash turlari bo‘yicha reyting vaznlari",
-    "notifyParents": "Ota-onalarga dars qoldirish va kechikishlar haqida xabar berish"
+    "notifyParents": "Ota-onalarga dars qoldirish va kechikishlar haqida xabar berish",
+    "needYearTitle": "Avval o‘quv yilini yarating",
+    "needYearText": "«Yillar va choraklar» bo‘limini oching, yilni qo‘shing (masalan 2026–2027) va «Joriy qilish»ni bosing. Shundan keyin bu yerda sinflar qo‘shasiz.",
+    "needYearButton": "Yillar va choraklarga o‘tish",
+    "noClassesYet": "Hali sinf yo‘q — birinchisini pastda qo‘shing."
   },
   "topics": {
     "subtitle": "Har bir mavzuni qanchalik bilishingizni belgilang — bu takrorlashni rejalashtirishga yordam beradi.",
@@ -1691,5 +1755,72 @@
       "noFree": "Bu sinfda bo‘sh login qolmadi. Avval yana yarating.",
       "generic": "Xatolik yuz berdi. Qayta urinib ko‘ring."
     }
+  },
+  "ranking": {
+    "title": "Sinflar va reyting",
+    "subtitle": "Elektron jurnal asosida hisoblanadi — har bir ko‘rsatkich haqiqiy baholar, davomat va uy vazifalaridan olinadi.",
+    "noClasses": "Avval Maktab sozlamalarida o‘quv yili va sinflarni yarating.",
+    "students": "O‘quvchilar",
+    "classAverage": "Sinf o‘rtachasi",
+    "outOf5": "5 dan",
+    "attendance": "Davomat",
+    "homework": "Uy vazifasi bajarilishi",
+    "homeworkDone": "Bajarilgan vazifalar",
+    "homeworkGiven": "Berilgan vazifalar",
+    "podium": "Sinf peshqadamlari",
+    "formula": "O‘rtacha: har bir baho 5 ballik shkalaga o‘tkaziladi, turiga qarab vaznlanadi, fan bo‘yicha va keyin fanlar bo‘yicha o‘rtacha olinadi. Teng natijalar bir o‘rinni bo‘lishadi.",
+    "exportClass": "Excel: sinf hisoboti",
+    "filter": "Saralash",
+    "trend": "O‘zgarish (14 kun)",
+    "openProfile": "{name} profilini ochish",
+    "subjects": "Fanlar bo‘yicha o‘rtacha",
+    "monthly": "Oylik o‘rtacha",
+    "view": {
+      "all": "Barcha o‘quvchilar",
+      "top5": "Top 5",
+      "top10": "Top 10",
+      "lowest": "Eng past natija",
+      "attHigh": "Eng yuqori davomat",
+      "attLow": "Eng past davomat"
+    },
+    "position": "Sinfdagi o‘rni",
+    "absences": "{n} qoldirgan · {late} kechikkan",
+    "toCorrect": "{n} ta tuzatish kerak",
+    "recentMarks": "So‘nggi baholar",
+    "attendanceHistory": "Davomat tarixi",
+    "perfectAttendance": "Qoldirilgan yoki kechikilgan dars yo‘q.",
+    "parents": "Ota-onalar",
+    "code": "O‘quvchi kodi"
+  },
+  "attOverview": {
+    "title": "Davomat tahlili",
+    "subtitle": "To‘g‘ridan-to‘g‘ri darslardagi davomat yozuvlaridan hisoblanadi.",
+    "period": "Davr",
+    "lastDays": "So‘nggi {n} kun",
+    "rate": "Davomat darajasi",
+    "days": "{n} o‘quv kuni",
+    "lessonRecords": "dars yozuvlari",
+    "excusedN": "{n} sababli",
+    "trend": "Davomat dinamikasi",
+    "daily": "Kunlik darslar holati bo‘yicha",
+    "ranking": "O‘quvchilar davomat reytingi",
+    "formula": "Daraja = (kelgan + kechikkan) ÷ barcha dars yozuvlari.",
+    "attention": "E’tibor talab qiladigan o‘quvchilar",
+    "attentionRule": "Davomat 90% dan past yoki shu davrda 12 va undan ko‘p dars qoldirgan.",
+    "noneAttention": "Bu davrda e’tibor talab qiladigan o‘quvchi yo‘q."
+  },
+  "teachersPage": {
+    "title": "O‘qituvchilar",
+    "subtitle": "Dars jadvalidagi yuklama va so‘nggi 30 kundagi jurnaldagi faollik.",
+    "export": "Excel: o‘qituvchilar yuklamasi",
+    "empty": "Hali faol o‘qituvchilar yo‘q.",
+    "lastActivity": "So‘nggi faollik: {when}",
+    "noActivity": "Jurnalda hali faollik yo‘q",
+    "noSubjects": "Jadvalda hali fanlar yo‘q",
+    "lessons": "Haftalik darslar",
+    "classes": "Sinflar",
+    "marks": "Baholar (30 kun)",
+    "homework": "Uy vazifalari (30 kun)",
+    "lastActivityShort": "So‘nggi faollik"
   }
 }

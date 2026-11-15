@@ -163,7 +163,7 @@ export function Board({ initial, readOnly, onSave, title }: { initial: BoardData
   const save = async () => { if (!onSave) return; setStatus("saving"); const ok = await onSave({ pages }); setStatus(ok ? "saved" : "error"); if (ok) setDirty(false); };
 
   const tools: [Tool, typeof Pen][] = readOnly ? [["pan", Hand]] : [["select", MousePointer2], ["pen", Pen], ["highlighter", Highlighter], ["eraser", Eraser], ["line", Minus], ["arrow", ArrowUpRight], ["rect", Square], ["ellipse", Circle], ["text", Type], ["formula", Sigma], ["pan", Hand]];
-  const btn = (active: boolean) => cn("grid size-9 place-items-center rounded-lg transition-colors", active ? "bg-primary text-on-primary" : "hover:bg-surface-2");
+  const btn = (active: boolean) => cn("grid size-9 place-items-center rounded-lg transition-colors", active ? "bg-primary-fill text-on-primary" : "hover:bg-surface-2");
 
   return (
     <div className="space-y-2">
@@ -185,7 +185,7 @@ export function Board({ initial, readOnly, onSave, title }: { initial: BoardData
         <span className="w-12 text-center text-xs tabular-nums">{Math.round(zoom * 100)}%</span>
         <button type="button" className={btn(false)} onClick={() => { setZoom((z) => Math.max(0.5, z / 1.25)); }} aria-label={t("zoomOut")}><ZoomOut className="size-4" /></button>
         <button type="button" className={btn(false)} onClick={exportPng} aria-label={t("export")} title={t("export")}><Download className="size-4" /></button>
-        {onSave && <button type="button" onClick={save} className="ml-auto inline-flex h-9 items-center gap-2 rounded-lg bg-primary px-3 text-sm font-medium text-on-primary"><Save className="size-4" />{status === "saving" ? t("saving") : t("save")}</button>}
+        {onSave && <button type="button" onClick={save} className="ml-auto inline-flex h-9 items-center gap-2 rounded-lg bg-primary-fill px-3 text-sm font-medium text-on-primary"><Save className="size-4" />{status === "saving" ? t("saving") : t("save")}</button>}
         {onSave && <span className="text-xs text-muted" role="status">{status === "saved" && !dirty ? t("saved") : status === "error" ? t("saveError") : dirty ? t("unsaved") : ""}</span>}
       </div>
       <div className="overflow-hidden rounded-[var(--radius)] border border-line bg-white shadow-card">

@@ -35,7 +35,7 @@ export function NotificationBell({ userId, initialUnread }: { userId: string; in
       <Link href="/portal/notifications" className="relative grid size-10 place-items-center rounded-full border border-line bg-surface hover:border-line-strong">
         <Bell className="size-[18px]" aria-hidden /><span className="sr-only">{t("notifications")}</span>
         {unread > 0 && (
-          <span className="absolute -right-0.5 -top-0.5 grid min-w-5 place-items-center rounded-full bg-danger px-1 text-[0.65rem] font-bold text-white ring-2 ring-surface">
+          <span className="absolute -right-0.5 -top-0.5 grid min-w-5 place-items-center rounded-full bg-primary-fill px-1 text-[0.65rem] font-bold text-white ring-2 ring-surface">
             {unread > 99 ? "99+" : unread}
           </span>
         )}

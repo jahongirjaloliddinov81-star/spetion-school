@@ -100,9 +100,10 @@ export async function LeadershipDashboard({ supabase, profile, prefs }: { supaba
           <Card>
             <CardHeader title={t("director.quickLinks")} />
             <div className="grid grid-cols-2 gap-2">
-              {[{ href: "/portal/school/classes", label: t("nav.classes") }, { href: "/portal/announcements/new", label: t("announcements.new") },
+              {[{ href: "/portal/school/classes", label: t("nav.classes") }, { href: "/portal/school/attendance", label: t("nav.attendanceOverview") },
+                { href: "/portal/school/teachers", label: t("nav.teachersPage") }, { href: "/portal/announcements/new", label: t("announcements.new") },
                 { href: "/portal/calendar", label: t("nav.calendar") }, { href: "/portal/help", label: t("nav.help") }].map((q) => (
-                <Link key={q.href} href={q.href} className="rounded-xl border border-line p-3 text-sm font-medium hover:border-primary hover:bg-primary-soft">{q.label}</Link>
+                <Link key={q.href} href={q.href} className="card-hover rounded-xl border border-line bg-white/[0.02] p-3 text-sm font-medium hover:border-[#ef233c]/50">{q.label}</Link>
               ))}
             </div>
           </Card>

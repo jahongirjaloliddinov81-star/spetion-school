@@ -44,7 +44,7 @@
     "gradebook": "Gradebook",
     "takeAttendance": "Take attendance",
     "teacherHomework": "Homework",
-    "classes": "Classes",
+    "classes": "Classes & ranking",
     "users": "Users",
     "studyNotes": "Study notes",
     "planner": "Study planner",
@@ -76,7 +76,9 @@
     "errorLog": "Error log",
     "aiDocs": "AI sources",
     "aiSettings": "AI settings",
-    "studentLogins": "Student logins"
+    "studentLogins": "Student logins",
+    "attendanceOverview": "Attendance overview",
+    "teachersPage": "Teachers"
   },
   "search": {
     "open": "Search",
@@ -159,14 +161,19 @@
       "gallery": "Gallery",
       "library": "Library",
       "contact": "Contact",
-      "login": "Sign in"
+      "login": "Sign in",
+      "programmes": "Programmes",
+      "approach": "Approach",
+      "ecosystem": "Digital learning",
+      "facilities": "Facilities",
+      "achievements": "Achievements"
     },
     "hero": {
       "badge": "Grades 1–11 · Uchkurgan",
-      "headline": "Building Knowledge. Creating Futures.",
-      "intro": "A private school for Grades 1–11 in Uchkurgan, Namangan Region.",
-      "explore": "Explore the school",
-      "portal": "Student portal",
+      "headline": "Education Without Limits. A Future Without Boundaries.",
+      "intro": "An innovative learning environment empowering students with knowledge, creativity, technology and lifelong skills.",
+      "explore": "Explore Our School",
+      "portal": "Student Portal",
       "location": "Uchkurgan District, Namangan Region, Uzbekistan"
     },
     "illus": {
@@ -188,7 +195,10 @@
       "primary": "Primary",
       "middle": "Middle",
       "senior": "Senior",
-      "subjects": "Subjects"
+      "subjects": "Subjects",
+      "primaryText": "Reading, writing, mathematics and curiosity about the world.",
+      "middleText": "A broad curriculum across languages, sciences and humanities.",
+      "seniorText": "Deeper study and preparation for the next step after school."
     },
     "features": {
       "journal": {
@@ -214,6 +224,14 @@
       "parents": {
         "title": "Parent portal",
         "text": "Parents follow progress and stay in touch with teachers."
+      },
+      "exams": {
+        "title": "Online examinations",
+        "text": "Timed tests with automatic saving and instant results."
+      },
+      "assistant": {
+        "title": "AI study assistant",
+        "text": "Step-by-step explanations based on approved school materials."
       }
     },
     "teachers": {
@@ -239,7 +257,10 @@
       "title": "School life",
       "empty": "Approved photos will appear here.",
       "consent": "We only publish photos of students with parental consent.",
-      "video": "Video"
+      "video": "Video",
+      "close": "Close",
+      "previous": "Previous photo",
+      "next": "Next photo"
     },
     "library": {
       "title": "Digital library & study notes",
@@ -261,7 +282,46 @@
       "privacy": "We use your details only to answer your message."
     },
     "footer": {
-      "privacy": "Student data is private and protected."
+      "privacy": "Student data is private and protected.",
+      "school": "School",
+      "platform": "Platform"
+    },
+    "approach": {
+      "title": "How we support every learner",
+      "subtitle": "Teachers, students and parents work together in one connected environment.",
+      "personal": {
+        "title": "Personal attention",
+        "text": "Each student's marks, homework and attendance are followed individually."
+      },
+      "progress": {
+        "title": "Visible progress",
+        "text": "Clear feedback and progress charts show what is going well and what needs practice."
+      },
+      "family": {
+        "title": "Families involved",
+        "text": "Parents see their child's progress and can talk with teachers directly."
+      },
+      "safe": {
+        "title": "Safe and private",
+        "text": "Student data is protected; each person sees only what they are allowed to see."
+      }
+    },
+    "ecosystem": {
+      "title": "One digital ecosystem for the whole school",
+      "subtitle": "Everything students, parents and teachers need — in Uzbek, Russian and English, on any device."
+    },
+    "facilities": {
+      "title": "School facilities",
+      "pending": "Information about the school's facilities will be published by the school administration."
+    },
+    "achievements": {
+      "title": "Student achievements",
+      "empty": "Student achievements will be published here by the school."
+    },
+    "cta": {
+      "title": "Ready to learn with us?",
+      "text": "Contact the school to ask about admission, or sign in to the student portal.",
+      "contact": "Contact the school"
     }
   },
   "clock": {
@@ -1303,7 +1363,11 @@
       "full": "Show positions (own position only)"
     },
     "weights": "Ranking weights by assessment type",
-    "notifyParents": "Notify parents about absences and late arrivals"
+    "notifyParents": "Notify parents about absences and late arrivals",
+    "needYearTitle": "First create the academic year",
+    "needYearText": "Open Years & terms, add the year (for example 2026–2027), then press “Make current”. After that you can add classes here.",
+    "needYearButton": "Go to Years & terms",
+    "noClassesYet": "No classes yet — add the first one below."
   },
   "topics": {
     "subtitle": "Mark how well you know each topic — it helps you plan revision.",
@@ -1691,5 +1755,72 @@
       "noFree": "No free logins left in this class. Create more first.",
       "generic": "Something went wrong. Please try again."
     }
+  },
+  "ranking": {
+    "title": "Classes & ranking",
+    "subtitle": "Calculated from the electronic journal — every figure comes from real marks, attendance and homework.",
+    "noClasses": "Create the academic year and classes in School setup first.",
+    "students": "Students",
+    "classAverage": "Class average",
+    "outOf5": "out of 5",
+    "attendance": "Attendance",
+    "homework": "Homework completion",
+    "homeworkDone": "Homework done",
+    "homeworkGiven": "Homework given",
+    "podium": "Top of the class",
+    "formula": "Average: every mark on the 5-point scale, weighted by type, averaged per subject, then across subjects. Equal averages share a place.",
+    "exportClass": "Excel: class report",
+    "filter": "Filter",
+    "trend": "Trend (14 days)",
+    "openProfile": "Open {name}'s profile",
+    "subjects": "Subject averages",
+    "monthly": "Monthly average",
+    "view": {
+      "all": "All students",
+      "top5": "Top 5",
+      "top10": "Top 10",
+      "lowest": "Lowest performance",
+      "attHigh": "Highest attendance",
+      "attLow": "Lowest attendance"
+    },
+    "position": "Class position",
+    "absences": "{n} absent · {late} late",
+    "toCorrect": "{n} to correct",
+    "recentMarks": "Recent marks",
+    "attendanceHistory": "Attendance history",
+    "perfectAttendance": "No absences or late arrivals.",
+    "parents": "Parents",
+    "code": "Student code"
+  },
+  "attOverview": {
+    "title": "Attendance overview",
+    "subtitle": "Counted directly from the lesson attendance records.",
+    "period": "Period",
+    "lastDays": "Last {n} days",
+    "rate": "Attendance rate",
+    "days": "{n} school days",
+    "lessonRecords": "lesson records",
+    "excusedN": "{n} excused",
+    "trend": "Attendance trend",
+    "daily": "Lessons per day by status",
+    "ranking": "Student attendance ranking",
+    "formula": "Rate = (present + late) ÷ all lesson records.",
+    "attention": "Students requiring attention",
+    "attentionRule": "Below 90% attendance, or 12 or more missed lessons in this period.",
+    "noneAttention": "Nobody needs attention in this period."
+  },
+  "teachersPage": {
+    "title": "Teachers",
+    "subtitle": "Workload from the timetable and activity in the journal over the last 30 days.",
+    "export": "Excel: teacher workload",
+    "empty": "No active teachers yet.",
+    "lastActivity": "Last activity: {when}",
+    "noActivity": "No journal activity yet",
+    "noSubjects": "No subjects in the timetable yet",
+    "lessons": "Lessons per week",
+    "classes": "Classes",
+    "marks": "Marks (30 d)",
+    "homework": "Homework (30 d)",
+    "lastActivityShort": "Last activity"
   }
 }

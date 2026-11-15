@@ -7,6 +7,7 @@ import { Logo } from "@/components/shell/Logo";
 import { LanguageSwitcher } from "@/components/shell/LanguageSwitcher";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
 import { getSession } from "@/lib/session";
+import { Backdrop } from "@/components/shell/Backdrop";
 import { LoginForm } from "./LoginForm";
 
 export const metadata = { title: "Login" };
@@ -17,16 +18,18 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
   if (isSupabaseConfigured && (await getSession())) redirect("/portal");
   return (
     <div className="grid min-h-dvh lg:grid-cols-[1.05fr_1fr]">
-      <section className="relative hidden overflow-hidden bg-navy p-12 text-white lg:flex lg:flex-col">
-        <div className="absolute inset-0 opacity-60" style={{ background: "radial-gradient(40rem 30rem at 80% 10%, #3B82F6 0%, transparent 60%), radial-gradient(30rem 20rem at 0% 100%, #155EEF 0%, transparent 60%)" }} />
+      <Backdrop />
+      <section data-theme="dark" className="relative hidden overflow-hidden border-r border-white/10 bg-black p-12 text-white lg:flex lg:flex-col">
+        <div className="absolute inset-0" style={{ background: "radial-gradient(40rem 30rem at 80% 0%, rgb(239 35 60 / 0.28) 0%, transparent 60%), radial-gradient(30rem 20rem at 0% 100%, rgb(163 15 38 / 0.35) 0%, transparent 60%)" }} />
+        <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:40px_40px] [mask-image:radial-gradient(circle_at_center,black_40%,transparent_80%)]" />
         <div className="relative"><Link href="/"><Logo inverted /></Link></div>
         <div className="relative mt-auto max-w-md">
-          <p className="font-display text-4xl font-extrabold leading-tight">{t("heroTitle")}</p>
-          <p className="mt-4 text-blue-100">{t("heroText")}</p>
-          <p className="mt-10 flex items-center gap-2 text-sm text-blue-200"><ShieldCheck className="size-4" />{t("privacyNote")}</p>
+          <p className="text-gradient font-display text-5xl font-semibold leading-[1.1] tracking-tighter">{t("heroTitle")}</p>
+          <p className="mt-5 text-lg text-zinc-400">{t("heroText")}</p>
+          <p className="mt-10 flex items-center gap-2 text-sm text-zinc-400"><ShieldCheck className="size-4 text-[#ef233c]" />{t("privacyNote")}</p>
         </div>
       </section>
-      <section className="flex flex-col px-5 py-6 sm:px-10">
+      <section className="relative flex flex-col px-5 py-6 sm:px-10">
         <div className="flex items-center justify-between">
           <Link href="/" className="lg:invisible"><Logo /></Link>
           <LanguageSwitcher />

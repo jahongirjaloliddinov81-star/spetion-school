@@ -4,105 +4,99 @@
 @import "katex/dist/katex.min.css";
 
 /* =====================================================================
-   SPETION design tokens
-   Brand: white + blue. Every colour used by components comes from here,
-   so themes (light/dark) and personal accents swap in one place.
+   SPETION design tokens — "Red Noir"
+   Deep black surfaces, fine borders, red accents. Every colour used by
+   components comes from here, so themes and accents swap in one place.
+   Contrast (WCAG AA): --c-primary is the red for TEXT and icons on black;
+   --c-primary-fill is the deeper red behind white text (buttons, bubbles).
    ===================================================================== */
-:root {
-  --brand-blue: #155eef;
-  --brand-navy: #102a56;
-  --brand-blue-2: #3b82f6;
-  --brand-light: #eaf2ff;
+:root, [data-theme="dark"], [data-theme="system"] {
+  --brand-red: #ef233c;
+  --brand-red-deep: #a30f26;
+  --brand-navy: #0b0b0d;
+  --brand-blue: #ef233c;
+  --brand-blue-2: #ff5a6e;
+  --brand-light: #1a0507;
 
-  --c-bg: #f7f9fc;
+  --c-bg: #050505;
+  --c-surface: #0b0b0d;
+  --c-surface-2: #131316;
+  --c-glass: rgb(11 11 13 / 0.62);
+  --c-line: rgb(255 255 255 / 0.09);
+  --c-line-strong: rgb(255 255 255 / 0.18);
+  --c-fg: #f5f5f6;
+  --c-muted: #a1a1aa;
+  --c-faint: #8b8b94;
+  --c-success: #15803d;
+  --c-success-ink: #4ade80;
+  --c-warning: #b45309;
+  --c-warning-ink: #fbbf24;
+  --c-danger: #dc2626;
+  --c-danger-ink: #f87171;
+  --c-success-soft: rgb(34 197 94 / 0.14);
+  --c-warning-soft: rgb(245 158 11 / 0.14);
+  --c-danger-soft: rgb(239 68 68 / 0.15);
+
+  /* accent (personalisable) */
+  --c-primary: #ff4a5c;
+  --c-primary-strong: #ff6b7b;
+  --c-primary-fill: #d7102f;
+  --c-primary-soft: rgb(239 35 60 / 0.14);
+  --c-on-primary: #ffffff;
+  --c-glow: rgb(239 35 60 / 0.35);
+
+  --radius: 16px;
+  --radius-sm: 12px;
+  --shadow-sm: 0 1px 0 rgb(255 255 255 / 0.03) inset, 0 1px 2px rgb(0 0 0 / 0.5);
+  --shadow: 0 1px 0 rgb(255 255 255 / 0.04) inset, 0 12px 32px -16px rgb(0 0 0 / 0.8);
+  --shadow-lg: 0 30px 60px -20px rgb(0 0 0 / 0.85), 0 0 0 1px rgb(255 255 255 / 0.06);
+  --card-pad: 1.25rem;
+  --row-y: 0.7rem;
+  --font-scale: 1;
+  color-scheme: dark;
+}
+
+/* Light theme (chosen explicitly in Settings) keeps the red identity */
+[data-theme="light"] {
+  --brand-navy: #18181b;
+  --brand-light: #fff1f2;
+  --c-bg: #f6f6f7;
   --c-surface: #ffffff;
-  --c-surface-2: #f2f5fa;
-  --c-glass: rgb(255 255 255 / 0.72);
-  --c-line: #e3e8f0;
-  --c-line-strong: #cbd5e1;
-  --c-fg: #172b4d;
-  --c-muted: #526075;
-  --c-success: #16a34a;
-  /* text colours with WCAG AA contrast on the soft tints */
+  --c-surface-2: #f1f1f3;
+  --c-glass: rgb(255 255 255 / 0.75);
+  --c-line: #e4e4e7;
+  --c-line-strong: #d4d4d8;
+  --c-fg: #18181b;
+  --c-muted: #52525b;
+  --c-faint: #71717a;
   --c-success-ink: #166534;
   --c-warning-ink: #92400e;
   --c-danger-ink: #b91c1c;
   --c-success-soft: #dcfce7;
-  --c-warning: #d97706;
   --c-warning-soft: #fef3c7;
-  --c-danger: #dc2626;
   --c-danger-soft: #fee2e2;
-
-  /* accent (personalisable) */
-  --c-primary: #155eef;
-  --c-primary-strong: #0f4fd1;
-  --c-primary-soft: #eaf2ff;
-  --c-on-primary: #ffffff;
-
-  --radius: 14px;
-  --radius-sm: 10px;
-  --shadow-sm: 0 1px 2px rgb(16 42 86 / 0.06);
-  --shadow: 0 1px 2px rgb(16 42 86 / 0.05), 0 8px 24px -12px rgb(16 42 86 / 0.18);
-  --shadow-lg: 0 24px 48px -16px rgb(16 42 86 / 0.25);
-  --card-pad: 1.25rem;
-  --row-y: 0.7rem;
-  --font-scale: 1;
+  --c-primary: #c8102e;
+  --c-primary-strong: #a30f26;
+  --c-primary-fill: #c8102e;
+  --c-primary-soft: #ffe4e8;
+  --c-glow: rgb(200 16 46 / 0.18);
+  --shadow-sm: 0 1px 2px rgb(24 24 27 / 0.06);
+  --shadow: 0 1px 2px rgb(24 24 27 / 0.05), 0 8px 24px -12px rgb(24 24 27 / 0.18);
+  --shadow-lg: 0 24px 48px -16px rgb(24 24 27 / 0.25);
   color-scheme: light;
 }
 
-[data-accent="royal"]   { --c-primary: #1d4ed8; --c-primary-strong: #1e40af; --c-primary-soft: #e0e7ff; }
-[data-accent="violet"]  { --c-primary: #7c3aed; --c-primary-strong: #6d28d9; --c-primary-soft: #ede9fe; }
-[data-accent="emerald"] { --c-primary: #059669; --c-primary-strong: #047857; --c-primary-soft: #d1fae5; }
-[data-accent="teal"]    { --c-primary: #0d9488; --c-primary-strong: #0f766e; --c-primary-soft: #ccfbf1; }
-[data-accent="rose"]    { --c-primary: #e11d48; --c-primary-strong: #be123c; --c-primary-soft: #ffe4e6; }
-
-[data-theme="dark"] {
-  --c-bg: #0b1220;
-  --c-surface: #111a2e;
-  --c-surface-2: #16213a;
-  --c-glass: rgb(17 26 46 / 0.72);
-  --c-line: #22304d;
-  --c-line-strong: #31415f;
-  --c-fg: #e6edf7;
-  --c-muted: #9aa8bc;
-  --c-success-ink: #4ade80;
-  --c-warning-ink: #fbbf24;
-  --c-danger-ink: #f87171;
-  --c-success-soft: rgb(22 163 74 / 0.16);
-  --c-warning-soft: rgb(217 119 6 / 0.16);
-  --c-danger-soft: rgb(220 38 38 / 0.16);
-  --c-primary-soft: color-mix(in srgb, var(--c-primary) 18%, transparent);
-  --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px -12px rgb(0 0 0 / 0.6);
-  color-scheme: dark;
-}
-@media (prefers-color-scheme: dark) {
-  [data-theme="system"] {
-    --c-bg: #0b1220;
-    --c-surface: #111a2e;
-    --c-surface-2: #16213a;
-    --c-glass: rgb(17 26 46 / 0.72);
-    --c-line: #22304d;
-    --c-line-strong: #31415f;
-    --c-fg: #e6edf7;
-    --c-muted: #9aa8bc;
-    --c-success-ink: #4ade80;
-    --c-warning-ink: #fbbf24;
-    --c-danger-ink: #f87171;
-    --c-success-soft: rgb(22 163 74 / 0.16);
-    --c-warning-soft: rgb(217 119 6 / 0.16);
-    --c-danger-soft: rgb(220 38 38 / 0.16);
-    --c-primary-soft: color-mix(in srgb, var(--c-primary) 18%, transparent);
-    --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px -12px rgb(0 0 0 / 0.6);
-    color-scheme: dark;
-  }
-}
-/* lighter accents read better on dark surfaces */
-[data-theme="dark"][data-accent="spetion"], [data-theme="dark"]:not([data-accent]) { --c-primary: #4b8bff; --c-primary-strong: #6aa0ff; }
-[data-theme="dark"][data-accent="royal"] { --c-primary: #6383ff; }
-[data-theme="dark"][data-accent="violet"] { --c-primary: #a78bfa; }
-[data-theme="dark"][data-accent="emerald"] { --c-primary: #34d399; --c-on-primary: #052e1f; }
-[data-theme="dark"][data-accent="teal"] { --c-primary: #2dd4bf; --c-on-primary: #042f2b; }
-[data-theme="dark"][data-accent="rose"] { --c-primary: #fb7185; --c-on-primary: #3b0613; }
+/* personal accents (Settings) — text colour readable on each theme */
+[data-accent="royal"]   { --c-primary: #7c9bff; --c-primary-strong: #9db3ff; --c-primary-fill: #1d4ed8; --c-primary-soft: rgb(99 131 255 / 0.16); --c-glow: rgb(99 131 255 / 0.3); }
+[data-accent="violet"]  { --c-primary: #b69cff; --c-primary-strong: #c9b6ff; --c-primary-fill: #6d28d9; --c-primary-soft: rgb(167 139 250 / 0.16); --c-glow: rgb(167 139 250 / 0.3); }
+[data-accent="emerald"] { --c-primary: #34d399; --c-primary-strong: #6ee7b7; --c-primary-fill: #047857; --c-primary-soft: rgb(52 211 153 / 0.14); --c-glow: rgb(52 211 153 / 0.28); }
+[data-accent="teal"]    { --c-primary: #2dd4bf; --c-primary-strong: #5eead4; --c-primary-fill: #0f766e; --c-primary-soft: rgb(45 212 191 / 0.14); --c-glow: rgb(45 212 191 / 0.28); }
+[data-accent="rose"]    { --c-primary: #fb7185; --c-primary-strong: #fda4af; --c-primary-fill: #be123c; --c-primary-soft: rgb(251 113 133 / 0.16); --c-glow: rgb(251 113 133 / 0.3); }
+[data-theme="light"][data-accent="royal"]   { --c-primary: #1d4ed8; --c-primary-strong: #1e40af; --c-primary-soft: #e0e7ff; }
+[data-theme="light"][data-accent="violet"]  { --c-primary: #6d28d9; --c-primary-strong: #5b21b6; --c-primary-soft: #ede9fe; }
+[data-theme="light"][data-accent="emerald"] { --c-primary: #047857; --c-primary-strong: #065f46; --c-primary-soft: #d1fae5; }
+[data-theme="light"][data-accent="teal"]    { --c-primary: #0f766e; --c-primary-strong: #115e59; --c-primary-soft: #ccfbf1; }
+[data-theme="light"][data-accent="rose"]    { --c-primary: #be123c; --c-primary-strong: #9f1239; --c-primary-soft: #ffe4e6; }
 
 [data-density="compact"] { --card-pad: 0.9rem; --row-y: 0.4rem; }
 
@@ -118,6 +112,9 @@
   --color-primary: var(--c-primary);
   --color-primary-strong: var(--c-primary-strong);
   --color-primary-soft: var(--c-primary-soft);
+  --color-primary-fill: var(--c-primary-fill);
+  --color-faint: var(--c-faint);
+  --color-glow: var(--c-glow);
   --color-on-primary: var(--c-on-primary);
   --color-navy: var(--brand-navy);
   --color-brand: var(--brand-blue);
@@ -141,6 +138,7 @@
 html { font-size: calc(16px * var(--font-scale)); }
 /* grid/flex children may shrink below their content width (prevents horizontal overflow on phones) */
 main section, main .grid > * { min-width: 0; }
+::selection { background: var(--brand-red); color: #fff; }
 body {
   background: var(--c-bg);
   color: var(--c-fg);
@@ -148,18 +146,25 @@ body {
   -webkit-font-smoothing: antialiased;
   font-feature-settings: "cv11", "ss01";
 }
-h1, h2, h3, .font-display { font-family: var(--font-display); letter-spacing: -0.015em; }
+h1, h2, h3, .font-display { font-family: var(--font-display); letter-spacing: -0.025em; }
 
 :focus-visible { outline: 2px solid var(--c-primary); outline-offset: 2px; border-radius: 6px; }
 
 .card {
   min-width: 0;
-  background: var(--c-surface);
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.028), rgb(255 255 255 / 0) 60%), var(--c-surface);
   border: 1px solid var(--c-line);
   border-radius: var(--radius);
   box-shadow: var(--shadow-sm);
   padding: var(--card-pad);
 }
+[data-theme="light"] .card { background: var(--c-surface); }
+/* interactive cards: soft red glow on hover */
+.card-hover { position: relative; transition: border-color .2s, transform .2s; }
+.card-hover::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .25s;
+  background: radial-gradient(28rem 14rem at 100% 0%, var(--c-glow), transparent 70%); }
+.card-hover:hover { border-color: var(--c-line-strong); }
+.card-hover:hover::after { opacity: .55; }
 .glass {
   background: var(--c-glass);
   backdrop-filter: saturate(160%) blur(14px);
@@ -169,10 +174,49 @@ h1, h2, h3, .font-display { font-family: var(--font-display); letter-spacing: -0
 
 .bg-mesh {
   background:
-    radial-gradient(60rem 30rem at 85% -10%, color-mix(in srgb, var(--c-primary) 18%, transparent), transparent 60%),
-    radial-gradient(40rem 24rem at -10% 10%, color-mix(in srgb, var(--brand-blue-2) 14%, transparent), transparent 60%),
+    radial-gradient(60rem 30rem at 85% -10%, var(--c-glow), transparent 60%),
+    radial-gradient(40rem 24rem at -10% 10%, rgb(239 35 60 / 0.08), transparent 60%),
     var(--c-bg);
 }
+
+/* ---------------------------------------------------------------------
+   Red Noir atmosphere: gradient, faint starfield, fine grid, red glow.
+   Static except a very slow star drift (stopped for reduced motion).
+   --------------------------------------------------------------------- */
+.noir-backdrop { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden;
+  background: linear-gradient(180deg, #120305 0%, #050505 45%, #050505 100%); }
+.noir-backdrop .glow { position: absolute; left: 50%; top: 18%; width: 56rem; height: 56rem; translate: -50% -50%;
+  border-radius: 9999px; background: rgb(220 38 38 / 0.07); filter: blur(120px); }
+.noir-backdrop .grid { position: absolute; inset: 0;
+  background-image: linear-gradient(rgb(255 255 255 / 0.03) 1px, transparent 1px), linear-gradient(90deg, rgb(255 255 255 / 0.03) 1px, transparent 1px);
+  background-size: 40px 40px; mask-image: radial-gradient(circle at 50% 30%, black 35%, transparent 80%); }
+.noir-backdrop .stars { position: absolute; left: 0; top: 0; width: 1px; height: 1px; border-radius: 9999px; background: transparent;
+  box-shadow: 234px 124px #fff8, 654px 345px #fff6, 876px 12px #fff8, 1200px 800px #fff5, 400px 1500px #fff6, 1800px 200px #fff7,
+    100px 1000px #fff5, 900px 1900px #fff6, 500px 600px #fff4, 1400px 100px #fff7, 300px 400px #fff5, 1600px 1200px #fff6,
+    123px 456px #fff4, 789px 234px #fff6, 456px 890px #fff4, 1100px 300px #fff5, 200px 1200px #fff4, 1500px 500px #fff6,
+    600px 1700px #fff4, 1300px 900px #fff5, 1750px 650px #fff4, 60px 300px #fff5, 1020px 560px #fff4, 1880px 980px #fff5;
+  animation: star-drift 140s linear infinite; }
+.noir-backdrop .stars.s2 { width: 2px; height: 2px; opacity: .55; animation-duration: 220s; translate: 37px 61px; }
+@keyframes star-drift { from { transform: translateY(0); } to { transform: translateY(-1000px); } }
+[data-theme="light"] .noir-backdrop { background: linear-gradient(180deg, #fff5f6, var(--c-bg) 40%); }
+[data-theme="light"] .noir-backdrop .stars { display: none; }
+[data-theme="light"] .noir-backdrop .grid { background-image: linear-gradient(rgb(0 0 0 / 0.035) 1px, transparent 1px), linear-gradient(90deg, rgb(0 0 0 / 0.035) 1px, transparent 1px); }
+
+/* glowing call-to-action (spinning red border, as in the design reference) */
+@property --cta-angle { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+.cta-shine { --cta-angle: 0deg; position: relative; isolation: isolate; border: 2px solid transparent; border-radius: 9999px;
+  background: linear-gradient(#000, #000) padding-box,
+    conic-gradient(from var(--cta-angle), transparent 0%, var(--brand-red) 5%, var(--brand-red) 30%, transparent 40%, transparent 100%) border-box;
+  animation: cta-spin 2.8s linear infinite; }
+@keyframes cta-spin { to { --cta-angle: 360deg; } }
+.text-gradient { background: linear-gradient(180deg, #fff 0%, #fff 45%, rgb(255 255 255 / 0.45) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+[data-theme="light"] .text-gradient { background: none; color: var(--c-fg); }
+.text-stroke { -webkit-text-stroke: 1px rgb(255 255 255 / 0.1); color: transparent; }
+.top-fade { position: fixed; inset: 0 0 auto 0; height: 110px; z-index: 30; pointer-events: none;
+  background: linear-gradient(to bottom, rgb(0 0 0 / 0.75), transparent); backdrop-filter: blur(6px); mask-image: linear-gradient(to bottom, black, transparent); }
+[data-theme="light"] .top-fade { display: none; }
+@keyframes fade-up { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+.animate-fade-up { animation: fade-up .8s ease-out both; }
 .bg-grid {
   background-image: linear-gradient(var(--c-line) 1px, transparent 1px), linear-gradient(90deg, var(--c-line) 1px, transparent 1px);
   background-size: 32px 32px;
@@ -207,7 +251,8 @@ h1, h2, h3, .font-display { font-family: var(--font-display); letter-spacing: -0
 
 @media print {
   aside, header, nav, .no-print { display: none !important; }
-  .certificate { break-inside: avoid; border-color: #155EEF66 !important; }
+  .certificate { break-inside: avoid; border-color: #c8102e66 !important; }
+  .noir-backdrop, .top-fade { display: none !important; }
   body { background: white; color: black; }
   .card { box-shadow: none; border: none; }
 }

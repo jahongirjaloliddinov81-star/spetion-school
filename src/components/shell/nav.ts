@@ -20,6 +20,8 @@ export const NAV: NavItem[] = [
   { href: "/portal/teaching/homework", key: "teacherHomework", icon: ClipboardList, roles: ["teacher"], group: "main" },
   { href: "/portal/exams", key: "exams", icon: FileQuestion, roles: ["student", "parent", "teacher"], group: "main" },
   { href: "/portal/school/classes", key: "classes", icon: BarChart3, roles: ["director", "admin"], group: "main" },
+  { href: "/portal/school/attendance", key: "attendanceOverview", icon: UserCheck, roles: ["director", "admin"], group: "main" },
+  { href: "/portal/school/teachers", key: "teachersPage", icon: Users, roles: ["director", "admin"], group: "main" },
   { href: "/portal/messages", key: "messages", icon: MessagesSquare, roles: ALL, group: "main" },
   { href: "/portal/study-notes", key: "studyNotes", icon: BookMarked, roles: ALL, group: "learning" },
   { href: "/portal/assistant", key: "assistant", icon: Bot, roles: ["student", "teacher", "director", "admin"], group: "learning" },

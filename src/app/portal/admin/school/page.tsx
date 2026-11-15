@@ -69,14 +69,21 @@ export default async function SchoolSetup({ searchParams }: { searchParams: Prom
     const sup = (c: (typeof rows)[number]) => (Array.isArray(c.class_supervisors) ? c.class_supervisors[0] : c.class_supervisors)?.teacher_id ?? "";
     body = (
       <div className="space-y-4">
-        <Card className="!p-0"><ul className="divide-y divide-line">{rows.map((c) => (
+        {!year && (
+          <Card className="flex flex-wrap items-center gap-4 !border-[#f59e0b]/40 !p-5">
+            <div className="min-w-0 flex-1"><p className="font-semibold">{t("setup.needYearTitle")}</p><p className="mt-1 text-sm text-muted">{t("setup.needYearText")}</p></div>
+            <Link href="?tab=years" className="inline-flex h-10 items-center rounded-full bg-primary-fill px-5 text-sm font-medium text-on-primary">{t("setup.needYearButton")}</Link>
+          </Card>
+        )}
+        {year && rows.length === 0 && <p className="text-sm text-muted">{t("setup.noClassesYet")}</p>}
+        {rows.length > 0 && <Card className="!p-0"><ul className="divide-y divide-line">{rows.map((c) => (
           <li key={c.id} className="flex flex-wrap items-center gap-3 px-4 py-2.5">
             <span className="w-16 font-semibold">{className(c)}</span><span className="text-sm text-muted">{t("setup.room")} {c.home_room ?? "—"} · {t("setup.students", { n: c.class_students[0]?.count ?? 0 })}</span>
             <form action={setSupervisor.bind(null, c.id)} className="ml-auto flex gap-2">
               <Select name="teacherId" defaultValue={sup(c)} className="w-56" aria-label={t("setup.supervisor")}><option value="">{t("setup.noSupervisor")}</option>{((teachers ?? []) as { id: string; full_name: string }[]).map((x) => <option key={x.id} value={x.id}>{x.full_name}</option>)}</Select>
               <Button size="sm" variant="secondary">{t("common.save")}</Button></form>
           </li>
-        ))}</ul></Card>
+        ))}</ul></Card>}
         {year && <Card><CardHeader title={t("setup.newClass")} />
           <form action={addClass} className="flex flex-wrap gap-2"><input type="hidden" name="yearId" value={year.id} />
             <Select name="grade" className="w-24" aria-label={t("setup.grade")}>{Array.from({ length: 11 }, (_, i) => <option key={i} value={i + 1}>{i + 1}</option>)}</Select>

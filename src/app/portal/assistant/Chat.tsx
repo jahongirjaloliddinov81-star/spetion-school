@@ -52,7 +52,7 @@ export function Chat({ conversationId: initialId, initial, mode, configured }: {
         {msgs.map((m, i) => (
           <div key={i} className={cn("flex gap-3", m.role === "user" && "flex-row-reverse")}>
             {m.role === "assistant" && <span className="grid size-8 shrink-0 place-items-center rounded-full bg-primary-soft text-primary"><Bot className="size-4" /></span>}
-            <div className={cn("max-w-[85%] rounded-2xl px-4 py-3 text-sm", m.role === "user" ? "bg-primary text-on-primary" : "border border-line bg-surface")}>
+            <div className={cn("max-w-[85%] rounded-2xl px-4 py-3 text-sm", m.role === "user" ? "bg-primary-fill text-on-primary" : "border border-line bg-surface")}>
               {m.role === "user" ? <p className="whitespace-pre-wrap">{m.content}</p> : (
                 <>
                   {m.content && <div className="prose-spetion !text-sm"><ReactMarkdown remarkPlugins={[remarkGfm, remarkMath]} rehypePlugins={[rehypeKatex]}>{m.content}</ReactMarkdown></div>}

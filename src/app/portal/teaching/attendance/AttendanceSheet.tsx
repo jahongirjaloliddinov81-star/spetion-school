@@ -10,7 +10,7 @@ import { saveAttendance } from "../actions";
 const STATUSES: AttendanceStatus[] = ["present", "absent", "late", "excused", "sick"];
 const style: Record<AttendanceStatus, string> = {
   present: "bg-success text-white border-success", absent: "bg-danger text-white border-danger",
-  late: "bg-warning text-white border-warning", excused: "bg-primary text-on-primary border-primary", sick: "bg-navy text-white border-navy",
+  late: "bg-warning text-white border-warning", excused: "bg-primary-fill text-on-primary border-primary-fill", sick: "bg-navy text-white border-navy",
 };
 
 export function AttendanceSheet({ entryId, date, students, initial }: { entryId: string; date: string; students: { id: string; full_name: string }[]; initial: Record<string, AttendanceStatus> }) {

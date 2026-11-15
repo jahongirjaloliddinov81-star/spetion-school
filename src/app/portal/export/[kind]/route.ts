@@ -59,5 +59,27 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ kind
     const title = `${t("director.rankingOf", { klass: cls ? className(cls) : "" })}`;
     return xlsxResponse(await workbook(t("nav.classes"), ["#", t("gradebook.student"), t("dashboard.average"), t("director.subjectsMarked")], rows, title), title);
   }
+  if (kind === "class") {
+    // the same figures as the ranking page (class_analytics is the single source)
+    const classId = sp.get("class") ?? "";
+    if (!uuid.test(classId)) return NextResponse.json({ error: "invalid" }, { status: 400 });
+    const [{ data, error }, { data: cls }] = await Promise.all([supabase.rpc("class_analytics", { p_class: classId }), supabase.from("classes").select("grade, letter").eq("id", classId).single()]);
+    if (error) return NextResponse.json({ error: "not allowed" }, { status: 403 });
+    const rows = ((data ?? []) as { rank_position: number | null; full_name: string; student_code: string | null; overall: number | null; attendance_rate: number | null; present: number; absent: number; late: number; excused: number; assignments_done: number; assignments_total: number; trend: number | null; subjects: number }[])
+      .map((r) => [r.rank_position, r.full_name, r.student_code, r.overall === null ? null : Number(r.overall), r.attendance_rate === null ? null : Number(r.attendance_rate),
+        r.present, r.absent, r.late, r.excused, r.assignments_done, r.assignments_total, r.trend === null ? null : Number(r.trend), r.subjects]);
+    const title = t("director.rankingOf", { klass: cls ? className(cls) : "" });
+    return xlsxResponse(await workbook(t("ranking.title"), ["#", t("gradebook.student"), t("ranking.code"), t("dashboard.average"), `${t("ranking.attendance")} %`,
+      t("attendanceStatus.present"), t("attendanceStatus.absent"), t("attendanceStatus.late"), t("attendanceStatus.excused"), t("ranking.homeworkDone"), t("ranking.homeworkGiven"), t("ranking.trend"), t("director.subjectsMarked")], rows, title), title);
+  }
+
+  if (kind === "teachers") {
+    const { data, error } = await supabase.rpc("teacher_workload");
+    if (error) return NextResponse.json({ error: "not allowed" }, { status: 403 });
+    const rows = ((data ?? []) as { full_name: string; subjects: string[]; classes: number; lessons_per_week: number; marks_30d: number; homework_30d: number; last_activity: string | null }[])
+      .map((r) => [r.full_name, r.subjects.join(", "), r.classes, r.lessons_per_week, r.marks_30d, r.homework_30d, r.last_activity ? r.last_activity.slice(0, 10) : null]);
+    return xlsxResponse(await workbook(t("teachersPage.title"), [t("admin.fullName"), t("journal.subject"), t("teachersPage.classes"), t("teachersPage.lessons"),
+      t("teachersPage.marks"), t("teachersPage.homework"), t("teachersPage.lastActivityShort")], rows, t("teachersPage.title")), "teacher-workload");
+  }
   return NextResponse.json({ error: "unknown export" }, { status: 404 });
 }

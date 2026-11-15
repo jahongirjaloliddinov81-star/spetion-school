@@ -6,10 +6,10 @@ import { cn } from "@/lib/cn";
 type Variant = "primary" | "secondary" | "ghost" | "danger";
 const btn = (variant: Variant = "primary", size: "sm" | "md" = "md") =>
   cn(
-    "inline-flex items-center justify-center gap-2 rounded-[10px] font-medium transition-all active:scale-[.98] disabled:opacity-50 disabled:pointer-events-none whitespace-nowrap",
-    size === "sm" ? "h-8 px-3 text-sm" : "h-10 px-4 text-sm",
-    variant === "primary" && "bg-primary text-on-primary shadow-sm hover:bg-primary-strong",
-    variant === "secondary" && "bg-surface text-fg border border-line hover:border-line-strong hover:bg-surface-2",
+    "inline-flex items-center justify-center gap-2 rounded-full font-medium transition-all active:scale-[.98] disabled:opacity-50 disabled:pointer-events-none whitespace-nowrap",
+    size === "sm" ? "h-8 px-3.5 text-sm" : "h-10 px-5 text-sm",
+    variant === "primary" && "bg-primary-fill text-on-primary shadow-[0_0_28px_-8px_var(--c-glow)] hover:brightness-110",
+    variant === "secondary" && "bg-white/[0.04] text-fg border border-line hover:border-line-strong hover:bg-white/[0.07]",
     variant === "ghost" && "text-fg hover:bg-surface-2",
     variant === "danger" && "bg-danger text-white hover:opacity-90",
   );
@@ -57,7 +57,7 @@ export function MarkChip({ score, max = 5, tone }: { score: number; max?: number
   );
 }
 
-const field = "w-full rounded-[10px] border border-line bg-surface px-3 text-sm text-fg placeholder:text-muted focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20";
+const field = "w-full rounded-[12px] border border-line bg-surface-2/60 px-3 text-sm text-fg placeholder:text-muted focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20";
 export function Input({ className, ...p }: ComponentProps<"input">) {
   return <input className={cn(field, "h-10", className)} {...p} />;
 }
@@ -127,9 +127,9 @@ export function Progress({ value, tone = "primary", label }: { value: number; to
 }
 
 export function Avatar({ name, className }: { name: string; className?: string }) {
-  const initials = name.split(/\s+/).filter(Boolean).slice(0, 2).map((s) => s[0]?.toUpperCase()).join("");
+  const initials = name.split(/\s+/).filter((w) => /^\p{L}/u.test(w)).slice(0, 2).map((w) => w[0].toUpperCase()).join("") || "?";
   return (
-    <span className={cn("grid size-9 shrink-0 place-items-center rounded-full bg-gradient-to-br from-primary to-navy text-xs font-semibold text-white", className)} aria-hidden>
+    <span className={cn("grid size-9 shrink-0 place-items-center rounded-full bg-gradient-to-br from-[#ef233c] to-[#5c0614] text-xs font-semibold text-white", className)} aria-hidden>
       {initials}
     </span>
   );

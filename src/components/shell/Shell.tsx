@@ -11,6 +11,7 @@ import { navFor, type NavItem } from "./nav";
 import { NotificationBell } from "./NotificationBell";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { Logo } from "./Logo";
+import { Backdrop } from "./Backdrop";
 import { setSidebarCollapsed, signOut } from "@/app/actions";
 
 interface Props {
@@ -51,15 +52,15 @@ export function Shell({ role, userId, fullName, collapsed: initialCollapsed, unr
                       title={compact ? t(`nav.${i.key}`) : undefined}
                       aria-current={active ? "page" : undefined}
                       className={cn(
-                        "group flex items-center gap-3 rounded-[10px] px-3 py-2 text-sm font-medium transition-colors",
-                        active ? "bg-primary-soft text-primary" : "text-muted hover:bg-surface-2 hover:text-fg",
+                        "group relative flex items-center gap-3 rounded-[12px] px-3 py-2 text-sm font-medium transition-colors",
+                        active ? "bg-primary-soft text-fg shadow-[inset_0_0_0_1px_rgb(239_35_60/0.25)] before:absolute before:-left-3 before:top-1.5 before:bottom-1.5 before:w-[3px] before:rounded-full before:bg-[var(--brand-red)]" : "text-muted hover:bg-white/[0.04] hover:text-fg",
                         compact && "justify-center px-0",
                       )}
                     >
-                      <i.icon className="size-[18px] shrink-0" aria-hidden />
+                      <i.icon className={cn("size-[18px] shrink-0", active && "text-primary")} aria-hidden />
                       {!compact && <span className="truncate">{t(`nav.${i.key}`)}</span>}
                       {!compact && i.key === "notifications" && unread > 0 && (
-                        <span className="ml-auto rounded-full bg-primary px-1.5 text-[0.7rem] text-on-primary">{unread}</span>
+                        <span className="ml-auto rounded-full bg-primary-fill px-1.5 text-[0.7rem] text-on-primary">{unread}</span>
                       )}
                     </Link>
                   </li>
@@ -74,8 +75,9 @@ export function Shell({ role, userId, fullName, collapsed: initialCollapsed, unr
 
   return (
     <div className="flex min-h-dvh">
+      <Backdrop />
       {/* Desktop sidebar */}
-      <aside className={cn("sticky top-0 hidden h-dvh shrink-0 flex-col border-r border-line bg-surface transition-[width] duration-200 lg:flex", collapsed ? "w-[76px]" : "w-64")}>
+      <aside className={cn("glass sticky top-0 hidden h-dvh shrink-0 flex-col border-r border-line transition-[width] duration-200 lg:flex", collapsed ? "w-[76px]" : "w-64")}>
         <div className={cn("flex h-16 items-center px-5", collapsed && "justify-center px-0")}>
           <Link href="/portal"><Logo compact={collapsed} /></Link>
         </div>
@@ -91,7 +93,7 @@ export function Shell({ role, userId, fullName, collapsed: initialCollapsed, unr
       {mobileOpen && (
         <div className="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-label={t("nav.primary")}>
           <div className="absolute inset-0 bg-navy/40 backdrop-blur-sm" onClick={() => setMobileOpen(false)} />
-          <aside className="animate-rise absolute inset-y-0 left-0 flex w-[min(20rem,85vw)] flex-col bg-surface shadow-lift">
+          <aside className="animate-rise absolute inset-y-0 left-0 flex w-[min(20rem,85vw)] flex-col border-r border-line bg-surface shadow-lift">
             <div className="flex h-16 items-center justify-between px-5">
               <Logo />
               <button onClick={() => setMobileOpen(false)} className="grid size-10 place-items-center rounded-full hover:bg-surface-2" aria-label={t("common.close")}><X className="size-5" /></button>
@@ -157,7 +159,7 @@ function QuickSearch({ items }: { items: NavItem[] }) {
   const results = items.filter((i) => t(`nav.${i.key}`).toLowerCase().includes(q.toLowerCase()));
   return (
     <>
-      <button onClick={() => setOpen(true)} className="flex h-10 items-center gap-2 rounded-full border border-line bg-surface px-3 text-sm text-muted hover:border-line-strong">
+      <button onClick={() => setOpen(true)} className="flex h-10 items-center gap-2 rounded-full border border-line bg-white/[0.03] px-3 text-sm text-muted hover:border-line-strong">
         <Search className="size-4" aria-hidden /><span className="sr-only xl:hidden">{t("search.open")}</span><span className="hidden xl:inline">{t("search.placeholder")}</span>
         <kbd className="hidden rounded border border-line px-1.5 text-[0.65rem] xl:inline" aria-hidden>Ctrl K</kbd>
       </button>

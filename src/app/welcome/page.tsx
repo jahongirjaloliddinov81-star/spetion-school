@@ -6,6 +6,7 @@ import { Logo } from "@/components/shell/Logo";
 import { LanguageSwitcher } from "@/components/shell/LanguageSwitcher";
 import { getSession } from "@/lib/session";
 import { className } from "@/lib/format";
+import { Backdrop } from "@/components/shell/Backdrop";
 import { WelcomeForm } from "./WelcomeForm";
 
 export const metadata = { title: "Welcome" };
@@ -24,6 +25,7 @@ export default async function WelcomePage() {
   const max = new Date(Date.now() - 4 * 365 * 864e5).toISOString().slice(0, 10);
   return (
     <div className="relative min-h-dvh px-5 py-6 sm:px-10">
+      <Backdrop />
       <div className="mx-auto flex max-w-xl items-center justify-between"><Link href="/"><Logo /></Link><LanguageSwitcher /></div>
       <div className="mx-auto mt-10 max-w-xl">
         <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">{t("step")}</p>
