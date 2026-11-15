@@ -53,7 +53,7 @@ export default async function SchoolSetup({ searchParams }: { searchParams: Prom
         <Input name="uz" defaultValue={x?.name.uz} placeholder="O‘zbekcha" required aria-label="uz" />
         <Input name="ru" defaultValue={x?.name.ru} placeholder="Русский" required aria-label="ru" />
         <Input name="en" defaultValue={x?.name.en} placeholder="English" required aria-label="en" />
-        <input name="color" type="color" defaultValue={x?.color ?? "#155EEF"} className="h-10 w-12 rounded border border-line" aria-label={t("setup.color")} />
+        <input name="color" type="color" defaultValue={x?.color ?? "#EF233C"} className="h-10 w-12 rounded border border-line" aria-label={t("setup.color")} />
         <label className="flex items-center gap-1 text-xs"><input type="checkbox" name="active" defaultChecked={x?.is_active ?? true} />{t("setup.active")}</label>
         <Button size="sm" variant={x ? "secondary" : "primary"}>{x ? t("common.save") : t("setup.add")}</Button>
       </form>

@@ -19,7 +19,7 @@ export function LanguageSwitcher({ className }: { className?: string }) {
           <button key={l} type="button" role="radio" aria-checked={active} aria-label={`${l.toUpperCase()} — ${localeNames[l]}`} title={localeNames[l]}
             disabled={pending} onClick={() => { if (!active) start(() => setLocale(l)); }}
             className={cn("h-7 min-w-9 rounded-full px-2.5 text-xs font-semibold transition-colors",
-              active ? "bg-[#2563eb] text-white shadow-sm" : "text-muted hover:text-fg")}>
+              active ? "bg-primary-fill text-on-primary shadow-[0_0_16px_-4px_var(--c-glow)]" : "text-muted hover:text-fg")}>
             {l.toUpperCase()}
           </button>
         );

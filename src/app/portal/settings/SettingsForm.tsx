@@ -9,7 +9,7 @@ import type { Preferences, Role } from "@/lib/types";
 import { orderWidgets } from "@/lib/widgets";
 import { savePreferences, saveProfile, type PrefsInput } from "./actions";
 
-const ACCENTS = { spetion: "#155EEF", royal: "#1D4ED8", violet: "#7C3AED", emerald: "#059669", teal: "#0D9488", rose: "#E11D48" } as const;
+const ACCENTS = { spetion: "#EF233C", royal: "#1D4ED8", violet: "#7C3AED", emerald: "#059669", teal: "#0D9488", rose: "#E11D48" } as const;
 const KINDS = ["mark", "homework", "submission", "attendance", "announcement", "support", "consultation", "exam", "message", "meeting"];
 
 interface Props {

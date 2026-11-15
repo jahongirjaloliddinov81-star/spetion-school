@@ -198,7 +198,7 @@ export function Board({ initial, readOnly, onSave, title }: { initial: BoardData
           <Background bg={page.bg} />
           {page.items.map((it, i) => <g key={i} opacity={selected === i ? 0.7 : 1}><Shape it={it} /></g>)}
           {draft && <Shape it={draft} />}
-          {selected !== null && page.items[selected] && (() => { const [a, b, c, d] = bbox(page.items[selected]); return <rect x={a - 6} y={b - 6} width={c - a + 12} height={d - b + 12} fill="none" stroke="#155EEF" strokeDasharray="6 4" />; })()}
+          {selected !== null && page.items[selected] && (() => { const [a, b, c, d] = bbox(page.items[selected]); return <rect x={a - 6} y={b - 6} width={c - a + 12} height={d - b + 12} fill="none" stroke="#EF233C" strokeDasharray="6 4" />; })()}
         </svg>
       </div>
       <div className="flex flex-wrap items-center gap-2">
