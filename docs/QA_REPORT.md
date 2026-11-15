@@ -65,6 +65,6 @@ The app was run in production mode against a **real** Supabase Auth server (GoTr
 - **Semantic search** uses the `embed` Edge Function (Supabase's built-in gte-small model). In tests it was replaced by a deterministic stand-in; the real function is deployed but was not called with a real user during testing. gte-small understands English best; for Uzbek and Russian the keyword part of the search does most of the work. If the function is unavailable, the assistant falls back to keyword search automatically.
 - **Password-reset emails** — need SMTP configured in Supabase.
 - Translations have **not been reviewed by a native Uzbek or Russian speaker**.
-- Abandoned exams close when a teacher opens results; for automatic closing every minute, add the optional Supabase Cron job (`WINDOWS_GUIDE.md`).
+- Abandoned exams close automatically every minute (Supabase Cron job `close-exams`, migration 18).
 - **Deployed** at https://spetion-school.vercel.app (Supabase project *spetion-production*, Seoul). No custom domain yet.
 - Not load-tested.

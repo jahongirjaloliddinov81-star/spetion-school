@@ -104,5 +104,4 @@ Student, Teacher, Parent (multi-child), Director, Administrator — all on live 
 1. **Go live** on your own Supabase + Vercel accounts (`WINDOWS_GUIDE.md`), with the school's real content, photos and staff list.
 2. Have a native Uzbek and a native Russian speaker review the translations.
 3. Turn on the AI assistant: add Vercel AI Gateway credits (no key needed on Vercel), check Admin → AI settings → Test connection, and decide with the director what students may ask it.
-4. Optional: schedule `select public.close_expired_attempts();` every minute with Supabase Cron so abandoned exams close even if nobody opens them (the app also closes them when a teacher opens results).
-5. Optional upgrades: a multilingual embedding model for better Uzbek/Russian meaning search; e-mail notifications (needs an e-mail provider); a native mobile app.
+4. Optional upgrades: a multilingual embedding model for better Uzbek/Russian meaning search; e-mail notifications (needs an e-mail provider); a native mobile app.
