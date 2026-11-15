@@ -6,9 +6,9 @@ test("public website renders, switches language and protects the portal", async 
   await page.goto("/");
   await expect(page.locator("h1")).toBeVisible();
   for (const id of ["about", "programmes", "teachers", "news", "gallery", "contact"]) await expect(page.locator(`#${id}`)).toBeAttached();
-  await page.getByRole("combobox", { name: /language|til|язык/i }).first().selectOption("ru");
+  await page.getByRole("radio", { name: /^RU/ }).first().click();
   await expect(page.locator("h1")).toHaveText("Создаём знания. Формируем будущее.");
-  await page.getByRole("combobox").first().selectOption("en");
+  await page.getByRole("radio", { name: /^EN/ }).first().click();
   await expect(page.locator("h1")).toHaveText("Building Knowledge. Creating Futures.");
   await page.goto("/portal/journal");
   await expect(page).toHaveURL(/\/login\?next=/);

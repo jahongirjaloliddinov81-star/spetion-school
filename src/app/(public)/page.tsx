@@ -97,7 +97,7 @@ export default async function HomePage() {
               <span className="absolute inset-0 rounded-full border border-white/10" />
               <span className="absolute inset-[-100%] animate-[spin_3s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,transparent_0%,transparent_75%,#ef233c_100%)] opacity-0 transition-opacity group-hover:opacity-100 motion-reduce:hidden" />
               <span className="absolute inset-px rounded-full bg-black" />
-              <span className="relative flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-white">{t("nav.login")}<ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" /></span>
+              <span className="relative flex items-center gap-2 whitespace-nowrap text-xs font-bold uppercase tracking-wider text-white">{t("nav.login")}<ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" /></span>
             </Link>
             <details className="group relative lg:hidden">
               <summary className="grid size-10 cursor-pointer list-none place-items-center rounded-full border border-white/10 bg-white/5 text-white [&::-webkit-details-marker]:hidden" aria-label={t("navLabel")}>
