@@ -162,10 +162,11 @@ export function Shell({ role, userId, fullName, collapsed: initialCollapsed, unr
 /** The Spetion logo as the one control that opens and hides the menu. */
 function LogoToggle({ compact, expanded, label, onClick }: { compact: boolean; expanded: boolean; label: string; onClick: () => void }) {
   return (
-    <button type="button" onClick={onClick} aria-expanded={expanded} aria-label={label} title={label}
+    // accessible name = visible logo text + what the click does (WCAG "label in name")
+    <button type="button" onClick={onClick} aria-expanded={expanded} title={label}
       className={cn("group/logo flex items-center gap-2 rounded-[14px] p-1 transition-colors hover:bg-white/[0.05]", !compact && "w-full justify-between")}>
       <span className="relative">
-        <Logo compact={compact} />
+        <Logo compact={compact} /><span className="sr-only"> — {label}</span>
         {compact && (
           <span className="absolute inset-y-0 left-0 grid size-9 place-items-center rounded-[11px] bg-surface-2 text-fg opacity-0 transition-opacity group-hover/logo:opacity-100 group-focus-visible/logo:opacity-100" aria-hidden>
             <PanelLeftOpen className="size-5" />
