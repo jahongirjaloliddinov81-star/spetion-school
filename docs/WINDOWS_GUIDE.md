@@ -95,7 +95,8 @@ Project Settings → **API Keys** → copy the **publishable** key (`sb_publisha
    - `NEXT_PUBLIC_SITE_URL` = `http://localhost:3000` for now
    - `NEXT_PUBLIC_DEMO_MODE` = `false` (set `true` only in the demo project)
    - `ANTHROPIC_API_KEY` = *optional*, for the AI study assistant. Get it at https://console.anthropic.com → API Keys. **Secret — same rules as the secret key above.** Leave it empty and the assistant only gives simple help about the website.
-   - `AI_MODEL` = leave as `claude-sonnet-5-5`
+   - `AI_MODEL` = leave as `claude-haiku-5-5` (students' model). `AI_MODEL_TEACHER` is optional (default `claude-sonnet-5-5`).
+   - **On Vercel you don't need any AI key**: the site connects through Vercel AI Gateway by itself. You only need AI Gateway credits: Vercel → your team → **AI Gateway** → **Credits** → add credit, and set a monthly budget there. Then open the site as admin → **AI settings** → **Test connection**.
 
 ### 12. Create the database (run the migrations)
 The `supabase/migrations` folder contains the database in 7 files.

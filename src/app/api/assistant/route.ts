@@ -1,7 +1,8 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
-import { AI_HOURLY_LIMIT, buildSystemPrompt, callModel, siteGuide, type Source } from "@/lib/ai";
+import { AI_HOURLY_LIMIT, buildSystemPrompt, siteGuide, type Source } from "@/lib/ai";
+import { AiProviderError, callModel } from "@/lib/ai-provider";
 import { embedQuery } from "@/lib/embeddings";
 import { getStudentClass } from "@/lib/queries";
 
@@ -45,9 +46,12 @@ export async function POST(req: NextRequest) {
   let answer: string | null = null;
   let configured = true;
   try {
-    answer = await callModel(system, msgs);
+    answer = await callModel(system, msgs, { purpose: mode, user: user.id });
     if (answer === null) configured = false;
-  } catch {
+  } catch (e) {
+    // record it for the administrator (e.g. 402 = AI credits used up, 401 = connection not set up)
+    const status = e instanceof AiProviderError ? e.status : 0;
+    await supabase.from("error_events").insert({ source: "server", message: `AI provider error ${status || "timeout/network"}`, path: "/api/assistant", user_id: user.id });
     return NextResponse.json({ error: "provider", conversationId }, { status: 502 });
   }
   const guide = siteGuide(parsed.data.message);

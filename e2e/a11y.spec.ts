@@ -11,7 +11,7 @@ const pages: [DemoRole | null, string][] = [
   ["student", "/portal/exams"], ["student", "/portal/assistant"], ["student", "/portal/messages/new"], ["student", "/portal/library"],
   ["teacher", "/portal/whiteboards/52000000-0000-4000-a000-000000000001"], ["admin", "/portal/admin/timetable"], ["admin", "/portal/admin/school?tab=settings"],
   ["student", "/portal/notes/new"], ["student", "/portal/planner"], ["parent", "/portal/consent"], ["director", "/portal/admin/gallery"],
-  ["director", "/portal/admin/consents"], ["director", "/portal/assistant/documents"], ["admin", "/portal/admin/errors"], [null, "/this-page-does-not-exist"],
+  ["director", "/portal/admin/consents"], ["director", "/portal/assistant/documents"], ["admin", "/portal/admin/errors"], ["admin", "/portal/admin/ai"], [null, "/this-page-does-not-exist"],
 ];
 
 for (const [role, path] of pages) {

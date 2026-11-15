@@ -52,17 +52,3 @@ export function siteGuide(question: string) {
 }
 
 export const AI_HOURLY_LIMIT = 40;
-
-export async function callModel(system: string, messages: { role: "user" | "assistant"; content: string }[]) {
-  const key = process.env.ANTHROPIC_API_KEY;
-  if (!key) return null;
-  const res = await fetch("https://api.anthropic.com/v1/messages", {
-    method: "POST",
-    headers: { "content-type": "application/json", "x-api-key": key, "anthropic-version": "2023-06-01" },
-    body: JSON.stringify({ model: process.env.AI_MODEL || "claude-sonnet-5-5", max_tokens: 1500, system, messages }),
-    signal: AbortSignal.timeout(60_000),
-  });
-  if (!res.ok) throw new Error(`AI provider error ${res.status}`);
-  const json = (await res.json()) as { content?: { type: string; text?: string }[] };
-  return (json.content ?? []).filter((c) => c.type === "text").map((c) => c.text).join("\n").trim();
-}

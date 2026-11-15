@@ -624,5 +624,22 @@ begin
   exception when check_violation then perform tests.check(true, 'invalid logins are rejected'); end;
 end $$;
 
+-- ---------------------------------------------------------------------
+-- AI USAGE SUMMARY (administrator only, counts only)
+do $$
+declare v uuid;
+begin
+  perform tests.login(tests.id('student'));
+  insert into ai_conversations (user_id, title) values (tests.id('student'), 'Fractions') returning id into v;
+  perform add_ai_message(v, 'user', 'What is 1/2 + 1/3?');
+  perform tests.check((select questions from ai_usage_summary(now() - interval '1 day')) = 0, 'non-administrators get no AI usage numbers');
+  perform tests.login(tests.id('director'));
+  perform tests.check((select questions from ai_usage_summary(now() - interval '1 day')) = 0, 'the director gets no AI usage numbers');
+  perform tests.login(tests.id('admin'));
+  perform tests.check((select questions from ai_usage_summary(now() - interval '1 day')) >= 1, 'the administrator sees how many questions were asked');
+  perform tests.check(not exists (select 1 from ai_messages), 'the administrator still cannot read anyone''s AI messages');
+  perform tests.logout();
+end $$;
+
 rollback;
 \echo 'All RLS tests passed.'

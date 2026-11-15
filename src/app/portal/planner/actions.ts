@@ -2,7 +2,7 @@
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { getLocale, getTranslations } from "next-intl/server";
-import { callModel } from "@/lib/ai";
+import { callModel } from "@/lib/ai-provider";
 import { pick, schoolToday } from "@/lib/format";
 import { getMarks, getSubjects } from "@/lib/queries";
 import { acceptAiPlan, buildStudyPlan, subjectAverages, type PlanSuggestion } from "@/lib/study-plan";
@@ -73,6 +73,7 @@ export async function suggestPlan(): Promise<PlanResult> {
     const reply = await callModel(
       `You improve a school student's study plan. Today is ${today}. Reply with ONLY a JSON array of at most 6 objects {"title","subjectId","dueOn","reason"}. Keep every subjectId exactly as given (use null where given). Make each title a concrete, short task (max 12 words) in ${lang}. Keep dates on or before the related exam. Never add new subjects.`,
       [{ role: "user", content: JSON.stringify(base.map((b) => ({ ...b, subject: b.subjectId ? name(b.subjectId) : null }))) }],
+      { purpose: "learn", maxTokens: 800, user: uid },
     );
     if (reply) {
       const json = reply.slice(reply.indexOf("["), reply.lastIndexOf("]") + 1);

@@ -74,7 +74,8 @@
     "consent": "Privacy & consent",
     "consents": "Consent records",
     "errorLog": "Error log",
-    "aiDocs": "AI sources"
+    "aiDocs": "AI sources",
+    "aiSettings": "AI settings"
   },
   "search": {
     "open": "Search",
@@ -1577,5 +1578,42 @@
     "website": "School website",
     "notFoundTitle": "Page not found",
     "notFoundText": "This page does not exist or you do not have access to it."
+  },
+  "aiAdmin": {
+    "title": "AI settings",
+    "subtitle": "Connection, models, limits and use of the AI study assistant. Message contents are never shown here.",
+    "questions7": "Questions (7 days)",
+    "answers7": "AI answers (7 days)",
+    "usersN": "{n} people",
+    "helpful": "Marked helpful",
+    "notHelpful": "Marked not helpful",
+    "connection": "Connection",
+    "provider": {
+      "none": "Not connected — the assistant only guides to pages",
+      "gateway": "Connected through Vercel AI Gateway",
+      "anthropic": "Connected with an Anthropic API key"
+    },
+    "studentModel": "Students' model",
+    "teacherModel": "Teachers' model",
+    "limit": "Limit",
+    "limitValue": "{n} questions per person per hour",
+    "sources": "Approved AI sources",
+    "sourcesValue": "{n} documents",
+    "test": "Test connection",
+    "testOk": "Works — answered in {ms} ms.",
+    "testError": {
+      "notConfigured": "No AI connection is set up yet.",
+      "auth": "The connection was refused. Check the key or the AI Gateway setup.",
+      "credits": "No AI credit left. Add credits in Vercel → AI Gateway (or your Anthropic account).",
+      "rate": "Too many requests right now. Try again in a minute.",
+      "provider": "The AI service returned an error.",
+      "network": "The AI service did not answer (timeout or network)."
+    },
+    "howTitle": "How it works",
+    "how1": "The website uses Vercel AI Gateway automatically; you only need AI Gateway credits in your Vercel account (Vercel → AI Gateway → Credits).",
+    "how2": "Students use a fast, low-cost model; teachers' workspace uses a stronger model for worksheets and lesson plans. Change them with AI_MODEL and AI_MODEL_TEACHER in Vercel → Settings → Environment Variables.",
+    "how3": "The AI only receives the question, the grade, the language and approved school materials — never marks, attendance or names.",
+    "how4": "Each person can ask at most 40 questions per hour. Set a monthly budget in Vercel → AI Gateway to cap spending.",
+    "how5": "If credits run out, the assistant keeps guiding students to pages and materials, and the error appears in the Error log."
   }
 }

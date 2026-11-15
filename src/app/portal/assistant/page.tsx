@@ -3,6 +3,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { Plus } from "lucide-react";
 import { Card, LinkButton, PageHeader } from "@/components/ui";
 import { fmtDate } from "@/lib/format";
+import { aiStatus } from "@/lib/ai-provider";
 import { requireSession } from "@/lib/session";
 import { cn } from "@/lib/cn";
 import { Chat, type Msg } from "./Chat";
@@ -14,6 +15,7 @@ export default async function AssistantPage({ searchParams }: { searchParams: Pr
   const t = await getTranslations("assistant");
   const locale = await getLocale();
   const s = await requireSession();
+  const ai = await aiStatus();
   const staff = ["teacher", "director", "admin"].includes(s.profile.role);
   const mode = staff && sp.mode !== "learn" ? "teacher" : "learn";
   const { data: convs } = await s.supabase.from("ai_conversations").select("id, title, created_at, mode").order("created_at", { ascending: false }).limit(30);
@@ -35,7 +37,7 @@ export default async function AssistantPage({ searchParams }: { searchParams: Pr
             {(["teacher", "learn"] as const).map((m) => <Link key={m} href={`/portal/assistant?mode=${m}`} className={cn("flex-1 rounded-lg px-2 py-1 text-center text-xs font-medium", mode === m ? "bg-primary-soft text-primary" : "text-muted hover:bg-surface-2")}>{t(`mode.${m}`)}</Link>)}
           </div>}
         </Card>
-        <Chat key={current?.id ?? `new-${mode}`} conversationId={current?.id} mode={(current?.mode as "learn" | "teacher") ?? mode} configured={Boolean(process.env.ANTHROPIC_API_KEY)}
+        <Chat key={current?.id ?? `new-${mode}`} conversationId={current?.id} mode={(current?.mode as "learn" | "teacher") ?? mode} configured={ai.provider !== "none"}
           initial={((msgs ?? []) as Msg[])} />
       </div>
     </div>

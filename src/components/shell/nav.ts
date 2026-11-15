@@ -45,6 +45,7 @@ export const NAV: NavItem[] = [
   { href: "/portal/admin/content", key: "siteContent", icon: Globe, roles: ["admin", "director"], group: "admin" },
   { href: "/portal/admin/gallery", key: "gallery", icon: Images, roles: ["admin", "director"], group: "admin" },
   { href: "/portal/admin/consents", key: "consents", icon: FileSignature, roles: ["admin", "director"], group: "admin" },
+  { href: "/portal/admin/ai", key: "aiSettings", icon: Bot, roles: ["admin"], group: "admin" },
   { href: "/portal/admin/errors", key: "errorLog", icon: Bug, roles: ["admin"], group: "admin" },
   { href: "/portal/consent", key: "consent", icon: ShieldCheck, roles: ["parent"], group: "account" },
   { href: "/portal/notifications", key: "notifications", icon: BellRing, roles: ALL, group: "account" },

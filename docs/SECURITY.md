@@ -98,3 +98,8 @@ These are not software tasks, but they must be done:
 3. Write a privacy notice and a data-retention rule (e.g. delete accounts of leavers after N years).
 4. Name a **designated safeguarding lead** and give only them the `safeguarding` permission.
 5. Keep demo data out of production (see README → "Demo vs production").
+
+
+## AI provider
+
+The AI assistant calls Claude models through Vercel AI Gateway, authenticated with the deployment's own short-lived Vercel OIDC token (no long-lived key stored). A direct `ANTHROPIC_API_KEY`, if set, takes priority. Only the question, grade, language and approved school materials are sent — never marks, attendance or names; each request carries an opaque user id for abuse tracing. Each user is limited to 40 questions per hour, and provider errors are logged to the Error log without message contents. Administrators see only counts (`ai_usage_summary`), never conversations.

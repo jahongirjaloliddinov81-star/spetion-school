@@ -249,13 +249,27 @@ test("library shelf: save a book, track reading progress", async ({ page }) => {
   await expect(page.locator("li").filter({ hasText: title }).getByLabel("Read")).toHaveValue("50");
 });
 
+test("AI settings: administrator sees the connection, models and a working connection test", async ({ page }) => {
+  const w = watchErrors(page);
+  await login(page, "admin");
+  await page.goto("/portal/admin/ai");
+  await expect(page.getByText("Not connected — the assistant only guides to pages")).toBeVisible();   // no AI in the test stack
+  await expect(page.getByText("anthropic/claude-haiku-5.5").or(page.getByText("claude-haiku-5-5")).first()).toBeVisible();
+  await page.getByRole("button", { name: "Test connection" }).first().click();
+  await expect(page.getByText("No AI connection is set up yet.")).toBeVisible();
+  w.assertClean();
+  await login(page, "director");
+  await page.goto("/portal/admin/ai");
+  await expect(page.getByText("Test connection")).toHaveCount(0);
+});
+
 test("new pages fit a 375px phone screen", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 800 });
   for (const [role, paths] of [
     ["student", ["/portal/notes", "/portal/notes/new", "/portal/planner"]],
     ["parent", ["/portal/consent"]],
     ["director", ["/portal/admin/gallery", "/portal/admin/consents", "/portal/assistant/documents"]],
-    ["admin", ["/portal/admin/errors"]],
+    ["admin", ["/portal/admin/errors", "/portal/admin/ai"]],
   ] as const) {
     await login(page, role);
     for (const p of paths) { await page.goto(p); await noHorizontalOverflow(page); }
