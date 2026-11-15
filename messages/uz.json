@@ -140,7 +140,11 @@
       "generic": "Xatolik yuz berdi. Qayta urinib ko‘ring.",
       "email": "To‘g‘ri elektron pochta kiriting.",
       "passwordRules": "Parollar bir xil va kamida 10 ta belgidan iborat bo‘lishi kerak."
-    }
+    },
+    "loginOrEmail": "Login yoki email",
+    "loginHint": "O‘quvchilar, ota-onalar va xodimlar: maktab bergan login. Administrator: emailingiz.",
+    "askAdmin": "Login bilan kiradigan hisoblarda email yo‘q. Yangi parol uchun maktab administratoriga murojaat qiling.",
+    "resetLoginNote": "Tiklash havolasi faqat emailli hisoblarga yuboriladi. Login bilan kirsangiz, maktab administratoriga murojaat qiling."
   },
   "public": {
     "navLabel": "Sayt bo‘limlari",
@@ -810,8 +814,31 @@
       "notAllowed": "Buni faqat platforma administratori bajara oladi.",
       "invalid": "Maydonlarni tekshiring.",
       "exists": "Bu elektron pochta bilan hisob allaqachon mavjud.",
-      "generic": "Hisob yaratib bo‘lmadi."
-    }
+      "generic": "Hisob yaratib bo‘lmadi.",
+      "login": "3–32 ta kichik harf, raqam, nuqta, chiziqcha yoki pastki chiziqdan iborat login tanlang.",
+      "email": "To‘g‘ri email manzilini kiriting.",
+      "password": "Parol kamida 8 belgidan iborat bo‘lishi kerak.",
+      "loginTaken": "Bu login band. Boshqasini tanlang."
+    },
+    "signInWith": "Kirish usuli",
+    "methodLogin": "Login va parol (tavsiya etiladi)",
+    "methodEmail": "Email va parol",
+    "adminEmailOnly": "Administrator har doim email orqali kiradi.",
+    "login": "Login",
+    "loginHint": "3–32 belgi: kichik harflar, raqamlar, nuqta, chiziqcha yoki pastki chiziq. Ism asosida taklif qilinadi.",
+    "password": "Parol",
+    "passwordHint": "Parol kiriting (kamida 8 belgi) yoki kuchli parol yaratish uchun bo‘sh qoldiring.",
+    "generate": "Parol yaratish",
+    "homeroomClass": "Sinf rahbari (ixtiyoriy)",
+    "homeroomHint": "Bu o‘qituvchini tanlangan sinfning sinf rahbari qiladi.",
+    "credSite": "Sayt",
+    "credLogin": "Login",
+    "credPassword": "Parol",
+    "credChange": "Birinchi kirishdan keyin parolni o‘zgartiring (Sozlamalar → Parolni o‘zgartirish).",
+    "copied": "Nusxalandi",
+    "print": "Chop etish",
+    "newPassword": "Yangi parol",
+    "resetConfirm": "{name} uchun yangi parol berilsinmi? Eski parol ishlamay qoladi."
   },
   "assistant": {
     "title": "AI ta’lim yordamchisi",

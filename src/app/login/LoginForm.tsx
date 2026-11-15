@@ -22,8 +22,10 @@ export function LoginForm({ next, demo }: { next?: string; demo: boolean }) {
         <h1 className="text-2xl font-bold">{t("resetTitle")}</h1>
         <p className="text-sm text-muted">{t("resetText")}</p>
         {resetState.sent && <Alert tone="success">{t("resetSent")}</Alert>}
+        {resetState.askAdmin && <Alert tone="warning">{t("askAdmin")}</Alert>}
         {resetState.error && <Alert tone="danger">{t(`error.${resetState.error}`)}</Alert>}
-        <Field label={t("email")} htmlFor="r-email"><Input id="r-email" name="email" type="email" autoComplete="email" required /></Field>
+        <Field label={t("loginOrEmail")} htmlFor="r-email"><Input id="r-email" name="email" autoComplete="username" autoCapitalize="none" spellCheck={false} required /></Field>
+        <p className="text-xs text-muted">{t("resetLoginNote")}</p>
         <Button className="w-full" disabled={resetPending}>{resetPending && <Loader2 className="size-4 animate-spin" />}{t("sendLink")}</Button>
         <button type="button" onClick={() => setMode("signin")} className="w-full text-center text-sm text-primary hover:underline">{t("backToSignIn")}</button>
       </form>
@@ -39,8 +41,8 @@ export function LoginForm({ next, demo }: { next?: string; demo: boolean }) {
         </div>
         {state.error && <Alert tone="danger">{t(`error.${state.error}`)}</Alert>}
         <input type="hidden" name="next" value={next ?? ""} />
-        <Field label={t("email")} htmlFor="email">
-          <Input id="email" name="email" type="email" autoComplete="username" required value={email} onChange={(e) => setEmail(e.target.value)} />
+        <Field label={t("loginOrEmail")} hint={t("loginHint")} htmlFor="identifier">
+          <Input id="identifier" name="identifier" autoComplete="username" autoCapitalize="none" spellCheck={false} required value={email} onChange={(e) => setEmail(e.target.value)} />
         </Field>
         <Field label={t("password")} htmlFor="password">
           <div className="relative">

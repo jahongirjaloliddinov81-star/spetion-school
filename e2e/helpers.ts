@@ -7,7 +7,7 @@ export async function login(page: Page, role: DemoRole) {
   await page.context().clearCookies();
   await page.context().addCookies([{ name: "spetion_locale", value: "en", url: page.url().startsWith("http") ? page.url() : "http://localhost:3000" }]);
   await page.goto("/login");
-  await page.getByLabel("Email").fill(`${role}@demo.spetion.uz`);
+  await page.getByLabel("Login or email").fill(`${role}@demo.spetion.uz`);
   await page.getByLabel("Password", { exact: true }).fill(PASSWORD);
   await page.getByRole("button", { name: "Sign in" }).click();
   await page.waitForURL(/\/portal/);

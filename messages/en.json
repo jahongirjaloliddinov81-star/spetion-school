@@ -140,7 +140,11 @@
       "generic": "Something went wrong. Please try again.",
       "email": "Please enter a valid email.",
       "passwordRules": "Passwords must match and be at least 10 characters."
-    }
+    },
+    "loginOrEmail": "Login or email",
+    "loginHint": "Students, parents and staff: the login from the school. Administrator: your email.",
+    "askAdmin": "Accounts with a login have no email. Please ask the school administrator for a new password.",
+    "resetLoginNote": "Only accounts with an email get a reset link. If you sign in with a login, ask the school administrator."
   },
   "public": {
     "navLabel": "Website sections",
@@ -810,8 +814,31 @@
       "notAllowed": "Only the platform administrator can do this.",
       "invalid": "Please check the fields.",
       "exists": "An account with this email already exists.",
-      "generic": "Could not create the account."
-    }
+      "generic": "Could not create the account.",
+      "login": "Choose a login of 3–32 small letters, digits, dots, dashes or underscores.",
+      "email": "Enter a valid email address.",
+      "password": "The password must have at least 8 characters.",
+      "loginTaken": "This login is already taken. Choose another one."
+    },
+    "signInWith": "Signs in with",
+    "methodLogin": "Login and password (recommended)",
+    "methodEmail": "Email and password",
+    "adminEmailOnly": "The administrator always signs in with an email address.",
+    "login": "Login",
+    "loginHint": "3–32 characters: small letters, digits, dot, dash or underscore. Suggested from the name.",
+    "password": "Password",
+    "passwordHint": "Type one (at least 8 characters) or leave empty to generate a strong one.",
+    "generate": "Generate a password",
+    "homeroomClass": "Homeroom teacher of (optional)",
+    "homeroomHint": "Makes this teacher the class supervisor of the chosen class.",
+    "credSite": "Website",
+    "credLogin": "Login",
+    "credPassword": "Password",
+    "credChange": "Please change the password after the first sign-in (Settings → Change password).",
+    "copied": "Copied",
+    "print": "Print",
+    "newPassword": "New password",
+    "resetConfirm": "Give {name} a new password? The old one will stop working."
   },
   "assistant": {
     "title": "AI educational assistant",

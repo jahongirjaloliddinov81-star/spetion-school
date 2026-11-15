@@ -211,3 +211,8 @@ h1, h2, h3, .font-display { font-family: var(--font-display); letter-spacing: -0
   body { background: white; color: black; }
   .card { box-shadow: none; border: none; }
 }
+
+/* Native dropdown lists (Windows draws them on white unless told otherwise):
+   give every option the theme's surface and text colours so they stay readable in dark mode. */
+select option, select optgroup { background-color: var(--c-surface); color: var(--c-fg); }
+select option:disabled { color: var(--c-muted); }

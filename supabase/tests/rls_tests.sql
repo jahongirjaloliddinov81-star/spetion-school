@@ -598,5 +598,31 @@ begin
   perform tests.logout();
 end $$;
 
+-- ---------------------------------------------------------------------
+-- LOGIN NAMES
+do $$
+declare v uuid := gen_random_uuid();
+begin
+  perform tests.logout();
+  insert into auth.users (id, email, raw_app_meta_data) values (v, 'test.login@spetion.internal', '{"role":"teacher","full_name":"Test Login"}');
+  perform tests.check((select login from profiles where id = v) = 'test.login', 'an account created with a login gets that login on its profile');
+  perform tests.check((select login from profiles where id = tests.id('admin')) is null, 'e-mail accounts have no login');
+  perform tests.login(v);
+  begin
+    update profiles set login = 'someone.else' where id = v;
+    raise exception 'FAIL';
+  exception when insufficient_privilege then perform tests.check(true, 'users cannot change their own login'); end;
+  perform tests.login(tests.id('admin'));
+  begin
+    update profiles set login = 'renamed' where id = v;
+    raise exception 'FAIL';
+  exception when insufficient_privilege then perform tests.check(true, 'logins cannot be changed through the website, even by the administrator'); end;
+  perform tests.logout();
+  begin
+    insert into auth.users (id, email, raw_app_meta_data) values (gen_random_uuid(), 'x@spetion.internal', '{"role":"student","full_name":"Bad","login":"No Spaces"}');
+    raise exception 'FAIL';
+  exception when check_violation then perform tests.check(true, 'invalid logins are rejected'); end;
+end $$;
+
 rollback;
 \echo 'All RLS tests passed.'

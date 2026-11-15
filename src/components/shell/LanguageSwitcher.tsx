@@ -20,7 +20,7 @@ export function LanguageSwitcher({ className }: { className?: string }) {
         aria-label={t("language")}
         value={locale}
         onChange={(e) => start(() => setLocale(e.target.value))}
-        className="absolute inset-0 cursor-pointer opacity-0"
+        className="absolute inset-0 cursor-pointer bg-surface text-fg opacity-0"
       >
         {locales.map((l) => <option key={l} value={l}>{localeNames[l]}</option>)}
       </select>

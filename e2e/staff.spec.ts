@@ -105,18 +105,64 @@ test.describe("director", () => {
 });
 
 test.describe("administrator", () => {
-  test("creates a student account", async ({ page }) => {
+  test("creates a student account with a login; the student signs in with it", async ({ page }) => {
     const w = watchErrors(page);
     await login(page, "admin");
     await page.goto("/portal/admin/users");
-    const email = `e2e.student.${Date.now()}@demo.spetion.uz`;
-    await page.getByLabel("Full name").fill("E2E New Student");
-    await page.getByLabel("Email").fill(email);
+    await page.getByLabel("Full name").fill("Jasur To‘xtayev");
+    await expect(page.getByLabel("Login", { exact: true })).toHaveValue("jasur.toxtayev");     // suggested from the name
+    await page.getByLabel("Password", { exact: true }).fill("Maktab2026!");
     await page.getByLabel("Class").selectOption({ label: "5-B" });
     await page.getByRole("button", { name: "Create account" }).last().click();
     await expect(page.getByText("Account created.")).toBeVisible();
-    await expect(page.getByText("E2E New Student")).toBeVisible();
+    const card = page.getByTestId("credentials");
+    await expect(card).toContainText("jasur.toxtayev");
+    await expect(card).toContainText("Maktab2026!");
+    await expect(page.getByRole("cell", { name: /Jasur To‘xtayev/ })).toBeVisible();
+    await expect(page.getByLabel("Full name")).toHaveValue("");                               // cleared after success
+    // the same login cannot be given twice
+    await page.getByLabel("Full name").fill("Jasur To‘xtayev");
+    await page.getByRole("button", { name: "Create account" }).last().click();
+    await expect(page.getByText("This login is already taken")).toBeVisible();
     w.assertClean();
+
+    await page.context().clearCookies();
+    await page.goto("/login");
+    await page.getByLabel("Login or email").fill("jasur.toxtayev");
+    await page.getByLabel("Password", { exact: true }).fill("Maktab2026!");
+    await page.getByRole("button", { name: "Sign in" }).click();
+    await page.waitForURL(/\/portal/);
+    await expect(page.getByText("Jasur").first()).toBeVisible();
+    // forgotten password: login accounts are sent to the administrator, no e-mail is attempted
+    await page.context().clearCookies();
+    await page.goto("/login");
+    await page.getByRole("button", { name: /Forgot/ }).click();
+    await page.getByLabel("Login or email").fill("jasur.toxtayev");
+    await page.getByRole("button", { name: /link/i }).click();
+    await expect(page.getByText(/ask the school administrator for a new password/i)).toBeVisible();
+  });
+
+  test("creates a homeroom teacher and gives a new password", async ({ page }) => {
+    await login(page, "admin");
+    await page.goto("/portal/admin/users");
+    await page.getByLabel("Full name").fill("Nodira Homeroom");
+    await page.locator("#u-r").selectOption("teacher");
+    await page.getByLabel(/Homeroom teacher of/).selectOption({ label: "9-A" });
+    await page.getByRole("button", { name: "Create account" }).last().click();
+    const first = await page.getByTestId("credentials").locator("dd").nth(1).textContent();
+    expect(first).toMatch(/^[A-Za-z2-9]{10}$/);                                               // generated password
+    page.once("dialog", (d) => d.accept());
+    await page.getByRole("row", { name: /Nodira Homeroom/ }).getByRole("button", { name: "New password" }).click();
+    const second = await page.getByRole("row", { name: /Nodira Homeroom/ }).getByTestId("credentials").locator("dd").nth(1).textContent();
+    expect(second).not.toBe(first);
+
+    await page.context().clearCookies();
+    await page.goto("/login");
+    await page.getByLabel("Login or email").fill("nodira.homeroom");
+    await page.getByLabel("Password", { exact: true }).fill(second!);
+    await page.getByRole("button", { name: "Sign in" }).click();
+    await page.waitForURL(/\/portal/);
+    await expect(page.getByText(/9-A/).first()).toBeVisible();                                  // dashboard: homeroom teacher of 9-A
   });
 });
 
