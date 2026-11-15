@@ -248,3 +248,45 @@ test("only the administrator can open student logins", async ({ page }) => {
   await page.goto("/portal/admin/logins");
   await expect(page.getByRole("heading", { name: "Student logins" })).toHaveCount(0);
 });
+
+test("administrator deletes a student account and a whole class (with confirmation)", async ({ page }) => {
+  const w = watchErrors(page);
+  await login(page, "admin");
+  await page.goto("/portal/admin/logins");
+  await page.locator("#cp-class").selectOption({ label: "5-B" });
+  await page.locator("#cp-count").fill("2");
+  await page.getByRole("button", { name: "Create accounts" }).click();
+  await expect(page.getByTestId("created-logins")).toContainText("2 accounts created");
+  await page.getByRole("link", { name: "5-B" }).click();
+  // delete one account
+  const row = page.locator("tr", { hasText: "5b-01" });
+  await row.getByRole("button", { name: /Delete the account of/ }).click();
+  await page.getByRole("dialog").getByRole("button", { name: "Delete for good" }).click();
+  await expect(page.locator("tr", { hasText: "5b-01" })).toHaveCount(0);
+  // a teacher with marks cannot be deleted
+  await page.goto("/portal/admin/users?role=teacher");
+  await page.locator("tr", { hasText: "Rustam Demo-Saidov" }).getByRole("button", { name: "Delete account" }).click();
+  await page.getByRole("dialog").getByRole("button", { name: "Delete for good" }).click();
+  await expect(page.getByRole("dialog")).toContainText("has school records");
+  await page.getByRole("dialog").getByRole("button", { name: "Cancel" }).click();
+  // delete class 5-B: the button stays disabled until the name is typed
+  await page.goto("/portal/admin/logins");
+  await page.getByRole("link", { name: "5-B" }).click();
+  await page.getByRole("button", { name: "Delete 5-B" }).click();
+  const dialog = page.getByRole("dialog");
+  await expect(dialog.getByRole("button", { name: "Delete for good" })).toBeDisabled();
+  await dialog.getByLabel("Type 5-B to confirm").fill("5-b");
+  await dialog.getByRole("button", { name: "Delete for good" }).click();
+  await expect(page.getByRole("link", { name: "5-B" })).toHaveCount(0);
+  w.assertClean();
+});
+
+test("the account card sits at the bottom of the side menu", async ({ page }) => {
+  await login(page, "director");
+  const card = page.locator("aside").getByRole("button", { name: /Director \(Demo\)/ });
+  await expect(card).toBeVisible();
+  const box = await card.boundingBox();
+  expect(box!.y).toBeGreaterThan(500);
+  await card.click();
+  await expect(page.getByRole("menuitem")).toHaveCount(2);   // settings + sign out (any language)
+});

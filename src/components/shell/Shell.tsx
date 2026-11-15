@@ -82,7 +82,8 @@ export function Shell({ role, userId, fullName, collapsed: initialCollapsed, unr
           <Link href="/portal"><Logo compact={collapsed} /></Link>
         </div>
         {nav(collapsed)}
-        <div className="border-t border-line p-3">
+        <div className="space-y-1 border-t border-line p-3">
+          <UserMenu name={fullName} role={role} placement="sidebar" compact={collapsed} />
           <button onClick={toggle} className="flex w-full items-center justify-center gap-2 rounded-[10px] py-2 text-xs text-muted hover:bg-surface-2" aria-label={collapsed ? t("nav.expand") : t("nav.collapse")}>
             {collapsed ? <ChevronsRight className="size-4" /> : <><ChevronsLeft className="size-4" />{t("nav.collapse")}</>}
           </button>
@@ -99,6 +100,7 @@ export function Shell({ role, userId, fullName, collapsed: initialCollapsed, unr
               <button onClick={() => setMobileOpen(false)} className="grid size-10 place-items-center rounded-full hover:bg-surface-2" aria-label={t("common.close")}><X className="size-5" /></button>
             </div>
             {nav(false)}
+            <div className="border-t border-line p-3"><UserMenu name={fullName} role={role} placement="sidebar" /></div>
           </aside>
         </div>
       )}
@@ -117,7 +119,7 @@ export function Shell({ role, userId, fullName, collapsed: initialCollapsed, unr
               <QuickSearch items={items} />
               <LanguageSwitcher />
               <NotificationBell userId={userId} initialUnread={unread} />
-              <UserMenu name={fullName} role={role} />
+              <span className="lg:hidden"><UserMenu name={fullName} role={role} /></span>
             </div>
           </div>
         </header>
@@ -189,23 +191,27 @@ function QuickSearch({ items }: { items: NavItem[] }) {
   );
 }
 
-function UserMenu({ name, role }: { name: string; role: Role }) {
+function UserMenu({ name, role, placement = "header", compact = false }: { name: string; role: Role; placement?: "header" | "sidebar"; compact?: boolean }) {
   const t = useTranslations();
   const [open, setOpen] = useState(false);
   const [pending, start] = useTransition();
+  const side = placement === "sidebar";
   return (
     <div className="relative">
-      <button onClick={() => setOpen((o) => !o)} className="flex items-center gap-2 rounded-full p-0.5 pr-2 hover:bg-surface-2" aria-haspopup="menu" aria-expanded={open}>
+      <button onClick={() => setOpen((o) => !o)} title={compact ? name : undefined} aria-haspopup="menu" aria-expanded={open}
+        className={side ? cn("flex w-full items-center gap-3 rounded-[12px] p-2 text-left hover:bg-white/[0.05]", compact && "justify-center p-1.5") : "flex items-center gap-2 rounded-full p-0.5 pr-2 hover:bg-surface-2"}>
         <Avatar name={name} />
-        <span className="hidden text-left leading-tight md:block">
-          <span className="block max-w-36 truncate text-sm font-medium">{name}</span>
-          <span className="block text-xs text-muted">{t(`roles.${role}`)}</span>
-        </span>
+        {(!side || !compact) && (
+          <span className={cn("min-w-0 text-left leading-tight", !side && "hidden md:block")}>
+            <span className={cn("block truncate text-sm font-medium", side ? "max-w-[10.5rem]" : "max-w-36")}>{name}</span>
+            <span className="block text-xs text-muted">{t(`roles.${role}`)}</span>
+          </span>
+        )}
       </button>
       {open && (
         <>
           <div className="fixed inset-0 z-40" onClick={() => setOpen(false)} />
-          <div role="menu" className="card animate-rise absolute right-0 z-50 mt-2 w-56 !p-1.5 shadow-lift">
+          <div role="menu" className={cn("card animate-rise absolute z-50 w-56 !p-1.5 shadow-lift", side ? "bottom-full left-0 mb-2" : "right-0 mt-2")}>
             <Link role="menuitem" href="/portal/settings" onClick={() => setOpen(false)} className="block rounded-lg px-3 py-2 text-sm hover:bg-surface-2">{t("nav.settings")}</Link>
             <button role="menuitem" disabled={pending} onClick={() => start(() => signOut())} className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm text-danger-ink hover:bg-danger-soft">
               <LogOut className="size-4" />{t("auth.signOut")}

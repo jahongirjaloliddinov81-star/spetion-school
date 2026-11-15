@@ -1822,5 +1822,26 @@
     "marks": "Marks (30 d)",
     "homework": "Homework (30 d)",
     "lastActivityShort": "Last activity"
+  },
+  "deleting": {
+    "deleteAccount": "Delete account",
+    "deleteAccountOf": "Delete the account of {name}",
+    "accountText": "Delete the account of {name}? This cannot be undone.",
+    "accountNote": "Students and parents: their login, marks, attendance, homework and messages are deleted. Teachers who already have marks or lessons cannot be deleted — disable them instead.",
+    "deleteClass": "Delete {name}",
+    "classText": "Delete class {name} with its timetable, marks, attendance and homework? This cannot be undone.",
+    "withStudents": "Also delete the {n} student accounts in this class",
+    "withStudentsNote": "Untick to keep the students (they will have no class).",
+    "typeToConfirm": "Type {name} to confirm",
+    "cancel": "Cancel",
+    "confirmDelete": "Delete for good",
+    "error": {
+      "notAllowed": "Only the administrator can delete.",
+      "self": "You cannot delete your own account.",
+      "lastAdmin": "This is the last administrator — it cannot be deleted.",
+      "inUse": "This account has school records (marks, lessons or homework). Disable it instead.",
+      "confirm": "The class name you typed does not match.",
+      "generic": "Could not delete. Please try again."
+    }
   }
 }

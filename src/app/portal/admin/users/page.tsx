@@ -7,6 +7,7 @@ import type { Role } from "@/lib/types";
 import { CreateUserForm } from "./CreateUserForm";
 import { setActive } from "./actions";
 import { ResetPassword } from "./ResetPassword";
+import { DeleteAccountButton } from "../logins/DeleteButtons";
 
 export const metadata = { title: "Users" };
 const ROLES: Role[] = ["student", "teacher", "parent", "director", "admin"];
@@ -51,6 +52,7 @@ export default async function UsersPage({ searchParams }: { searchParams: Promis
                     <div className="flex flex-col items-end gap-1">
                       <ResetPassword userId={u.id} name={u.full_name} login={u.login} />
                       <form action={setActive.bind(null, u.id, !u.is_active)}><button className="text-xs font-medium text-primary hover:underline">{u.is_active ? t("admin.disable") : t("admin.enable")}</button></form>
+                      <DeleteAccountButton userId={u.id} name={u.full_name} />
                     </div>
                   )}</td>
                 </tr>

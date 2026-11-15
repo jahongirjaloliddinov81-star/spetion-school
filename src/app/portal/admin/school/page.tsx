@@ -5,6 +5,7 @@ import { className, fmtDate } from "@/lib/format";
 import { requireSession } from "@/lib/session";
 import { cn } from "@/lib/cn";
 import type { L10n } from "@/lib/types";
+import { DeleteClassButton } from "../logins/DeleteButtons";
 import { addClass, addTerm, addYear, saveBells, saveSettings, saveSubject, setCurrentYear, setSupervisor } from "./actions";
 
 export const metadata = { title: "School setup" };
@@ -82,6 +83,7 @@ export default async function SchoolSetup({ searchParams }: { searchParams: Prom
             <form action={setSupervisor.bind(null, c.id)} className="ml-auto flex gap-2">
               <Select name="teacherId" defaultValue={sup(c)} className="w-56" aria-label={t("setup.supervisor")}><option value="">{t("setup.noSupervisor")}</option>{((teachers ?? []) as { id: string; full_name: string }[]).map((x) => <option key={x.id} value={x.id}>{x.full_name}</option>)}</Select>
               <Button size="sm" variant="secondary">{t("common.save")}</Button></form>
+            <DeleteClassButton classId={c.id} label={className(c)} students={c.class_students[0]?.count ?? 0} />
           </li>
         ))}</ul></Card>}
         {year && <Card><CardHeader title={t("setup.newClass")} />

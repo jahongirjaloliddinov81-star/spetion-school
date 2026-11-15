@@ -1822,5 +1822,26 @@
     "marks": "Baholar (30 kun)",
     "homework": "Uy vazifalari (30 kun)",
     "lastActivityShort": "So‘nggi faollik"
+  },
+  "deleting": {
+    "deleteAccount": "Hisobni o‘chirish",
+    "deleteAccountOf": "{name} hisobini o‘chirish",
+    "accountText": "{name} hisobi o‘chirilsinmi? Buni qaytarib bo‘lmaydi.",
+    "accountNote": "O‘quvchi va ota-onalar: login, baholar, davomat, uy vazifalari va xabarlari o‘chiriladi. Baho qo‘ygan yoki darsi bor o‘qituvchini o‘chirib bo‘lmaydi — uni o‘chirib qo‘ying (Disable).",
+    "deleteClass": "{name} ni o‘chirish",
+    "classText": "{name} sinfi dars jadvali, baholar, davomat va uy vazifalari bilan o‘chirilsinmi? Buni qaytarib bo‘lmaydi.",
+    "withStudents": "Shu sinfdagi {n} ta o‘quvchi hisobini ham o‘chirish",
+    "withStudentsNote": "Belgini olib tashlasangiz, o‘quvchilar qoladi (sinfsiz).",
+    "typeToConfirm": "Tasdiqlash uchun {name} deb yozing",
+    "cancel": "Bekor qilish",
+    "confirmDelete": "Butunlay o‘chirish",
+    "error": {
+      "notAllowed": "Faqat administrator o‘chira oladi.",
+      "self": "O‘z hisobingizni o‘chira olmaysiz.",
+      "lastAdmin": "Bu oxirgi administrator — uni o‘chirib bo‘lmaydi.",
+      "inUse": "Bu hisobda maktab yozuvlari bor (baholar, darslar yoki uy vazifalari). Uning o‘rniga o‘chirib qo‘ying (Disable).",
+      "confirm": "Yozilgan sinf nomi mos kelmadi.",
+      "generic": "O‘chirib bo‘lmadi. Qayta urinib ko‘ring."
+    }
   }
 }

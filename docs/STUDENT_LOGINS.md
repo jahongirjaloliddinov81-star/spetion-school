@@ -30,3 +30,13 @@ select * from find_logins(p_search => 'Karimov');            -- by name, login o
 - If a student changes their own password, the stored copy is marked
   "changed by the student"; use **New password** on the Users page to issue a new one.
 - Accounts created with a login on the **Users** page, and every **New password**, are stored the same way.
+
+## Deleting
+- **One account:** Student logins (trash icon next to the login) or Users → **Delete account**.
+  Students and parents are deleted with their marks, attendance, homework and messages.
+  Teachers or staff who already have school records cannot be deleted — use **Disable**.
+- **A whole class:** Student logins → **Delete 8-B** (or School setup → Classes). Type the class
+  name to confirm; by default its student accounts are deleted too (untick to keep them).
+- In Supabase: `select public.admin_delete_user('<user id>');` or
+  `select * from public.admin_delete_class('8-B', true);`
+- Deletions cannot be undone and are written to the audit log.

@@ -58,3 +58,28 @@ export async function classSheet(classId: string): Promise<{ rows?: Cred[]; erro
   return { rows: ((data ?? []) as { login: string; password: string | null; full_name: string; class_name: string }[])
     .map((r) => ({ login: r.login, password: r.password, fullName: r.full_name, className: r.class_name })) };
 }
+
+export type DeleteResult = { ok?: boolean; error?: "notAllowed" | "self" | "lastAdmin" | "inUse" | "confirm" | "generic"; deleted?: number; kept?: number };
+
+/** Deletes one account (students/parents fully; staff with school records are refused — disable them instead). */
+export async function deleteAccount(userId: string): Promise<DeleteResult> {
+  const supabase = await adminClient();
+  if (!supabase || !z.guid().safeParse(userId).success) return { error: "notAllowed" };
+  const { error } = await supabase.rpc("admin_delete_user", { p_user: userId });
+  if (error) return { error: error.message === "self" ? "self" : error.message === "last_admin" ? "lastAdmin" : error.message === "in_use" ? "inUse" : "generic" };
+  revalidatePath("/portal/admin/logins"); revalidatePath("/portal/admin/users"); revalidatePath("/portal/admin/school");
+  return { ok: true };
+}
+
+/** Deletes a class (and, if asked, its student accounts). The administrator must type the class name. */
+export async function deleteClass(classId: string, withStudents: boolean, typed: string): Promise<DeleteResult> {
+  const supabase = await adminClient();
+  if (!supabase || !z.guid().safeParse(classId).success) return { error: "notAllowed" };
+  const { data: c } = await supabase.from("classes").select("grade, letter").eq("id", classId).single();
+  if (!c || typed.trim().toUpperCase().replace(/\s+/g, "") !== `${c.grade}-${c.letter}`.toUpperCase()) return { error: "confirm" };
+  const { data, error } = await supabase.rpc("admin_delete_class", { p_class: classId, p_with_students: withStudents });
+  if (error) return { error: "generic" };
+  const r = (data ?? [])[0] as { deleted_students: number; kept_students: number } | undefined;
+  revalidatePath("/portal/admin/logins"); revalidatePath("/portal/admin/users"); revalidatePath("/portal/admin/school");
+  return { ok: true, deleted: r?.deleted_students ?? 0, kept: r?.kept_students ?? 0 };
+}
