@@ -40,11 +40,15 @@ Run the 96 automated checks: `npm run test:db` (see README).
 - Communication boundaries are enforced **in the database**, not just the screen: students may only start conversations with their own teachers and class supervisor; never with other students or with parents. Parents may write to their children's teachers and to the school leadership.
 - The administrator **cannot** read private conversations.
 - The designated safeguarding lead can open a conversation that involves a student **for review**. Every such review is recorded in the audit log (who, which conversation, when) before any message is shown.
+- Attachments (PDF, images, Word, text; up to 3 × 10 MB) live in the private `message-files` store under `{conversation}/{sender}/…`. Only members (and the safeguarding lead during a review) can open them, through links that expire after 30 minutes.
 
 ## AI study assistant
 
 - The API key is used **only on the server**; the browser never sees it.
-- The assistant receives only: the question, the student's grade and language, and matching *published* study notes and FAQ entries. It **never** receives marks, attendance, names of other students or any other personal records.
+- The assistant receives only: the question, the student's grade and language, and matching *published* study notes, FAQ entries and *approved* school documents. It **never** receives marks, attendance, names of other students or any other personal records.
+- Uploaded AI source documents are invisible to students until a reviewer approves them.
+- Semantic search: text is turned into "meaning vectors" by the `embed` Edge Function inside Supabase (built-in model, no outside service). Only signed-in users can call it.
+- Optional study-plan suggestions use only the student's **own** upcoming exam titles/dates and subject averages; nothing is saved unless the student adds a suggestion, and AI output is validated (it cannot invent subjects).
 - Instructions tell it to explain and guide rather than hand over answers to homework or exams, to stay on school topics, and to suggest a teacher or the Help Centre for personal or safety matters.
 - Limit: 40 questions per user per hour. Conversations are private to their owner.
 - Questions are sent to Anthropic for processing. Tell parents this in the privacy notice, and check it under the data-localization point below.
@@ -56,7 +60,8 @@ Run the 96 automated checks: `npm run test:db` (see README).
 
 ## Files
 
-- 9 storage buckets; only `public-assets` is public.
+- 12 storage buckets; only `public-assets` is public. Gallery photos are in a **private** bucket: visitors can open a photo only while it is published, and photos showing students cannot be published without confirmed parental consent (enforced by the database).
+- Personal-note images (`personal-files`) can be opened only by their owner — not by parents, teachers or administrators.
 - Private files are reached through **signed links that expire in 5–10 minutes**.
 - Folder paths encode ownership (`student-uploads/<student>/<homework>/…`, `teacher-resources/<class>/…`) and storage policies check them.
 - Allowed file types and maximum sizes are enforced by the buckets.
@@ -67,7 +72,18 @@ Run the 96 automated checks: `npm run test:db` (see README).
 - All writes go through Server Actions with Zod validation; Next.js Server Actions check the request origin (CSRF protection).
 - Security headers: HSTS, X-Frame-Options DENY, nosniff, strict referrer policy, permissions policy.
 - SQL injection: the app never builds SQL strings; PostgREST parameterises every query; database functions use `search_path = ''`.
-- The contact form uses a honeypot field. **Not yet done:** IP-based rate limiting for the public contact form (add Vercel Firewall rate-limit rule or Cloudflare before launch).
+- The contact form uses a honeypot field and a per-visitor limit (a salted hash of the IP — the IP itself is never stored).
+- Rate limits enforced in the database (cannot be bypassed through the API): Help Centre 10/hour, messages 60/10 min, lost & found 10/hour, error reports 30/10 min.
+
+## Error monitoring
+
+- Unhandled errors on the server (pages, actions, API) and in browsers are stored in `error_events`, visible only to administrators (Admin → Error log).
+- Only the message, error code and page path are kept; query strings are removed and ids in the path are replaced by `:id`.
+
+## Parental consent
+
+- Parents record consent per child for school records, website photos and the AI assistant (Portal → Privacy & consent), against a versioned privacy notice (`school_settings.privacy_version`). Changing the version asks parents again.
+- Leadership sees an overview (Admin → Consent records). Every change is audited.
 
 ## Audit log
 

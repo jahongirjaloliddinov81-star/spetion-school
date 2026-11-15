@@ -2,6 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
 import { AI_HOURLY_LIMIT, buildSystemPrompt, callModel, siteGuide, type Source } from "@/lib/ai";
+import { embedQuery } from "@/lib/embeddings";
 import { getStudentClass } from "@/lib/queries";
 
 const body = z.object({ conversationId: z.guid().optional(), message: z.string().trim().min(1).max(4000), mode: z.enum(["learn", "teacher"]).default("learn"), subject: z.string().max(60).optional() });
@@ -33,7 +34,9 @@ export async function POST(req: NextRequest) {
   if (insErr) return NextResponse.json({ error: "notAllowed" }, { status: 403 });
 
   const grade = profile.role === "student" ? (await getStudentClass(supabase, user.id))?.grade ?? null : null;
-  const { data: found } = await supabase.rpc("search_learning_content", { p_query: parsed.data.message.slice(0, 300), p_grade: grade, p_limit: 4 });
+  // keyword + meaning search over approved material (meaning part is skipped if embeddings are unavailable)
+  const embedding = await embedQuery(supabase, parsed.data.message);
+  const { data: found } = await supabase.rpc("search_learning_content", { p_query: parsed.data.message.slice(0, 300), p_grade: grade, p_limit: 4, p_embedding: embedding });
   const sources = ((found ?? []) as Source[]).map((s) => ({ ...s, excerpt: s.excerpt.slice(0, 1800) }));
   const locale = (prefs?.ui_locale ?? "uz") as "en" | "uz" | "ru";
   const system = buildSystemPrompt({ role: profile.role, grade, locale, mode, subject: parsed.data.subject }, sources);

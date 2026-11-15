@@ -2,7 +2,7 @@
 
 A school website and portal for **Spetion Private School** (Uchkurgan, Namangan Region): students, teachers, parents, the director and the platform administrator in one secure system. English · O‘zbekcha · Русский.
 
-**Status:** all modules of the specification are built and tested (not yet deployed — that needs the school's own Supabase and Vercel accounts). See [`docs/IMPLEMENTATION_PLAN.md`](docs/IMPLEMENTATION_PLAN.md) for exactly what is built and what comes next, and [`docs/QA_REPORT.md`](docs/QA_REPORT.md) for test results.
+**Status:** all modules of the specification are built, tested and **live at https://spetion-school.vercel.app** (custom domain not connected yet). See [`docs/IMPLEMENTATION_PLAN.md`](docs/IMPLEMENTATION_PLAN.md) for exactly what is built and what comes next, and [`docs/QA_REPORT.md`](docs/QA_REPORT.md) for test results.
 
 ## What works today
 
@@ -37,8 +37,8 @@ npm run dev                         # http://localhost:3000
 | `npm run dev` | Development server |
 | `npm run build` / `npm start` | Production build / server |
 | `npm run check` | Type check + lint + unit tests + build |
-| `npm test` | Unit tests (Vitest) |
-| `npm run test:db` | 96 database permission tests on a throw-away local PostgreSQL (`PGHOST`, `PGPORT`, `PGUSER`) |
+| `npm test` | Unit + component tests (Vitest, React Testing Library) |
+| `npm run test:db` | 137 database permission tests on a throw-away local PostgreSQL (`PGHOST`, `PGPORT`, `PGUSER`) |
 | `npm run test:e2e` | Browser tests (needs a running app connected to a database with the demo seed) |
 
 ## Project structure

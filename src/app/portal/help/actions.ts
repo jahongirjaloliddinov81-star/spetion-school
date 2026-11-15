@@ -27,6 +27,7 @@ export async function createTicket(_: HelpState, form: FormData): Promise<HelpSt
     is_anonymous: Boolean(cat?.allows_anonymous) && p.anonymous === "on",
     class_id: cls?.class_id ?? null,
   }).select("id").single();
+  if (error?.code === "P0429") return { error: "rate" };
   if (error || !data) return { error: "generic" };
   redirect(`/portal/help/${data.id}?created=1`);
 }

@@ -221,15 +221,28 @@ For Pro-plan daily backups: Database → Backups → *Restore*.
 ## Part G — Updating the website
 
 ### 20. Update
+
+**Your live setup (November 2026):** website https://spetion-school.vercel.app · GitHub `jahongirjaloliddinov81-star/spetion-school` · Supabase project *spetion-production* · your copy on the computer: `C:\Projects\spetion`.
+
+**To get the newest code onto your computer** (after Claude or anyone else changed it on GitHub):
+```powershell
+cd C:\Projects\spetion
+git pull
+npm install
+```
+*`cd` moves into the project folder, `git pull` downloads the changes from GitHub, `npm install` updates the helper libraries if the list changed.*
+
+**Important about the database:** the database of *spetion-production* was created through the Supabase connection, not with `npx supabase db push`, so the migration history in Supabase does not match the file names. **Do not run `npx supabase db push` against spetion-production.** New database changes are applied with the SQL Editor (or by Claude through the Supabase connection) after a backup.
+
+**The `embed` function** (smart search for the AI assistant) lives in `supabase/functions/embed`. To redeploy it yourself: `npx supabase functions deploy embed --project-ref pbruorraavxishrbdwov`.
+
+**If you change things yourself:**
 1. Make changes (or receive an updated version), then:
    ```powershell
    npm install
    npm run check
    ```
-2. If there are new files in `supabase/migrations`, back up first (step 18), then:
-   ```powershell
-   npx supabase db push
-   ```
+2. If there are new files in `supabase/migrations`, back up first (step 18). For a **new** project you can run `npx supabase db push`; for *spetion-production* paste the new file into **SQL Editor → New query → Run** instead (see the note above).
 3. Upload to GitHub — Vercel deploys automatically:
    ```powershell
    git add .

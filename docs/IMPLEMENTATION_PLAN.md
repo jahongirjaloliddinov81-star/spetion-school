@@ -83,11 +83,21 @@ Student, Teacher, Parent (multi-child), Director, Administrator — all on live 
 | AI educational assistant (server-side, grade-aware, answers from approved study notes and FAQ, no access to marks or personal data, 40 questions/hour, feedback buttons, conversation history) | ✅ — needs an Anthropic API key; without one it works as a site guide |
 | Digital whiteboard (pen, highlighter, eraser, shapes, arrows, text, formulas, images, pages, undo/redo, zoom, PNG export, version history, sharing with a class, lesson notes) | ✅ |
 | FAQ, lost & found, document centre, difficult-topic tracker, school projects | ✅ |
+| Student personal notes (folders, subjects, favourites, search, formulas, private images) | ✅ |
+| Library shelf (bookmarks for books and study notes, reading progress) | ✅ |
+| AI sources: teachers upload PDF/Word/text, reviewers approve; semantic search (pgvector + gte-small Edge Function) combined with keyword search | ✅ |
+| Optional AI study-plan suggestions in the planner | ✅ |
+| Message attachments | ✅ |
+| Public gallery with photo-consent rule | ✅ |
+| Parental consent records, privacy notice, leadership overview | ✅ |
+| Error monitoring (server + browser) with admin error log; friendly error and 404 pages | ✅ |
+| Database rate limits (Help Centre, messages, lost & found, contact form, error reports) | ✅ |
+| Printable achievement certificates | ✅ |
 
 ### Phase 7 — Public website ✅ (content to be supplied by the school)
 ### Phase 8 — Internationalisation ✅ English, Uzbek (Latin), Russian — 1,095 strings each, completeness tested
 ### Phase 9 — Testing & security ✅ see `docs/QA_REPORT.md`
-### Phase 10 — Deployment 🟡 configuration and guides ready; **not deployed** (needs your Supabase, Vercel and domain accounts)
+### Phase 10 — Deployment ✅ live at https://spetion-school.vercel.app (Vercel, auto-deploys from GitHub) with Supabase *spetion-production* — custom domain still to connect
 
 ## 4. Recommended next steps
 
@@ -95,4 +105,4 @@ Student, Teacher, Parent (multi-child), Director, Administrator — all on live 
 2. Have a native Uzbek and a native Russian speaker review the translations.
 3. Turn on the AI assistant: add `ANTHROPIC_API_KEY` and decide with the director what students may ask it.
 4. Optional: schedule `select public.close_expired_attempts();` every minute with Supabase Cron so abandoned exams close even if nobody opens them (the app also closes them when a teacher opens results).
-5. Optional upgrades: semantic (pgvector) search for the assistant once there are many study notes; a native mobile app.
+5. Optional upgrades: a multilingual embedding model for better Uzbek/Russian meaning search; e-mail notifications (needs an e-mail provider); a native mobile app.

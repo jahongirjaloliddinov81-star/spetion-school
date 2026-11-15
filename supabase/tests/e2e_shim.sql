@@ -2,6 +2,7 @@
 -- without Docker. Auth schema is created by GoTrue's own migrations. NOT for production.
 create schema if not exists extensions;
 create extension if not exists pgcrypto schema extensions;
+grant usage on schema extensions to anon, authenticated, service_role;   -- as on Supabase
 create schema if not exists storage;
 grant usage on schema storage to anon, authenticated, service_role;
 create table if not exists storage.buckets (id text primary key, name text, public boolean, file_size_limit bigint, allowed_mime_types text[]);

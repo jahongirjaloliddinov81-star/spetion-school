@@ -13,7 +13,7 @@ export function TicketForm({ categories, subjects, initialCategory }: { categori
   const cat = categories.find((c) => c.id === catId);
   return (
     <form action={action} className="card max-w-2xl space-y-4">
-      {state.error && <Alert tone="danger">{t("error")}</Alert>}
+      {state.error && <Alert tone="danger">{t(state.error === "rate" ? "rate" : "error")}</Alert>}
       <Field label={t("category")} htmlFor="cat">
         <Select id="cat" name="categoryId" value={catId} onChange={(e) => setCatId(e.target.value)}>
           {categories.map((c) => <option key={c.id} value={c.id}>{c.label}</option>)}

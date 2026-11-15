@@ -2,6 +2,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
+import { indexNote } from "@/lib/embeddings";
 import { createClient } from "@/lib/supabase/server";
 
 export type NoteState = { error?: string; ok?: boolean };
@@ -23,11 +24,13 @@ export async function saveNote(_: NoteState, form: FormData): Promise<NoteState>
     const { data, error } = await supabase.from("study_notes").insert({ ...row, author_id: user.id, status: d.intent === "published" ? "in_review" : d.intent }).select("id").single();
     if (error || !data) return { error: error?.code === "42501" ? "notAllowed" : "generic" };
     id = data.id;
+    await indexNote(supabase, id);
     if (d.intent !== "published") redirect(`/portal/study-notes/${id}/edit?saved=1`);
   }
   // publishing is checked by the database: only content reviewers can publish, and never their own unreviewed AI draft by accident
   const { error } = await supabase.from("study_notes").update({ ...row, status: d.intent }).eq("id", id);
   if (error) return { error: error.code === "42501" ? "notReviewer" : "generic" };
+  await indexNote(supabase, id);   // keep the meaning vector in step with the text (best-effort)
   revalidatePath("/portal/study-notes");
   if (!d.id) redirect(`/portal/study-notes/${id}/edit?saved=1`);
   return { ok: true };

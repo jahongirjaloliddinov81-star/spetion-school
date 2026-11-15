@@ -60,6 +60,7 @@ export function Chat({ conversationId: initialId, initial, mode, configured }: {
                     <div className="mt-3 border-t border-line pt-2"><p className="text-xs font-semibold text-muted">{m.content ? t("sources") : t("relatedMaterials")}</p>
                       <ul className="mt-1 space-y-1">{m.sources.map((s, j) => (
                         <li key={s.id}>{s.kind === "note" ? <Link href={`/portal/study-notes/${s.id}`} className="inline-flex items-center gap-1 text-xs text-primary hover:underline"><BookMarked className="size-3.5" />[{j + 1}] {s.title}</Link>
+                          : s.kind === "doc" ? <Link href={`/portal/assistant/documents/${s.id}`} className="text-xs text-primary hover:underline">[{j + 1}] {s.title}</Link>
                           : <Link href="/portal/faq" className="text-xs text-primary hover:underline">[{j + 1}] {s.title}</Link>}</li>
                       ))}</ul></div>
                   )}

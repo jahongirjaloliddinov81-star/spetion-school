@@ -31,7 +31,7 @@ for f in supabase/migrations/*.sql; do $P -d e2e -f $f; done
 $P -d e2e -f supabase/seed.sql
 cat > /tmp/stack/pgrst.conf <<CONF
 db-uri = "postgres://authenticator@127.0.0.1:54329/e2e"
-db-schemas = "public"
+db-schemas = "public,storage"
 db-anon-role = "anon"
 jwt-secret = "$SECRET"
 server-port = 3001

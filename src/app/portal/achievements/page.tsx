@@ -30,7 +30,7 @@ export default async function AchievementsPage({ searchParams }: { searchParams:
       <div className="grid gap-4 lg:grid-cols-[1fr_22rem]">
         <div><PageHeader title={t("nav.achievements")} subtitle={t("achievements.staffSubtitle")} />
           <Card className="!p-0"><ul className="divide-y divide-line">{((recent ?? []) as unknown as { id: string; awarded_on: string; student: { full_name: string }; achievement: { name: L10n } }[]).map((r) => (
-            <li key={r.id} className="row-y flex items-center gap-3 px-4"><Award className="size-4 text-primary" /><span className="flex-1 text-sm"><b>{r.student.full_name}</b> · {pick(r.achievement.name, locale)}</span><span className="text-xs text-muted">{fmtDate(r.awarded_on, locale)}</span></li>
+            <li key={r.id} className="row-y flex items-center gap-3 px-4"><Award className="size-4 text-primary" /><span className="flex-1 text-sm"><b>{r.student.full_name}</b> · {pick(r.achievement.name, locale)}</span><span className="text-xs text-muted">{fmtDate(r.awarded_on, locale)}</span><a href={`/portal/achievements/${r.id}/certificate`} className="text-xs text-primary hover:underline">{t("achievements.certificate")}</a></li>
           ))}</ul>{!(recent ?? []).length && <p className="p-4 text-sm text-muted">{t("achievements.noneAwarded")}</p>}</Card></div>
         <Card className="h-fit">{students.length ? <><CardHeader title={t("achievements.awardTitle")} /><AwardForm students={students.map((x) => ({ id: x.id, label: x.full_name }))} achievements={((ach ?? []) as { id: string; name: L10n }[]).map((a) => ({ id: a.id, label: pick(a.name, locale) }))} /></>
           : <p className="text-sm text-muted">{t("achievements.onlySupervisors")}</p>}</Card>
@@ -55,6 +55,7 @@ export default async function AchievementsPage({ searchParams }: { searchParams:
                 <p className="relative mt-4 font-semibold">{pick(r.achievement.name, locale)}</p>
                 {r.note && <p className="mt-1 text-sm text-muted">{r.note}</p>}
                 <p className="mt-3 text-xs text-muted">{r.awarded.full_name} · {fmtDate(r.awarded_on, locale, { day: "numeric", month: "long", year: "numeric" })}</p>
+                <a href={`/portal/achievements/${r.id}/certificate`} className="mt-3 inline-flex items-center rounded-full border border-line px-3 py-1 text-xs font-medium hover:border-primary hover:text-primary">{t("achievements.certificate")}</a>
               </Card></li>
             );
           })}

@@ -5,6 +5,7 @@ import { fmtDate, fmtDateTime, pick, schoolToday } from "@/lib/format";
 import { getSubjects } from "@/lib/queries";
 import { requireSession } from "@/lib/session";
 import { addGoal, deleteGoal, toggleGoal } from "./actions";
+import { PlanSuggestions } from "./PlanSuggestions";
 import { cn } from "@/lib/cn";
 
 export const metadata = { title: "Study planner" };
@@ -81,6 +82,7 @@ export default async function PlannerPage() {
           </ul>
         </Card>
       </div>
+      <div className="mt-4"><PlanSuggestions subjectNames={Object.fromEntries(subjects.map((x) => [x.id, pick(x.name, locale)]))} /></div>
     </div>
   );
 }

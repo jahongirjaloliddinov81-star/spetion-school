@@ -416,5 +416,187 @@ do $$ declare c uuid; begin
   perform tests.check(not exists (select 1 from event_participants where user_id = tests.id('parent')), 'others cannot see a parent''s RSVP');
 end $$;
 
+-- LIBRARY SHELF, AI DOCUMENTS, RATE LIMITS, ERROR LOG, CONSENT
+do $$ declare v_item uuid; v_draft uuid; v_doc uuid; i int; v_ok boolean; begin
+  -- bookmarks & reading progress
+  perform tests.login(tests.id('student'));
+  select id into v_item from library_items where title = 'Fractions practice worksheet';
+  insert into bookmarks (user_id, library_item_id) values (tests.id('student'), v_item);
+  insert into reading_progress (user_id, library_item_id, percent) values (tests.id('student'), v_item, 50);
+  perform tests.check((select percent from reading_progress where library_item_id = v_item) = 50, 'student saves reading progress');
+  perform tests.login(tests.id('classmate'));
+  perform tests.check(not exists (select 1 from bookmarks) and not exists (select 1 from reading_progress), 'shelves are private');
+  begin
+    insert into bookmarks (user_id, library_item_id) values (tests.id('student'), v_item);
+    raise exception 'FAIL';
+  exception when insufficient_privilege then perform tests.check(true, 'cannot add to someone else''s shelf'); end;
+  perform tests.login(tests.id('teacher'));
+  insert into study_notes (subject_id, grade, locale, title, summary, content_md, status, author_id)
+  values ((select id from subjects where code = 'math'), 5, 'en', 'Draft note', '', 'x', 'draft', tests.id('teacher')) returning id into v_draft;
+  perform tests.login(tests.id('student'));
+  begin
+    insert into bookmarks (user_id, study_note_id) values (tests.id('student'), v_draft);
+    raise exception 'FAIL';
+  exception when insufficient_privilege then perform tests.check(true, 'cannot bookmark a note you are not allowed to see'); end;
+
+  -- AI documents: review before students can use them
+  perform tests.login(tests.id('teacher'));
+  insert into ai_documents (title, grade, locale, uploaded_by) values ('Photosynthesis handout', 5, 'en', tests.id('teacher')) returning id into v_doc;
+  insert into ai_document_chunks (document_id, idx, content) values (v_doc, 0, 'Photosynthesis turns sunlight water and carbon dioxide into glucose and oxygen.');
+  update ai_documents set status = 'approved' where id = v_doc;
+  perform tests.check((select status from ai_documents where id = v_doc) = 'in_review', 'teachers cannot approve their own documents');
+  perform tests.login(tests.id('student'));
+  perform tests.check(not exists (select 1 from ai_documents) and not exists (select 1 from ai_document_chunks), 'students cannot see documents awaiting review');
+  perform tests.check(not exists (select 1 from search_learning_content('photosynthesis glucose')), 'unreviewed documents are not used by the assistant');
+  perform tests.login(tests.id('director'));
+  update ai_documents set status = 'approved' where id = v_doc;
+  perform tests.check((select reviewed_by from ai_documents where id = v_doc) = tests.id('director'), 'reviewer is recorded on approval');
+  perform tests.login(tests.id('student'));
+  perform tests.check(exists (select 1 from search_learning_content('photosynthesis glucose') where kind = 'doc'), 'approved documents are searchable by the assistant');
+  begin
+    insert into ai_document_chunks (document_id, idx, content) values (v_doc, 1, 'injected');
+    raise exception 'FAIL';
+  exception when insufficient_privilege then perform tests.check(true, 'students cannot add text to approved documents'); end;
+
+  -- rate limits
+  perform tests.login(tests.id('classmate'));
+  begin
+    for i in 1..11 loop
+      insert into support_tickets (requester_id, category_id, title, body)
+      values (tests.id('classmate'), (select id from support_categories where code = 'technical'), 'Login problem ' || i, 'Cannot open the page.');
+    end loop;
+    raise exception 'FAIL: 11 tickets allowed';
+  exception when sqlstate 'P0429' then perform tests.check(true, 'help-centre requests are rate limited (10 per hour)'); end;
+  perform tests.login(null);
+  select bool_and(check_rate_limit('0123456789abcdef0123', 3, 60)) into v_ok from generate_series(1, 3);
+  perform tests.check(v_ok and not check_rate_limit('0123456789abcdef0123', 3, 60), 'per-visitor limit blocks the 4th request');
+
+  -- error log
+  insert into error_events (source, message, path) values ('client', 'TypeError: x is undefined', '/portal');
+  perform tests.login(tests.id('student'));
+  perform tests.check(not exists (select 1 from error_events), 'only administrators read the error log');
+  perform tests.login(tests.id('admin'));
+  perform tests.check(exists (select 1 from error_events), 'administrator sees reported errors');
+
+  -- parental consent
+  perform tests.login(tests.id('parent'));
+  insert into consents (parent_id, student_id, purpose, granted, policy_version) values (tests.id('parent'), tests.id('student'), 'photos', false, '2026-11');
+  perform tests.check(exists (select 1 from consents where purpose = 'photos'), 'parent records consent for own child');
+  begin
+    insert into consents (parent_id, student_id, purpose, granted, policy_version) values (tests.id('parent'), tests.id('classmate'), 'photos', true, '2026-11');
+    raise exception 'FAIL';
+  exception when insufficient_privilege then perform tests.check(true, 'parent cannot record consent for another family''s child'); end;
+  perform tests.login(tests.id('student'));
+  perform tests.check(not exists (select 1 from consents), 'students cannot see consent records');
+  perform tests.login(tests.id('director'));
+  perform tests.check(exists (select 1 from consents), 'leadership sees consent records');
+  perform tests.logout();
+  perform tests.check(exists (select 1 from audit_logs where table_name = 'consents'), 'consent changes are audited');
+end $$;
+
+-- ---------------------------------------------------------------------
+-- SEMANTIC SEARCH, GALLERY, MESSAGE ATTACHMENTS, PERSONAL FILES
+do $$
+declare
+  e1 text := '[' || array_to_string(array_fill(0.0::float8, array[383]) || 1.0::float8, ',') || ']';   -- unit vector A
+  e2 text := '[' || array_to_string(1.0::float8 || array_fill(0.0::float8, array[383]), ',') || ']';   -- unit vector B (unrelated)
+  v_doc uuid; v_hidden uuid; v_note uuid; v_conv uuid; v_msg uuid; v_photo uuid; n int;
+begin
+  -- a reviewer approves a document; vectors are stored for its chunk
+  perform tests.login(tests.id('teacher'));
+  insert into ai_documents (title, grade, locale, uploaded_by) values ('Cell structure notes', 5, 'en', tests.id('teacher')) returning id into v_doc;
+  insert into ai_document_chunks (document_id, idx, content) values (v_doc, 0, 'Mitochondria produce energy for the cell.');
+  perform tests.check(store_chunk_embeddings(v_doc, array[0], array[e1]) = 1, 'uploader stores vectors for own document');
+  insert into ai_documents (title, grade, locale, uploaded_by) values ('Unreviewed draft', 5, 'en', tests.id('teacher')) returning id into v_hidden;
+  insert into ai_document_chunks (document_id, idx, content) values (v_hidden, 0, 'Draft text about cells.');
+  perform store_chunk_embeddings(v_hidden, array[0], array[e1]);
+  perform tests.login(tests.id('director'));
+  update ai_documents set status = 'approved' where id = v_doc;
+
+  perform tests.login(tests.id('student'));
+  begin
+    perform store_chunk_embeddings(v_doc, array[0], array[e2]);
+    raise exception 'FAIL';
+  exception when insufficient_privilege then perform tests.check(true, 'students cannot overwrite document vectors'); end;
+  -- query shares no words with the text, but has the same meaning vector
+  perform tests.check(exists (select 1 from search_learning_content('powerhouse organelle', 5, 5, e1) where kind = 'doc' and id = v_doc),
+    'semantic search finds an approved document without shared keywords');
+  perform tests.check(not exists (select 1 from search_learning_content('powerhouse organelle', 5, 5, e1) where id = v_hidden),
+    'semantic search never returns unapproved documents');
+  perform tests.check(not exists (select 1 from search_learning_content('powerhouse organelle', 5, 5, e2) where id = v_doc),
+    'unrelated meaning does not match');
+  perform tests.check(exists (select 1 from search_learning_content('mitochondria', 5, 5, null) where id = v_doc),
+    'keyword search still works without vectors');
+
+  -- study note vectors are ignored as soon as the note changes
+  perform tests.login(tests.id('teacher'));
+  insert into study_notes (subject_id, grade, locale, title, summary, content_md, status, author_id)
+  values ((select id from subjects where code = 'math'), 5, 'en', 'Ratios', 'Comparing quantities', 'A ratio compares two numbers.', 'in_review', tests.id('teacher'))
+  returning id into v_note;
+  perform store_note_embedding(v_note, e2);
+  perform tests.login(tests.id('director'));
+  update study_notes set status = 'published' where id = v_note;
+  perform tests.login(tests.id('student'));
+  perform tests.check(exists (select 1 from search_learning_content('xyzzy', 5, 5, e2) where id = v_note), 'semantic search finds a published study note');
+  perform tests.login(tests.id('teacher'));
+  update study_notes set content_md = 'A ratio compares two quantities of the same kind.' where id = v_note;
+  perform tests.login(tests.id('student'));
+  perform tests.check(not exists (select 1 from search_learning_content('xyzzy', 5, 5, e2) where id = v_note), 'outdated note vectors are not used');
+
+  -- gallery
+  perform tests.login(tests.id('director'));
+  insert into gallery_items (kind, storage_path, shows_students, created_by, caption)
+  values ('photo', '11111111-1111-4111-8111-111111111111.jpg', true, tests.id('director'), '{"en":"Science fair"}') returning id into v_photo;
+  insert into storage.objects (bucket_id, name, owner_id) values ('gallery', '11111111-1111-4111-8111-111111111111.jpg', tests.id('director')::text);
+  begin
+    update gallery_items set is_published = true where id = v_photo;
+    raise exception 'FAIL';
+  exception when check_violation then perform tests.check(true, 'photos showing students cannot be published without parental consent'); end;
+  perform tests.login(null);
+  perform tests.check(not exists (select 1 from gallery_items), 'visitors cannot see unpublished gallery items');
+  perform tests.check(not exists (select 1 from storage.objects where bucket_id = 'gallery'), 'visitors cannot open unpublished photos');
+  perform tests.login(tests.id('director'));
+  update gallery_items set consent_confirmed = true, is_published = true where id = v_photo;
+  perform tests.login(null);
+  perform tests.check(exists (select 1 from gallery_items where id = v_photo), 'visitors see published gallery items');
+  perform tests.check(exists (select 1 from storage.objects where bucket_id = 'gallery'), 'visitors can open published photos');
+  perform tests.login(tests.id('teacher'));
+  begin
+    insert into gallery_items (kind, video_url, created_by) values ('video', 'https://example.org/v', tests.id('teacher'));
+    raise exception 'FAIL';
+  exception when insufficient_privilege then perform tests.check(true, 'teachers cannot publish to the public gallery'); end;
+
+  -- message attachments
+  perform tests.login(tests.id('parent'));
+  v_conv := start_conversation(tests.id('teacher'), 'Report card', 'Please see the attached file.');
+  select id into v_msg from messages where conversation_id = v_conv limit 1;
+  insert into storage.objects (bucket_id, name, owner_id) values ('message-files', v_conv::text || '/' || tests.id('parent')::text || '/r.pdf', tests.id('parent')::text);
+  insert into message_attachments (message_id, conversation_id, storage_path, file_name, mime_type, size_bytes)
+  values (v_msg, v_conv, v_conv::text || '/' || tests.id('parent')::text || '/r.pdf', 'r.pdf', 'application/pdf', 1000);
+  begin
+    insert into storage.objects (bucket_id, name, owner_id) values ('message-files', v_conv::text || '/' || tests.id('teacher')::text || '/x.pdf', tests.id('parent')::text);
+    raise exception 'FAIL';
+  exception when insufficient_privilege then perform tests.check(true, 'members upload only into their own folder'); end;
+  perform tests.login(tests.id('teacher'));
+  perform tests.check(exists (select 1 from message_attachments where conversation_id = v_conv), 'conversation member sees the attachment');
+  perform tests.check(exists (select 1 from storage.objects where bucket_id = 'message-files'), 'conversation member can open the file');
+  perform tests.login(tests.id('science_teacher'));
+  perform tests.check(not exists (select 1 from message_attachments), 'non-members cannot see attachments');
+  perform tests.check(not exists (select 1 from storage.objects where bucket_id = 'message-files'), 'non-members cannot open attached files');
+  begin
+    insert into storage.objects (bucket_id, name, owner_id) values ('message-files', v_conv::text || '/' || tests.id('science_teacher')::text || '/y.pdf', tests.id('science_teacher')::text);
+    raise exception 'FAIL';
+  exception when insufficient_privilege then perform tests.check(true, 'non-members cannot upload into a conversation'); end;
+
+  -- personal files (images in private notes)
+  perform tests.login(tests.id('student'));
+  insert into storage.objects (bucket_id, name, owner_id) values ('personal-files', tests.id('student')::text || '/n.png', tests.id('student')::text);
+  perform tests.login(tests.id('parent'));
+  perform tests.check(not exists (select 1 from storage.objects where bucket_id = 'personal-files'), 'personal note images are private, even from parents');
+  perform tests.login(tests.id('director'));
+  perform tests.check(not exists (select 1 from storage.objects where bucket_id = 'personal-files'), 'personal note images are private from staff');
+  perform tests.logout();
+end $$;
+
 rollback;
 \echo 'All RLS tests passed.'

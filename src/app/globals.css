@@ -207,6 +207,7 @@ h1, h2, h3, .font-display { font-family: var(--font-display); letter-spacing: -0
 
 @media print {
   aside, header, nav, .no-print { display: none !important; }
+  .certificate { break-inside: avoid; border-color: #155EEF66 !important; }
   body { background: white; color: black; }
   .card { box-shadow: none; border: none; }
 }

@@ -68,7 +68,13 @@
     "siteContent": "Sayt mazmuni",
     "timetableEditor": "Jadval muharriri",
     "topics": "Mavzularim",
-    "whiteboards": "Elektron doskalar"
+    "whiteboards": "Elektron doskalar",
+    "myNotes": "Mening qaydlarim",
+    "gallery": "Galereya",
+    "consent": "Maxfiylik va rozilik",
+    "consents": "Rozilik qaydlari",
+    "errorLog": "Xatolar jurnali",
+    "aiDocs": "AI manbalari"
   },
   "search": {
     "open": "Qidirish",
@@ -226,7 +232,8 @@
     "gallery": {
       "title": "Maktab hayoti",
       "empty": "Tasdiqlangan suratlar shu yerda paydo bo‘ladi.",
-      "consent": "O‘quvchilar suratlarini faqat ota-onalar roziligi bilan e’lon qilamiz."
+      "consent": "O‘quvchilar suratlarini faqat ota-onalar roziligi bilan e’lon qilamiz.",
+      "video": "Video"
     },
     "library": {
       "title": "Raqamli kutubxona va konspektlar",
@@ -672,7 +679,25 @@
     "delete": "Maqsadni o‘chirish",
     "examHint": "Yaqinlashayotgan imtihonga tayyorgarlik maqsadini qo‘shing.",
     "prepareFor": "Tayyorgarlik: {exam}",
-    "addPrep": "Maqsad qo‘shish"
+    "addPrep": "Maqsad qo‘shish",
+    "ai": {
+      "title": "Taklif etilgan o‘quv rejasi",
+      "hint": "Yaqinlashayotgan imtihonlaringiz va baholaringiz asosida. Siz tanlamaguningizcha hech narsa qo‘shilmaydi.",
+      "suggest": "Reja taklif qilish",
+      "nothing": "Hozircha taklif yo‘q — yaqin imtihonlar va qo‘shimcha mashq talab qiladigan fanlar yo‘q.",
+      "added": "Qo‘shildi",
+      "byAi": "AI yordamchi yordamida taklif qilindi. O‘zingizga mosligini tekshiring.",
+      "byRules": "Imtihonlaringiz va baholaringiz asosida taklif qilindi.",
+      "examReview": "{exam} uchun mavzularni takrorlash",
+      "examPractice": "Mashq testi: {exam}",
+      "weakSubject": "Qo‘shimcha mashq: {subject}",
+      "keepUp": "Konspektlarni takrorlash: {subject}",
+      "reason": {
+        "exam": "Imtihon",
+        "weak": "Mashq kerak",
+        "keepUp": "Shunday davom eting"
+      }
+    }
   },
   "consultations": {
     "studentSubtitle": "O‘qituvchilardan bepul qo‘shimcha yordam. Joy band qiling; 2 soat oldin bekor qilishingiz mumkin.",
@@ -728,7 +753,8 @@
     "note": "Izoh (ixtiyoriy)",
     "onlySupervisors": "Yutuqlarni sinf rahbarlari va direktor beradi.",
     "staffSubtitle": "Mehnat va natijalarni rag‘batlantiring.",
-    "student": "O‘quvchi"
+    "student": "O‘quvchi",
+    "certificate": "Sertifikat"
   },
   "director": {
     "title": "Maktab bo‘yicha umumiy ko‘rinish",
@@ -1069,7 +1095,16 @@
       "video": "Video",
       "mock_exam": "Sinov imtihoni",
       "other": "Boshqa"
-    }
+    },
+    "all": "Barcha materiallar",
+    "myShelf": "Mening javonim",
+    "views": "Kutubxona ko‘rinishlari",
+    "save": "Saqlash",
+    "saved": "Saqlangan",
+    "savedNotes": "Saqlangan konspektlar",
+    "progress": "O‘qildi",
+    "notStarted": "Boshlanmagan",
+    "finished": "Tugatildi"
   },
   "lostFound": {
     "subtitle": "Yo‘qolgan narsalar haqida xabar bering va topilganlarni ko‘ring.",
@@ -1116,8 +1151,16 @@
     "sent": "Yuborildi",
     "error": {
       "notAllowed": "Bu odamga yoza olmaysiz.",
-      "generic": "Xabarni yuborib bo‘lmadi."
-    }
+      "generic": "Xabarni yuborib bo‘lmadi.",
+      "rate": "Juda tez xabar yuboryapsiz. Bir necha daqiqa kuting.",
+      "attach": "Xabar yuborildi, lekin faylni biriktirib bo‘lmadi.",
+      "tooMany": "Ko‘pi bilan 3 ta fayl biriktirish mumkin.",
+      "tooBig": "Har bir fayl 10 MB dan oshmasligi kerak.",
+      "type": "Bu fayl turiga ruxsat yo‘q."
+    },
+    "attach": "Fayl biriktirish",
+    "attachHint": "3 tagacha fayl (PDF, rasm, Word, matn), har biri 10 MB gacha.",
+    "removeFile": "{name} ni olib tashlash"
   },
   "noteEditor": {
     "newTitle": "Yangi konspekt",
@@ -1317,5 +1360,195 @@
     "textPrompt": "Matn:",
     "formulaPrompt": "LaTeX’dagi formula, masalan x^2 + y^2 = r^2",
     "imageTooBig": "Rasm juda katta (maksimal 1,5 MB)."
+  },
+  "certificate": {
+    "title": "Yutuq sertifikati",
+    "presented": "Ushbu sertifikat topshiriladi",
+    "for": "quyidagi yutuq uchun",
+    "date": "Sana",
+    "awardedBy": "Taqdirlagan",
+    "director": "Maktab direktori",
+    "place": "Uchqo‘rg‘on, Namangan viloyati",
+    "print": "Chop etish yoki PDF sifatida saqlash"
+  },
+  "aiDocs": {
+    "title": "AI manbalari",
+    "subtitle": "AI yordamchi foydalanishi va iqtibos keltirishi mumkin bo‘lgan tasdiqlangan maktab hujjatlari. O‘quvchilar tekshirilmagan materialni hech qachon ko‘rmaydi.",
+    "empty": "Hali hujjatlar yo‘q",
+    "add": "Hujjat qo‘shish",
+    "titleLabel": "Sarlavha",
+    "subject": "Fan",
+    "grade": "Sinf",
+    "language": "Til",
+    "file": "Fayl",
+    "fileHint": "PDF, Word (.docx), Markdown yoki matn — 4 MB gacha",
+    "orPaste": "…yoki matnni joylashtiring",
+    "reviewRule": "O‘quvchilarning yordamchisi hujjatdan foydalanishi uchun uni tekshiruvchi (direktor yoki kontentni tekshirish huquqiga ega o‘qituvchi) tasdiqlashi kerak.",
+    "upload": "Yuklash",
+    "uploaded": "Yuklandi va {n} qismga bo‘lindi. Tekshiruvni kutmoqda.",
+    "indexLater": "Bu hujjat uchun aqlli qidiruv keyinroq tugaydi («Hozir indekslash» tugmasi).",
+    "approve": "Tasdiqlash",
+    "archive": "Arxivlash",
+    "delete": "O‘chirish",
+    "chars": "{n} belgi",
+    "smartSearch": "Aqlli qidiruv",
+    "keywordOnly": "Faqat kalit so‘z bo‘yicha",
+    "reindex": "Hozir indekslash",
+    "status": {
+      "in_review": "Tekshiruvni kutmoqda",
+      "approved": "Tasdiqlangan",
+      "archived": "Arxivlangan"
+    },
+    "error": {
+      "invalid": "Sarlavha va maydonlarni tekshiring.",
+      "tooBig": "Fayl 4 MB dan katta.",
+      "type": "Bu fayl turi qo‘llab-quvvatlanmaydi. PDF, .docx, .md yoki .txt dan foydalaning.",
+      "unreadable": "Fayldan matnni o‘qib bo‘lmadi (skanerlangan PDF da matn bo‘lmaydi).",
+      "empty": "Matn topilmadi.",
+      "auth": "Iltimos, qaytadan kiring.",
+      "generic": "Hujjatni saqlab bo‘lmadi."
+    }
+  },
+  "myNotes": {
+    "subtitle": "Shaxsiy qaydlaringiz — ularni faqat siz ko‘rasiz.",
+    "new": "Yangi qayd",
+    "all": "Barcha qaydlar",
+    "favourites": "Sevimlilar",
+    "folders": "Papkalar",
+    "search": "Qaydlaringizdan qidirish",
+    "subject": "Fan",
+    "empty": "Hali qaydlar yo‘q",
+    "noMatch": "Mos qayd topilmadi",
+    "emptyText": "Formulalar, tushuntirishlar va eslab qolmoqchi bo‘lgan hamma narsani yozib qo‘ying.",
+    "favourite": "Sevimli",
+    "makeFavourite": "Sevimlilarga qo‘shish",
+    "unfavourite": "Sevimlilardan olib tashlash",
+    "delete": "O‘chirish",
+    "titleLabel": "Sarlavha",
+    "folder": "Papka",
+    "folderHint": "Yangi nom yozing yoki mavjud papkani tanlang",
+    "body": "Qayd matni",
+    "bodyHint": "Shu yerga yozing. Formulalar: $a^2+b^2=c^2$. Sarlavha: ## Sarlavha. Ro‘yxat: - band",
+    "editorTabs": "Muharrir",
+    "write": "Yozish",
+    "preview": "Ko‘rish",
+    "emptyPreview": "Hozircha ko‘rsatadigan narsa yo‘q.",
+    "formula": "Formula",
+    "addImage": "Rasm",
+    "save": "Qaydni saqlash",
+    "saved": "Qayd saqlandi.",
+    "error": "Qaydni saqlab bo‘lmadi.",
+    "privacy": "Qaydlar va ulardagi rasmlar shaxsiy: o‘qituvchilar, ota-onalar va maktab ularni ocha olmaydi.",
+    "imageError": {
+      "invalid": "Rasm tanlang.",
+      "type": "JPG, PNG yoki WebP rasmdan foydalaning.",
+      "tooBig": "Rasm 5 MB dan katta.",
+      "generic": "Rasmni yuklab bo‘lmadi."
+    }
+  },
+  "gallery": {
+    "subtitle": "Ommaviy veb-sayt uchun foto va videolar.",
+    "empty": "Galereyada hali hech narsa yo‘q",
+    "addTitle": "Galereyaga qo‘shish",
+    "kind": "Turi",
+    "photo": "Foto",
+    "video": "Video",
+    "file": "Foto",
+    "fileHint": "JPG, PNG yoki WebP, 10 MB gacha",
+    "videoUrl": "Video havolasi",
+    "videoHint": "https:// havola (YouTube, Telegram…)",
+    "captionUz": "Izoh (o‘zbekcha)",
+    "captionRu": "Izoh (ruscha)",
+    "captionEn": "Izoh (inglizcha)",
+    "takenOn": "Sana",
+    "showsStudents": "Bu foto yoki videoda o‘quvchilarni tanib olish mumkin",
+    "consentConfirm": "Tasvirdagi har bir o‘quvchining ota-onasi foto uchun rozilik berganini tasdiqlayman (Rozilik qaydlariga qarang).",
+    "publishNow": "Hozir saytda e’lon qilish",
+    "add": "Qo‘shish",
+    "added": "Galereyaga qo‘shildi.",
+    "published": "Saytda",
+    "hidden": "Yashirin",
+    "consentOk": "Rozilik tasdiqlangan",
+    "consentMissing": "Rozilik kerak",
+    "confirmConsent": "Rozilikni tasdiqlash",
+    "publish": "E’lon qilish",
+    "unpublish": "Yashirish",
+    "delete": "O‘chirish",
+    "rule": "Fotolar e’lon qilinmaguncha yopiq qoladi. O‘quvchilar tasvirlangan fotolarni ota-onalar roziligi tasdiqlanmasdan e’lon qilib bo‘lmaydi.",
+    "error": {
+      "invalid": "Shaklni tekshiring.",
+      "noPhoto": "Foto tanlang.",
+      "noVideo": "Video havolasini qo‘shing.",
+      "type": "JPG, PNG yoki WebP rasmdan foydalaning.",
+      "tooBig": "Foto 10 MB dan katta.",
+      "upload": "Fotoni yuklab bo‘lmadi.",
+      "consent": "O‘quvchilar tasvirlangan fotoni e’lon qilishdan oldin ota-onalar roziligini tasdiqlang.",
+      "auth": "Iltimos, qaytadan kiring.",
+      "generic": "Saqlab bo‘lmadi."
+    }
+  },
+  "consent": {
+    "subtitle": "Farzandlaringizning shaxsiy ma’lumotlari bo‘yicha qarorlaringiz. Ularni istalgan vaqtda o‘zgartirishingiz mumkin.",
+    "noticeTitle": "Maxfiylik to‘g‘risida xabarnoma",
+    "version": "Versiya {v}",
+    "notice": {
+      "what": "Nimani saqlaymiz: ta’lim uchun zarur bo‘lgan ism, sinf, baholar, davomat, uy vazifalari, xabarlar va Yordam markazi so‘rovlari.",
+      "why": "Nima uchun: farzandingizni o‘qitish, baholash va unga g‘amxo‘rlik qilish hamda sizni xabardor qilish uchun.",
+      "who": "Kim ko‘ra oladi: farzandingiz, siz, o‘z fanlari bo‘yicha o‘qituvchilar, sinf rahbari va maktab rahbariyati. Boshqa oilalar hech qachon ko‘ra olmaydi.",
+      "where": "Qayerda: maktabning himoyalangan ma’lumotlar bazasida (Supabase). Fayllar yopiq va faqat qisqa muddatli havolalar orqali ochiladi.",
+      "keep": "Qancha muddat: farzandingiz maktabda o‘qiyotgan davrda va undan keyin qonun talab qilgan muddatgacha.",
+      "rights": "Huquqlaringiz: maktabdan ma’lumotlarni ko‘rish, tuzatish yoki o‘chirishni so‘rash. Maktab ma’muriyatiga murojaat qiling."
+    },
+    "purpose": {
+      "data_processing": {
+        "title": "Maktab hujjatlari",
+        "text": "Farzandingiz ma’lumotlaridan ta’lim, baholash, davomat va aloqa uchun foydalanish."
+      },
+      "photos": {
+        "title": "Saytdagi fotolar",
+        "text": "Farzandingizni tanib olish mumkin bo‘lgan foto yoki videolarni maktab saytida ko‘rsatish."
+      },
+      "ai_assistant": {
+        "title": "AI o‘quv yordamchisi",
+        "text": "Farzandingizga AI yordamchiga o‘quv savollarini berishga ruxsat berish (u hech qachon baholar yoki shaxsiy ma’lumotlarni olmaydi)."
+      }
+    },
+    "yes": "Roziman",
+    "no": "Rozi emasman",
+    "given": "Rozi",
+    "refused": "Rozi emas",
+    "noAnswer": "Hali javob yo‘q",
+    "noChildren": "Hisobingizga hali farzand bog‘lanmagan.",
+    "change": "Har bir o‘zgarish sana va vaqti bilan qayd etiladi.",
+    "overviewSubtitle": "Maxfiylik xabarnomasining {v} versiyasi bo‘yicha ota-onalarning so‘nggi javoblari.",
+    "counts": "{no} rad etgan · {none} javobsiz",
+    "student": "O‘quvchi",
+    "noStudents": "Hali o‘quvchilar yo‘q.",
+    "overviewNote": "Fotoni e’lon qilishdan oldin tasvirdagi har bir o‘quvchining ota-onasi rozi bo‘lganini tekshiring."
+  },
+  "errorLog": {
+    "subtitle": "{total} ta xato saqlangan · so‘nggi 24 soatda {day} ta",
+    "empty": "Xatolar qayd etilmagan",
+    "emptyText": "Saytda yuz bergan xatolar shu yerda ko‘rinadi.",
+    "when": "Qachon",
+    "where": "Sahifa",
+    "message": "Xato",
+    "clearOld": "30 kundan eskilarini o‘chirish",
+    "clearAll": "Hammasini o‘chirish",
+    "privacy": "Faqat xato matni va sahifa saqlanadi — so‘rov parametrlari, shakl mazmuni yoki manzildagi identifikatorlar hech qachon saqlanmaydi.",
+    "source": {
+      "client": "Brauzer",
+      "server": "Server"
+    }
+  },
+  "errors": {
+    "title": "Xatolik yuz berdi",
+    "text": "Sahifani ko‘rsatib bo‘lmadi. Muammo haqida administratorga xabar berildi.",
+    "code": "Xato kodi: {code}",
+    "retry": "Qayta urinish",
+    "home": "Portalimga o‘tish",
+    "website": "Maktab sayti",
+    "notFoundTitle": "Sahifa topilmadi",
+    "notFoundText": "Bu sahifa mavjud emas yoki unga kirish huquqingiz yo‘q."
   }
 }

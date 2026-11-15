@@ -1,10 +1,10 @@
 /**
  * AI educational assistant: prompt building, site guide and provider call.
  * The assistant receives only: the user's role, grade, interface language,
- * chosen subject and APPROVED school content (published study notes + FAQ).
+ * chosen subject and APPROVED school content (published study notes, FAQ and approved documents).
  * It never receives marks, attendance or any other person's data.
  */
-export interface Source { kind: "note" | "faq"; id: string; title: string; excerpt: string; grade: number | null }
+export interface Source { kind: "note" | "faq" | "doc"; id: string; title: string; excerpt: string; grade: number | null }
 export interface AiContext { role: "student" | "teacher" | "parent" | "director" | "admin"; grade: number | null; locale: "en" | "uz" | "ru"; subject?: string; mode: "learn" | "teacher" }
 
 const LANG = { en: "English", uz: "Uzbek (Latin script)", ru: "Russian" };
@@ -17,7 +17,7 @@ export function buildSystemPrompt(ctx: AiContext, sources: Source[]) {
     ? "You are the teaching assistant of Spetion Private School (Uchkurgan, Uzbekistan). You help teachers draft practice questions, worksheets, lesson plans, revision materials and assessment rubrics, and explain topics. Every draft must be reviewed by the teacher before use — say so briefly at the end of long drafts."
     : `You are the educational assistant of Spetion Private School (Uchkurgan, Uzbekistan) for Grades 1–11. ${level} Help the student understand: explain step by step, ask a guiding question when useful, generate practice questions, explain mistakes, and suggest revision plans. For homework, help the student reach the answer themselves instead of only giving the final answer.`;
   const src = sources.length
-    ? `\n\nApproved school materials that may be relevant (cite them as [1], [2] … when you use them):\n${sources.map((s, i) => `[${i + 1}] ${s.kind === "note" ? "Study note" : "FAQ"}: ${s.title}${s.grade ? ` (Grade ${s.grade})` : ""}\n${s.excerpt}`).join("\n\n")}`
+    ? `\n\nApproved school materials that may be relevant (cite them as [1], [2] … when you use them):\n${sources.map((s, i) => `[${i + 1}] ${s.kind === "note" ? "Study note" : s.kind === "doc" ? "School document" : "FAQ"}: ${s.title}${s.grade ? ` (Grade ${s.grade})` : ""}\n${s.excerpt}`).join("\n\n")}`
     : "\n\nNo approved school material matched this question; answer from general knowledge and do not cite school materials.";
   return `${role}
 

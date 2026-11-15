@@ -1,4 +1,4 @@
-# QA report — full platform
+# QA report — full platform (updated 15 November 2026)
 
 Date: 14 November 2026 · Build: Next.js 15.5 production build · Database: PostgreSQL 16
 
@@ -10,22 +10,28 @@ The app was run in production mode against a **real** Supabase Auth server (GoTr
 |---|---|---|
 | Type checking | `tsc --noEmit` (strict) | ✅ 0 errors |
 | Lint | ESLint (next config) | ✅ 0 errors, 0 warnings |
-| Unit tests | Vitest — lesson clock, timezone, formatting, widget layout, translation completeness, exam builder, AI prompt rules | ✅ 33 / 33 |
-| Database security | SQL suite impersonating real users (`npm run test:db`) | ✅ 96 / 96 |
-| End-to-end | Playwright, all five roles, all modules | ✅ 50 / 50 |
-| Accessibility | axe-core, WCAG 2.1 A/AA, 18 key pages, fail on serious/critical | ✅ 18 / 18 |
+| Unit tests | Vitest — lesson clock, timezone, formatting, widget layout, translation completeness and every key used in code, exam builder, AI prompt rules, study-plan rules, error-report cleaning, document chunking | ✅ 47 / 47 |
+| Component tests | React Testing Library — exam answers, private-note rendering (no HTML/script injection), attachment picker, study-plan suggestions, UI kit accessibility | ✅ 15 / 15 |
+| Database security | SQL suite impersonating real users (`npm run test:db`) | ✅ 137 / 137 |
+| End-to-end | Playwright, all five roles, all modules, real file uploads/downloads | ✅ 60 / 60 |
+| Accessibility | axe-core, WCAG 2.1 A/AA, 26 key pages, fail on serious/critical | ✅ 26 / 26 |
 | Production build | `next build` | ✅ |
 
 ## What the tests cover
 
-**Permissions (database, 96 checks)** — everything from milestone 1 (students only see their own marks/attendance/work; parents only their children; teachers only their subjects; director monitors but cannot enter marks; safeguarding reports hidden from supervisors; storage folders), plus:
+**Permissions (database, 137 checks)** — everything from milestone 1 (students only see their own marks/attendance/work; parents only their children; teachers only their subjects; director monitors but cannot enter marks; safeguarding reports hidden from supervisors; storage folders), plus:
 - **Exams:** students can never read answer keys (nor can other teachers); questions stay hidden until the student starts and the exam opens; restarting resumes the same attempt; students of other classes cannot take it; students cannot see others' attempts, mark their own answers, or change answers after submitting; automatic marking scores every objective type correctly; written answers wait for the teacher; only the exam's teacher publishes results, which then appear in the journal and notify parents.
 - **Messaging:** students cannot message other students or parents, only their own staff; non-members cannot read or post; the safeguarding lead can review conversations with students and every review is recorded in the audit log; the administrator and others cannot; recipients are notified.
 - **Whiteboards:** a shared board is visible only to that class and read-only for students; students' notes are private.
 - **AI assistant:** conversations are private, and nobody can write into another person's chat.
 - **Lost & found and meetings:** students cannot change other people's reports; invited parents receive the invitation and can reply; others cannot see their reply.
+- **Library shelf, AI documents, safety:** bookmarks and reading progress are private; nobody can bookmark material they may not see; unreviewed AI documents are invisible to students and never used by the assistant; reviewers are recorded; Help Centre requests, messages, lost & found, contact form and error reports are rate limited in the database; only administrators read the error log.
+- **Semantic search:** meaning search finds approved documents and published notes without shared keywords; never returns unapproved material; students cannot overwrite vectors; outdated note vectors are ignored after an edit; keyword search still works without vectors.
+- **Gallery:** photos showing students cannot be published without confirmed parental consent; visitors cannot see or open unpublished photos; only leadership can add to the gallery.
+- **Attachments and private files:** only conversation members can see and open message attachments and can upload only into their own folder; personal-note images are private even from parents and staff.
+- **Consent:** parents record consent only for their own children; students cannot see consent records; leadership can; every change is audited.
 
-**Workflows (browser, 50 tests)** — all milestone 1 flows, plus: teacher builds an 8-question exam and publishes it → student takes it with timer and autosave → automatic score → teacher marks the open answer → results published to the journal; parent ⇄ teacher message thread with replies; whiteboard drawing, saving, versions and sharing; AI assistant question and feedback; library upload and filters, FAQ, lost & found, topic tracker; teacher drafts a study note → director publishes it; director creates a project and a parent meeting → parent replies; administrator adds a subject, saves the timetable, edits website content (shown on the public site); gradebook / ranking Excel exports and the printable student report; new pages on a 375 px phone screen. No browser console errors or server 5xx responses on the checked flows.
+**Workflows (browser, 60 tests)** — all milestone 1 flows, plus: private notes with folder, formula, image upload, search and favourites (and parents cannot open them); homework submitted with a PDF that the teacher downloads; messages with PDF and image attachments in both directions (non-members cannot open them); gallery photo blocked until consent is confirmed, then shown to visitors while unpublished photos stay hidden; AI document uploaded → approved → found by the assistant by meaning; parental consent and the leadership overview; error reports reaching the admin log without query strings, and the 404 page; optional study-plan suggestions; library shelf and reading progress; teacher builds an 8-question exam and publishes it → student takes it with timer and autosave → automatic score → teacher marks the open answer → results published to the journal; parent ⇄ teacher message thread with replies; whiteboard drawing, saving, versions and sharing; AI assistant question and feedback; library upload and filters, FAQ, lost & found, topic tracker; teacher drafts a study note → director publishes it; director creates a project and a parent meeting → parent replies; administrator adds a subject, saves the timetable, edits website content (shown on the public site); gradebook / ranking Excel exports and the printable student report; new pages on a 375 px phone screen. No browser console errors or server 5xx responses on the checked flows.
 
 **Responsive** — no horizontal overflow at 320–1920 px for the public site and login, at 320/375/768/1280 px for student pages, and at 375 px for teacher, parent, director, admin and all new module pages.
 
@@ -45,15 +51,20 @@ The app was run in production mode against a **real** Supabase Auth server (GoTr
 | 10 | Medium | Website-content editor gave no confirmation after saving. | "Saved" / error banner added. |
 | 11 | Medium | Phones (320–430 px): header and cards wider than the screen; logo missing; Uzbek dates wrong in Chrome. | Layout, logo and date fixes. |
 | 12 | Medium | Accessibility: low-contrast badges, unlabeled ranking-visibility selector, mismatched icon labels. | New colour tokens and proper labels. |
+| 13 | High | Several new pages showed raw text keys instead of words (library shelf, AI sources, certificates). | Translations added in all three languages, plus a new automated test that every text used in the code exists. |
+| 14 | High | After an error, new forms (gallery, notes, messages, AI documents) cleared what the person had typed; on the gallery form the second attempt saved without the caption and with the wrong "shows students" value. | Forms keep their contents on errors and clear only after success; consent is checked before uploading. |
+| 15 | Medium | A gallery photo uploaded before a failed save stayed in storage. | The server removes the uploaded photo whenever the entry is not saved. |
+| 16 | Medium | Menu links pointed to pages that did not exist yet (consent, consent records, error log). | Pages built and tested. |
+| 17 | Low | Accessibility: the note editor's tab group contained non-tab buttons. | Tabs and tools separated. |
 
 ## Not tested / known limitations (honest list)
 
-- **File uploads and downloads** (homework, library, documents, exam PDFs, whiteboard images) — storage *policies* are tested in SQL, but the local test stack has no Storage server. Test uploads first on your Supabase project.
+- **File uploads** are now tested end to end against a local storage stand-in that applies the real storage rules from the database (homework, messages, gallery, note images). It does not check file-size/type limits — on Supabase the buckets enforce those.
 - **Realtime** (live notification counter, live message threads) — needs Supabase Realtime; not available in the test stack. The pages also refresh on their own after each action.
 - **AI assistant with a real model** — tested without an API key (site-guide mode) and with unit tests of the prompt rules. Add your key and try it before showing it to students.
-- The assistant uses **keyword search**, not pgvector semantic search. That is enough for a school's notes; semantic search can be added later.
+- **Semantic search** uses the `embed` Edge Function (Supabase's built-in gte-small model). In tests it was replaced by a deterministic stand-in; the real function is deployed but was not called with a real user during testing. gte-small understands English best; for Uzbek and Russian the keyword part of the search does most of the work. If the function is unavailable, the assistant falls back to keyword search automatically.
 - **Password-reset emails** — need SMTP configured in Supabase.
 - Translations have **not been reviewed by a native Uzbek or Russian speaker**.
 - Abandoned exams close when a teacher opens results; for automatic closing every minute, add the optional Supabase Cron job (`WINDOWS_GUIDE.md`).
-- **Not deployed.** Deployment needs your Supabase, Vercel and domain accounts.
+- **Deployed** at https://spetion-school.vercel.app (Supabase project *spetion-production*, Seoul). No custom domain yet.
 - Not load-tested.

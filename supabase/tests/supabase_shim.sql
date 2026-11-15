@@ -3,6 +3,7 @@
 -- NOT used in a real Supabase project.
 create schema extensions;
 create extension pgcrypto schema extensions;
+grant usage on schema extensions to anon, authenticated, service_role;   -- as on Supabase
 do $r$ begin if not exists (select 1 from pg_roles where rolname = 'anon') then create role anon nologin; create role authenticated nologin; create role service_role nologin bypassrls; end if; end $r$;
 create schema auth;
 create schema storage;

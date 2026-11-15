@@ -10,7 +10,7 @@ export function ContactForm() {
   if (state.ok) return <Alert tone="success">{t("sent")}</Alert>;
   return (
     <form action={action} className="space-y-4">
-      {state.error && <Alert tone="danger">{t("error")}</Alert>}
+      {state.error && <Alert tone="danger">{t(state.rate ? "rate" : "error")}</Alert>}
       <div className="hidden" aria-hidden><label>Website<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
       <div className="grid gap-4 sm:grid-cols-2">
         <Field label={t("name")} htmlFor="c-name"><Input id="c-name" name="name" required minLength={2} maxLength={120} autoComplete="name" /></Field>

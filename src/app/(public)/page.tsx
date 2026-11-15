@@ -2,7 +2,7 @@ import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
 import {
   ArrowRight, BookMarked, BookOpen, CalendarDays, ClipboardList, GraduationCap, Images, LifeBuoy, MapPin,
-  Menu, MessageSquare, Phone, Send, ShieldCheck, Sparkles, UserRound, Users, X,
+  Menu, MessageSquare, Phone, PlayCircle, Send, ShieldCheck, Sparkles, UserRound, Users, X,
 } from "lucide-react";
 import { Badge, Card, EmptyState, LinkButton } from "@/components/ui";
 import { Logo } from "@/components/shell/Logo";
@@ -18,13 +18,19 @@ export const revalidate = 300;
 async function loadContent() {
   if (!isSupabaseConfigured) return null;
   const supabase = await createClient();
-  const [content, subjects, teachers, news, events] = await Promise.all([
+  const [content, subjects, teachers, news, events, gallery] = await Promise.all([
     supabase.from("site_content").select("key, value"),
     supabase.from("subjects").select("id, code, name, color").eq("is_active", true).order("code"),
     supabase.rpc("public_teachers"),
     supabase.from("public_news").select("id, slug, title, body, kind, published_at").eq("is_published", true).order("published_at", { ascending: false }).limit(3),
     supabase.from("calendar_events").select("id, title, kind, starts_at").eq("is_public", true).gte("starts_at", new Date().toISOString()).order("starts_at").limit(4),
+    supabase.from("gallery_items").select("id, kind, storage_path, video_url, caption").eq("is_published", true).order("sort_order").order("created_at", { ascending: false }).limit(9),
   ]);
+  // Gallery photos are private files: visitors get short-lived links, and only for published entries (storage rules).
+  const items = (gallery.data ?? []) as { id: string; kind: string; storage_path: string | null; video_url: string | null; caption: L10n }[];
+  const paths = items.flatMap((i) => (i.storage_path ? [i.storage_path] : []));
+  const { data: signed } = paths.length ? await supabase.storage.from("gallery").createSignedUrls(paths, 3600) : { data: [] };
+  const photoUrl = new Map((signed ?? []).flatMap((x) => (x.path && x.signedUrl ? [[x.path, x.signedUrl] as const] : [])));
   const map = new Map((content.data ?? []).map((r) => [r.key as string, r.value as unknown]));
   return {
     text: (key: string, locale: string) => { const v = map.get(key); return typeof v === "string" ? v : pick(v as L10n, locale); },
@@ -32,6 +38,11 @@ async function loadContent() {
     teachers: (teachers.data ?? []) as { id: string; full_name: string; bio: string | null }[],
     news: (news.data ?? []) as { id: string; title: L10n; body: L10n; kind: string; published_at: string }[],
     events: (events.data ?? []) as { id: string; title: string; kind: string; starts_at: string }[],
+    gallery: items.flatMap((i): { id: string; kind: "photo" | "video"; href: string; caption: L10n }[] => {
+      if (i.kind === "video" && i.video_url) return [{ id: i.id, kind: "video", href: i.video_url, caption: i.caption }];
+      const href = i.storage_path ? photoUrl.get(i.storage_path) : undefined;
+      return href ? [{ id: i.id, kind: "photo", href, caption: i.caption }] : [];
+    }),
   };
 }
 
@@ -193,7 +204,21 @@ export default async function HomePage() {
       {/* Gallery + Library */}
       <Section id="gallery" eyebrow={t("nav.gallery")} title={t("gallery.title")}>
         <div className="grid gap-6 lg:grid-cols-2">
-          <EmptyState icon={Images} title={t("gallery.empty")} text={t("gallery.consent")} />
+          {data?.gallery.length ? (
+            <div>
+              <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+                {data.gallery.map((g) => (
+                  <li key={g.id}>
+                    {g.kind === "photo"
+                      // eslint-disable-next-line @next/next/no-img-element -- short-lived private link
+                      ? <figure><img src={g.href} alt={pick(g.caption, locale) || t("gallery.title")} loading="lazy" className="aspect-square w-full rounded-xl object-cover" />{pick(g.caption, locale) && <figcaption className="mt-1 line-clamp-2 text-xs text-muted">{pick(g.caption, locale)}</figcaption>}</figure>
+                      : <a href={g.href} target="_blank" rel="noreferrer" className="grid aspect-square place-items-center rounded-xl bg-primary-soft p-2 text-center text-xs font-medium text-primary"><PlayCircle className="mx-auto size-8" /><span className="line-clamp-2">{pick(g.caption, locale) || t("gallery.video")}</span></a>}
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-3 text-xs text-muted">{t("gallery.consent")}</p>
+            </div>
+          ) : <EmptyState icon={Images} title={t("gallery.empty")} text={t("gallery.consent")} />}
           <div id="library" className="relative overflow-hidden rounded-[var(--radius)] bg-navy p-8 text-white">
             <div className="absolute -right-10 -top-10 size-48 rounded-full bg-primary/40 blur-3xl" />
             <BookOpen className="relative size-8 text-blue-300" />

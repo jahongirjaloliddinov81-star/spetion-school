@@ -68,7 +68,13 @@
     "siteContent": "Website content",
     "timetableEditor": "Timetable editor",
     "topics": "My topics",
-    "whiteboards": "Whiteboards"
+    "whiteboards": "Whiteboards",
+    "myNotes": "My notes",
+    "gallery": "Gallery",
+    "consent": "Privacy & consent",
+    "consents": "Consent records",
+    "errorLog": "Error log",
+    "aiDocs": "AI sources"
   },
   "search": {
     "open": "Search",
@@ -226,7 +232,8 @@
     "gallery": {
       "title": "School life",
       "empty": "Approved photos will appear here.",
-      "consent": "We only publish photos of students with parental consent."
+      "consent": "We only publish photos of students with parental consent.",
+      "video": "Video"
     },
     "library": {
       "title": "Digital library & study notes",
@@ -672,7 +679,25 @@
     "delete": "Delete goal",
     "examHint": "Add a preparation goal for an upcoming exam.",
     "prepareFor": "Prepare for: {exam}",
-    "addPrep": "Add goal"
+    "addPrep": "Add goal",
+    "ai": {
+      "title": "Suggested study plan",
+      "hint": "Based on your upcoming exams and your marks. Nothing is added until you choose.",
+      "suggest": "Suggest a plan",
+      "nothing": "No suggestions right now — no upcoming exams and no subjects that need extra practice.",
+      "added": "Added",
+      "byAi": "Suggested with the help of the AI assistant. Check that it suits you.",
+      "byRules": "Suggested from your exams and marks.",
+      "examReview": "Review topics for {exam}",
+      "examPractice": "Practice test: {exam}",
+      "weakSubject": "Extra practice: {subject}",
+      "keepUp": "Revise your notes: {subject}",
+      "reason": {
+        "exam": "Exam",
+        "weak": "Needs practice",
+        "keepUp": "Keep it up"
+      }
+    }
   },
   "consultations": {
     "studentSubtitle": "Free extra help from teachers. Book a seat; you can cancel up to 2 hours before.",
@@ -728,7 +753,8 @@
     "note": "Note (optional)",
     "onlySupervisors": "Class supervisors and the director can award achievements.",
     "staffSubtitle": "Recognise effort and results.",
-    "student": "Student"
+    "student": "Student",
+    "certificate": "Certificate"
   },
   "director": {
     "title": "School overview",
@@ -1069,7 +1095,16 @@
       "video": "Video",
       "mock_exam": "Mock exam",
       "other": "Other"
-    }
+    },
+    "all": "All materials",
+    "myShelf": "My shelf",
+    "views": "Library views",
+    "save": "Save",
+    "saved": "Saved",
+    "savedNotes": "Saved study notes",
+    "progress": "Read",
+    "notStarted": "Not started",
+    "finished": "Finished"
   },
   "lostFound": {
     "subtitle": "Report lost things and see what has been found.",
@@ -1116,8 +1151,16 @@
     "sent": "Sent",
     "error": {
       "notAllowed": "You cannot message this person.",
-      "generic": "Could not send the message."
-    }
+      "generic": "Could not send the message.",
+      "rate": "You are sending messages too quickly. Please wait a few minutes.",
+      "attach": "The message was sent, but a file could not be attached.",
+      "tooMany": "You can attach at most 3 files.",
+      "tooBig": "Each file must be 10 MB or smaller.",
+      "type": "This file type is not allowed."
+    },
+    "attach": "Attach files",
+    "attachHint": "Up to 3 files (PDF, images, Word, text), 10 MB each.",
+    "removeFile": "Remove {name}"
   },
   "noteEditor": {
     "newTitle": "New study note",
@@ -1317,5 +1360,195 @@
     "textPrompt": "Text:",
     "formulaPrompt": "Formula in LaTeX, e.g. x^2 + y^2 = r^2",
     "imageTooBig": "Image is too large (max 1.5 MB)."
+  },
+  "certificate": {
+    "title": "Certificate of achievement",
+    "presented": "This certificate is presented to",
+    "for": "for",
+    "date": "Date",
+    "awardedBy": "Awarded by",
+    "director": "School director",
+    "place": "Uchkurgan, Namangan Region",
+    "print": "Print or save as PDF"
+  },
+  "aiDocs": {
+    "title": "AI sources",
+    "subtitle": "Approved school documents the AI assistant may use and cite. Students never see unreviewed material.",
+    "empty": "No documents yet",
+    "add": "Add a document",
+    "titleLabel": "Title",
+    "subject": "Subject",
+    "grade": "Grade",
+    "language": "Language",
+    "file": "File",
+    "fileHint": "PDF, Word (.docx), Markdown or text — up to 4 MB",
+    "orPaste": "…or paste the text",
+    "reviewRule": "A reviewer (director or a teacher with the content-review permission) must approve a document before students' assistant can use it.",
+    "upload": "Upload",
+    "uploaded": "Uploaded and split into {n} parts. It is waiting for review.",
+    "indexLater": "Smart search for this document will finish later (use “Index now”).",
+    "approve": "Approve",
+    "archive": "Archive",
+    "delete": "Delete",
+    "chars": "{n} characters",
+    "smartSearch": "Smart search",
+    "keywordOnly": "Keyword search only",
+    "reindex": "Index now",
+    "status": {
+      "in_review": "Waiting for review",
+      "approved": "Approved",
+      "archived": "Archived"
+    },
+    "error": {
+      "invalid": "Please check the title and fields.",
+      "tooBig": "The file is larger than 4 MB.",
+      "type": "This file type is not supported. Use PDF, .docx, .md or .txt.",
+      "unreadable": "The text could not be read from this file (scanned PDFs have no text).",
+      "empty": "No text was found.",
+      "auth": "Please sign in again.",
+      "generic": "Could not save the document."
+    }
+  },
+  "myNotes": {
+    "subtitle": "Your private notes — only you can see them.",
+    "new": "New note",
+    "all": "All notes",
+    "favourites": "Favourites",
+    "folders": "Folders",
+    "search": "Search your notes",
+    "subject": "Subject",
+    "empty": "No notes yet",
+    "noMatch": "No notes match",
+    "emptyText": "Write down formulas, explanations and anything you want to remember.",
+    "favourite": "Favourite",
+    "makeFavourite": "Add to favourites",
+    "unfavourite": "Remove from favourites",
+    "delete": "Delete",
+    "titleLabel": "Title",
+    "folder": "Folder",
+    "folderHint": "Type a new name or choose an existing folder",
+    "body": "Note text",
+    "bodyHint": "Write here. Formulas: $a^2+b^2=c^2$. Headings: ## Title. Lists: - item",
+    "editorTabs": "Editor",
+    "write": "Write",
+    "preview": "Preview",
+    "emptyPreview": "Nothing to show yet.",
+    "formula": "Formula",
+    "addImage": "Image",
+    "save": "Save note",
+    "saved": "Note saved.",
+    "error": "Could not save the note.",
+    "privacy": "Notes and their images are private: teachers, parents and the school cannot open them.",
+    "imageError": {
+      "invalid": "Choose an image.",
+      "type": "Use a JPG, PNG or WebP image.",
+      "tooBig": "The image is larger than 5 MB.",
+      "generic": "Could not upload the image."
+    }
+  },
+  "gallery": {
+    "subtitle": "Photos and videos for the public website.",
+    "empty": "No gallery items yet",
+    "addTitle": "Add to the gallery",
+    "kind": "Type",
+    "photo": "Photo",
+    "video": "Video",
+    "file": "Photo",
+    "fileHint": "JPG, PNG or WebP, up to 10 MB",
+    "videoUrl": "Video link",
+    "videoHint": "A https:// link (YouTube, Telegram…)",
+    "captionUz": "Caption (Uzbek)",
+    "captionRu": "Caption (Russian)",
+    "captionEn": "Caption (English)",
+    "takenOn": "Date",
+    "showsStudents": "Students can be recognised in this photo or video",
+    "consentConfirm": "I confirm that the parents of every student shown have given photo consent (see Consent records).",
+    "publishNow": "Publish on the website now",
+    "add": "Add",
+    "added": "Added to the gallery.",
+    "published": "On the website",
+    "hidden": "Hidden",
+    "consentOk": "Consent confirmed",
+    "consentMissing": "Consent needed",
+    "confirmConsent": "Confirm consent",
+    "publish": "Publish",
+    "unpublish": "Hide",
+    "delete": "Delete",
+    "rule": "Photos stay private until published. Photos showing students cannot be published without confirmed parental consent.",
+    "error": {
+      "invalid": "Please check the form.",
+      "noPhoto": "Choose a photo.",
+      "noVideo": "Add a video link.",
+      "type": "Use a JPG, PNG or WebP image.",
+      "tooBig": "The photo is larger than 10 MB.",
+      "upload": "The photo could not be uploaded.",
+      "consent": "Confirm parental consent before publishing a photo that shows students.",
+      "auth": "Please sign in again.",
+      "generic": "Could not save."
+    }
+  },
+  "consent": {
+    "subtitle": "Your decisions about your children's personal data. You can change them at any time.",
+    "noticeTitle": "Privacy notice",
+    "version": "Version {v}",
+    "notice": {
+      "what": "What we keep: name, class, marks, attendance, homework, messages and Help Centre requests needed for schooling.",
+      "why": "Why: to teach, assess and look after your child, and to keep you informed.",
+      "who": "Who can see it: your child, you, their teachers for their subjects, the class supervisor and school leadership. Other families never can.",
+      "where": "Where: in the school's secure database (Supabase). Files are private and opened only through short-lived links.",
+      "keep": "How long: while your child studies at the school and as long as the law requires afterwards.",
+      "rights": "Your rights: ask the school to see, correct or delete data. Contact the school administration."
+    },
+    "purpose": {
+      "data_processing": {
+        "title": "School records",
+        "text": "Using your child's data for teaching, marks, attendance and communication."
+      },
+      "photos": {
+        "title": "Photos on the website",
+        "text": "Showing photos or videos in which your child can be recognised on the school website."
+      },
+      "ai_assistant": {
+        "title": "AI study assistant",
+        "text": "Letting your child ask the AI assistant learning questions (it never receives marks or personal records)."
+      }
+    },
+    "yes": "I agree",
+    "no": "I do not agree",
+    "given": "Agreed",
+    "refused": "Not agreed",
+    "noAnswer": "No answer yet",
+    "noChildren": "No children are linked to your account yet.",
+    "change": "Every change is recorded with the date and time.",
+    "overviewSubtitle": "Latest answers from parents for privacy notice version {v}.",
+    "counts": "{no} refused · {none} without answer",
+    "student": "Student",
+    "noStudents": "No students yet.",
+    "overviewNote": "Before publishing a photo, check that the parents of every student shown have agreed."
+  },
+  "errorLog": {
+    "subtitle": "{total} errors stored · {day} in the last 24 hours",
+    "empty": "No errors recorded",
+    "emptyText": "Errors that happen on the website will appear here.",
+    "when": "When",
+    "where": "Page",
+    "message": "Error",
+    "clearOld": "Delete older than 30 days",
+    "clearAll": "Delete all",
+    "privacy": "Only the error message and the page are stored — never query strings, form contents or ids in the address.",
+    "source": {
+      "client": "Browser",
+      "server": "Server"
+    }
+  },
+  "errors": {
+    "title": "Something went wrong",
+    "text": "The page could not be shown. The problem has been reported to the administrator.",
+    "code": "Error code: {code}",
+    "retry": "Try again",
+    "home": "Go to my portal",
+    "website": "School website",
+    "notFoundTitle": "Page not found",
+    "notFoundText": "This page does not exist or you do not have access to it."
   }
 }
