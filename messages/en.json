@@ -1754,7 +1754,8 @@
       "invalid": "Check the class and the number (1–60).",
       "noFree": "No free logins left in this class. Create more first.",
       "generic": "Something went wrong. Please try again."
-    }
+    },
+    "notStoredShort": "not stored"
   },
   "ranking": {
     "title": "Classes & ranking",

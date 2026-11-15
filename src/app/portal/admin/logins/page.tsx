@@ -49,7 +49,7 @@ export default async function LoginsPage({ searchParams }: { searchParams: Promi
                       <td className="px-4 py-2">{r.full_name}</td>
                       <td className="px-4 py-2"><Badge tone={st.tone}>{t(`logins.state.${st.key}`)}</Badge>
                         {r.handed_out_at && !r.profile_completed && <span className="block text-xs text-muted">{fmtDateTime(r.handed_out_at, locale)}</span>}</td>
-                      <td className="px-4 py-2">{!r.has_password ? <span className="text-xs text-muted">{t("logins.notStored")}</span>
+                      <td className="px-4 py-2">{!r.has_password ? <span className="text-xs text-muted" title={t("logins.notStored")}>{t("logins.notStoredShort")}</span>
                         : <>{<RevealPassword userId={r.user_id} />}{r.password_changed_by_user && <span className="block text-xs text-warning-ink">{t("logins.changed")}</span>}</>}</td>
                       <td className="px-2 py-2 text-right"><DeleteAccountButton userId={r.user_id} name={r.full_name} compact /></td>
                     </tr>); })}

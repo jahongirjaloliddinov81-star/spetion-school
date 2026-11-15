@@ -25,6 +25,15 @@ export function Shell({ role, userId, fullName, collapsed: initialCollapsed, unr
   const path = usePathname();
   const items = useMemo(() => navFor(role), [role]);
   const [collapsed, setCollapsed] = useState(initialCollapsed);
+  // between 768 and 1024 px (tablets, zoomed-in windows) the side menu stays, icon-only
+  const [narrow, setNarrow] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 1023.98px)");
+    const on = () => setNarrow(mq.matches);
+    on(); mq.addEventListener("change", on);
+    return () => mq.removeEventListener("change", on);
+  }, []);
+  const compactSide = collapsed || narrow;
   const [mobileOpen, setMobileOpen] = useState(false);
   useEffect(() => { setMobileOpen(false); }, [path]);
 
@@ -77,14 +86,14 @@ export function Shell({ role, userId, fullName, collapsed: initialCollapsed, unr
     <div className="flex min-h-dvh">
       <Backdrop />
       {/* Desktop sidebar */}
-      <aside className={cn("glass sticky top-0 hidden h-dvh shrink-0 flex-col border-r border-line transition-[width] duration-200 lg:flex", collapsed ? "w-[76px]" : "w-64")}>
-        <div className={cn("flex h-16 items-center px-5", collapsed && "justify-center px-0")}>
-          <Link href="/portal"><Logo compact={collapsed} /></Link>
+      <aside className={cn("glass sticky top-0 hidden h-dvh shrink-0 flex-col border-r border-line transition-[width] duration-200 md:flex", compactSide ? "w-[76px]" : "w-64")}>
+        <div className={cn("flex h-16 items-center px-5", compactSide && "justify-center px-0")}>
+          <Link href="/portal"><Logo compact={compactSide} /></Link>
         </div>
-        {nav(collapsed)}
+        {nav(compactSide)}
         <div className="space-y-1 border-t border-line p-3">
-          <UserMenu name={fullName} role={role} placement="sidebar" compact={collapsed} />
-          <button onClick={toggle} className="flex w-full items-center justify-center gap-2 rounded-[10px] py-2 text-xs text-muted hover:bg-surface-2" aria-label={collapsed ? t("nav.expand") : t("nav.collapse")}>
+          <UserMenu name={fullName} role={role} placement="sidebar" compact={compactSide} />
+          <button onClick={toggle} hidden={narrow} className="flex w-full items-center justify-center gap-2 rounded-[10px] py-2 text-xs text-muted hover:bg-surface-2" aria-label={collapsed ? t("nav.expand") : t("nav.collapse")}>
             {collapsed ? <ChevronsRight className="size-4" /> : <><ChevronsLeft className="size-4" />{t("nav.collapse")}</>}
           </button>
         </div>
@@ -92,7 +101,7 @@ export function Shell({ role, userId, fullName, collapsed: initialCollapsed, unr
 
       {/* Mobile drawer */}
       {mobileOpen && (
-        <div className="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-label={t("nav.primary")}>
+        <div className="fixed inset-0 z-50 md:hidden" role="dialog" aria-modal="true" aria-label={t("nav.primary")}>
           <div className="absolute inset-0 bg-navy/40 backdrop-blur-sm" onClick={() => setMobileOpen(false)} />
           <aside className="animate-rise absolute inset-y-0 left-0 flex w-[min(20rem,85vw)] flex-col border-r border-line bg-surface shadow-lift">
             <div className="flex h-16 items-center justify-between px-5">
@@ -108,7 +117,7 @@ export function Shell({ role, userId, fullName, collapsed: initialCollapsed, unr
       <div className="flex min-w-0 flex-1 flex-col">
         <header className="glass sticky top-0 z-40 border-b border-line">
           <div className="flex h-16 items-center gap-3 px-4 sm:px-6">
-            <button onClick={() => setMobileOpen(true)} className="grid size-10 place-items-center rounded-full hover:bg-surface-2 lg:hidden" aria-label={t("nav.open")}><Menu className="size-5" /></button>
+            <button onClick={() => setMobileOpen(true)} className="grid size-10 place-items-center rounded-full hover:bg-surface-2 md:hidden" aria-label={t("nav.open")}><Menu className="size-5" /></button>
             <nav aria-label={t("nav.breadcrumbs")} className="hidden min-w-0 text-sm md:block">
               <ol className="flex items-center gap-1.5 text-muted">
                 <li><Link href="/portal" className="hover:text-fg">Spetion</Link></li>
@@ -119,16 +128,16 @@ export function Shell({ role, userId, fullName, collapsed: initialCollapsed, unr
               <QuickSearch items={items} />
               <LanguageSwitcher />
               <NotificationBell userId={userId} initialUnread={unread} />
-              <span className="lg:hidden"><UserMenu name={fullName} role={role} /></span>
             </div>
           </div>
         </header>
-        <main id="main" className="mx-auto w-full max-w-[1400px] flex-1 px-4 pb-24 pt-6 sm:px-6 lg:pb-10">{children}</main>
+        <main id="main" className="mx-auto w-full max-w-[1400px] flex-1 px-4 pb-24 pt-6 sm:px-6 md:pb-10">{children}</main>
       </div>
 
       {/* Mobile bottom bar */}
-      <nav aria-label={t("nav.quick")} className="glass fixed inset-x-0 bottom-0 z-40 border-t border-line pb-[env(safe-area-inset-bottom)] lg:hidden">
-        <ul className="grid grid-cols-4">
+      <nav aria-label={t("nav.quick")} className="glass fixed inset-x-0 bottom-0 z-40 border-t border-line pb-[env(safe-area-inset-bottom)] md:hidden">
+        <ul className="grid grid-cols-5">
+          <li className="grid place-items-center"><UserMenu name={fullName} role={role} placement="bar" /></li>
           {items.filter((i) => i.group === "main").slice(0, 3).concat(items.filter((i) => i.key === "notifications")).map((i) => (
             <li key={i.href}>
               <Link href={i.href} className={cn("flex flex-col items-center gap-0.5 py-2 text-[0.68rem] font-medium", current?.href === i.href ? "text-primary" : "text-muted")}>
@@ -191,17 +200,19 @@ function QuickSearch({ items }: { items: NavItem[] }) {
   );
 }
 
-function UserMenu({ name, role, placement = "header", compact = false }: { name: string; role: Role; placement?: "header" | "sidebar"; compact?: boolean }) {
+function UserMenu({ name, role, placement = "header", compact = false }: { name: string; role: Role; placement?: "header" | "sidebar" | "bar"; compact?: boolean }) {
   const t = useTranslations();
   const [open, setOpen] = useState(false);
   const [pending, start] = useTransition();
   const side = placement === "sidebar";
+  const bar = placement === "bar";
   return (
     <div className="relative">
       <button onClick={() => setOpen((o) => !o)} title={compact ? name : undefined} aria-haspopup="menu" aria-expanded={open}
-        className={side ? cn("flex w-full items-center gap-3 rounded-[12px] p-2 text-left hover:bg-white/[0.05]", compact && "justify-center p-1.5") : "flex items-center gap-2 rounded-full p-0.5 pr-2 hover:bg-surface-2"}>
-        <Avatar name={name} />
-        {(!side || !compact) && (
+        aria-label={bar ? name : undefined}
+        className={side ? cn("flex w-full items-center gap-3 rounded-[12px] p-2 text-left hover:bg-white/[0.05]", compact && "justify-center p-1.5") : bar ? "grid place-items-center py-1.5" : "flex items-center gap-2 rounded-full p-0.5 pr-2 hover:bg-surface-2"}>
+        <Avatar name={name} className={bar ? "size-8 text-[0.7rem]" : undefined} />
+        {!bar && (!side || !compact) && (
           <span className={cn("min-w-0 text-left leading-tight", !side && "hidden md:block")}>
             <span className={cn("block truncate text-sm font-medium", side ? "max-w-[10.5rem]" : "max-w-36")}>{name}</span>
             <span className="block text-xs text-muted">{t(`roles.${role}`)}</span>
@@ -211,7 +222,7 @@ function UserMenu({ name, role, placement = "header", compact = false }: { name:
       {open && (
         <>
           <div className="fixed inset-0 z-40" onClick={() => setOpen(false)} />
-          <div role="menu" className={cn("card animate-rise absolute z-50 w-56 !p-1.5 shadow-lift", side ? "bottom-full left-0 mb-2" : "right-0 mt-2")}>
+          <div role="menu" className={cn("card animate-rise absolute z-50 w-56 !p-1.5 shadow-lift", side || bar ? "bottom-full left-0 mb-2" : "right-0 mt-2")}>
             <Link role="menuitem" href="/portal/settings" onClick={() => setOpen(false)} className="block rounded-lg px-3 py-2 text-sm hover:bg-surface-2">{t("nav.settings")}</Link>
             <button role="menuitem" disabled={pending} onClick={() => start(() => signOut())} className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm text-danger-ink hover:bg-danger-soft">
               <LogOut className="size-4" />{t("auth.signOut")}

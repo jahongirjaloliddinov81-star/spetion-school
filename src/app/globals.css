@@ -138,6 +138,8 @@
 html { font-size: calc(16px * var(--font-scale)); }
 /* grid/flex children may shrink below their content width (prevents horizontal overflow on phones) */
 main section, main .grid > * { min-width: 0; }
+/* scroll areas contain their absolutely positioned children (e.g. screen-reader-only labels) */
+.overflow-x-auto { position: relative; }
 ::selection { background: var(--brand-red); color: #fff; }
 body {
   background: var(--c-bg);

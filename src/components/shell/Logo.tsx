@@ -12,7 +12,7 @@ export function Logo({ compact = false, inverted = false }: { compact?: boolean;
       </span>
       {compact && <span className="sr-only">Spetion Private School</span>}
       {!compact && (
-        <span className="leading-none">
+        <span className="whitespace-nowrap leading-none">
           <span className={`block font-display text-[1.05rem] font-extrabold tracking-tight ${inverted ? "text-white" : "text-fg"}`}>SPETION</span>
           <span className={`block text-[0.62rem] font-semibold uppercase tracking-[0.18em] ${inverted ? "text-white/60" : "text-muted"}`}>Private School</span>
         </span>
