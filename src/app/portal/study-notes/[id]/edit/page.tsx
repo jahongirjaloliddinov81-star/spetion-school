@@ -6,6 +6,8 @@ import { getSubjects } from "@/lib/queries";
 import { requireSession } from "@/lib/session";
 import { NoteEditor } from "../../NoteEditor";
 
+export const metadata = { title: "Edit study note" };
+
 export default async function EditNote({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<Record<string, string | undefined>> }) {
   const { id } = await params;
   const sp = await searchParams;

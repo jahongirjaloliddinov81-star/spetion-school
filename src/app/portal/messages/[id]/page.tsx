@@ -7,6 +7,8 @@ import { requireSession } from "@/lib/session";
 import { cn } from "@/lib/cn";
 import { Reply } from "./Thread";
 
+export const metadata = { title: "Messages" };
+
 export default async function ConversationPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ attach?: string }> }) {
   const { id } = await params;
   const sp = await searchParams;

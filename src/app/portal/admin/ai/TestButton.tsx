@@ -15,7 +15,12 @@ export function TestButton({ purpose }: { purpose: "learn" | "teacher" }) {
         {pending ? <Loader2 className="size-4 animate-spin" /> : <PlugZap className="size-4" />}{t("test")}
       </Button>
       {r?.ok && <Alert tone="success">{t("testOk", { ms: r.ms ?? 0 })}</Alert>}
-      {r?.error && <Alert tone="danger">{t(`testError.${r.error}`)}{r.status ? ` (${r.status})` : ""}</Alert>}
+      {r?.error && (
+        <Alert tone="danger">
+          {t(`testError.${r.error}`)}{r.status ? ` (${r.status})` : ""}
+          {r.reason && <span className="mt-1 block break-words font-mono text-xs opacity-80">{t("reasonLabel")} {r.reason}</span>}
+        </Alert>
+      )}
     </div>
   );
 }

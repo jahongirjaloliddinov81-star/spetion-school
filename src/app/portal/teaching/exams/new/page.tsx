@@ -5,6 +5,8 @@ import { requireSession } from "@/lib/session";
 import type { L10n } from "@/lib/types";
 import { ExamForm } from "./ExamForm";
 
+export const metadata = { title: "New exam" };
+
 export default async function NewExamPage() {
   const t = await getTranslations();
   const locale = await getLocale();

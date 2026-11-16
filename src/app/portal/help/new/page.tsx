@@ -6,6 +6,8 @@ import { requireSession } from "@/lib/session";
 import type { L10n } from "@/lib/types";
 import { TicketForm } from "./TicketForm";
 
+export const metadata = { title: "New help request" };
+
 export default async function NewTicket({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
   const sp = await searchParams;
   const t = await getTranslations();

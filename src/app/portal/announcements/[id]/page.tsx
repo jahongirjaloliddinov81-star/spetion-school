@@ -5,6 +5,8 @@ import { Badge, Card } from "@/components/ui";
 import { fmtDateTime } from "@/lib/format";
 import { requireSession } from "@/lib/session";
 
+export const metadata = { title: "Announcement" };
+
 export default async function AnnouncementPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const t = await getTranslations();

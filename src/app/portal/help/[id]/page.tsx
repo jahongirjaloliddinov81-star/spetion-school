@@ -9,6 +9,8 @@ import type { L10n, TicketStatus } from "@/lib/types";
 import { statusTone } from "@/lib/tones";
 import { ReplyForm, StatusForm } from "./TicketControls";
 
+export const metadata = { title: "Help request" };
+
 export default async function TicketPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<Record<string, string | undefined>> }) {
   const { id } = await params;
   const sp = await searchParams;

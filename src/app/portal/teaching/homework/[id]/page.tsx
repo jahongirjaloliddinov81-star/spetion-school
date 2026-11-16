@@ -8,6 +8,8 @@ import { requireSession } from "@/lib/session";
 import type { L10n } from "@/lib/types";
 import { GradeForm } from "./GradeForm";
 
+export const metadata = { title: "Homework" };
+
 export default async function ReviewHomework({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const t = await getTranslations();

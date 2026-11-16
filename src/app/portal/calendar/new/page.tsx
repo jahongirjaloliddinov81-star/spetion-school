@@ -4,6 +4,8 @@ import { className, schoolToday } from "@/lib/format";
 import { requireSession } from "@/lib/session";
 import { EventForm } from "./EventForm";
 
+export const metadata = { title: "New event" };
+
 export default async function NewEvent() {
   const t = await getTranslations("calendar");
   const s = await requireSession(["teacher", "director", "admin"]);

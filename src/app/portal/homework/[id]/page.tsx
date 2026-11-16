@@ -7,6 +7,8 @@ import { resolveStudent } from "@/lib/session";
 import type { L10n } from "@/lib/types";
 import { SubmitForm } from "../SubmitForm";
 
+export const metadata = { title: "Homework" };
+
 export default async function HomeworkDetail({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<Record<string, string | undefined>> }) {
   const { id } = await params;
   const sp = await searchParams;

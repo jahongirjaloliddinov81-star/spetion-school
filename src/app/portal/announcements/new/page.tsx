@@ -4,6 +4,8 @@ import { className } from "@/lib/format";
 import { requireSession } from "@/lib/session";
 import { AnnouncementForm } from "./AnnouncementForm";
 
+export const metadata = { title: "New announcement" };
+
 export default async function NewAnnouncement() {
   const t = await getTranslations();
   const s = await requireSession(["teacher", "director", "admin"]);

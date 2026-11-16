@@ -51,7 +51,8 @@ export async function POST(req: NextRequest) {
   } catch (e) {
     // record it for the administrator (e.g. 402 = AI credits used up, 401 = connection not set up)
     const status = e instanceof AiProviderError ? e.status : 0;
-    await supabase.from("error_events").insert({ source: "server", message: `AI provider error ${status || "timeout/network"}`, path: "/api/assistant", user_id: user.id });
+    const reason = e instanceof AiProviderError ? e.reason : "";
+    await supabase.from("error_events").insert({ source: "server", message: `AI provider error ${status || "timeout/network"}${reason ? ` — ${reason}` : ""}`.slice(0, 500), path: "/api/assistant", user_id: user.id });
     return NextResponse.json({ error: "provider", conversationId }, { status: 502 });
   }
   const guide = siteGuide(parsed.data.message);

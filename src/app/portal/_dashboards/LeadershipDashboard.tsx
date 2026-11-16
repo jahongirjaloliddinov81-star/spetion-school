@@ -87,7 +87,7 @@ export async function LeadershipDashboard({ supabase, profile, prefs }: { supaba
             <CardHeader title={t("admin.audit")} icon={ShieldCheck} />
             <ul className="divide-y divide-line text-sm">
               {((audit.data ?? []) as { id: number; action: string; table_name: string; created_at: string }[]).map((a) => (
-                <li key={a.id} className="row-y flex items-center gap-2"><Badge>{a.action}</Badge><span className="font-mono text-xs">{a.table_name}</span><span className="ml-auto text-xs text-muted">{fmtDateTime(a.created_at, locale)}</span></li>
+                <li key={a.id} className="row-y flex flex-wrap items-center gap-x-2 gap-y-1"><Badge>{a.action}</Badge><span className="min-w-0 truncate font-mono text-xs">{a.table_name}</span><span className="ml-auto shrink-0 whitespace-nowrap text-xs text-muted">{fmtDateTime(a.created_at, locale)}</span></li>
               ))}
             </ul>
             <div className="mt-4 grid grid-cols-2 gap-2 text-xs">

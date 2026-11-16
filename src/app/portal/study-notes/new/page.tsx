@@ -5,6 +5,8 @@ import { getSubjects } from "@/lib/queries";
 import { requireSession } from "@/lib/session";
 import { NoteEditor } from "../NoteEditor";
 
+export const metadata = { title: "New study note" };
+
 export default async function NewNote() {
   const t = await getTranslations("noteEditor");
   const locale = await getLocale();

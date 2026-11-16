@@ -3,6 +3,8 @@ import { Alert, PageHeader } from "@/components/ui";
 import { requireSession } from "@/lib/session";
 import { NewForm } from "./NewForm";
 
+export const metadata = { title: "New message" };
+
 export default async function NewMessage({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
   const sp = await searchParams;
   const t = await getTranslations();

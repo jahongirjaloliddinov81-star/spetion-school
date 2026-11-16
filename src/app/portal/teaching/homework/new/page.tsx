@@ -5,6 +5,8 @@ import { requireSession } from "@/lib/session";
 import type { L10n } from "@/lib/types";
 import { HomeworkForm } from "./HomeworkForm";
 
+export const metadata = { title: "New homework" };
+
 export default async function NewHomeworkPage() {
   const t = await getTranslations();
   const locale = await getLocale();

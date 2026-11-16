@@ -1681,14 +1681,17 @@
       "credits": "No AI credit left. Add credits in Vercel → AI Gateway (or your Anthropic account).",
       "rate": "Too many requests right now. Try again in a minute.",
       "provider": "The AI service returned an error.",
-      "network": "The AI service did not answer (timeout or network)."
+      "network": "The AI service did not answer (timeout or network).",
+      "card": "Vercel needs a payment card on your account before AI Gateway will answer (this also unlocks the free monthly credit). Add one in Vercel → Settings → Billing, then test again.",
+      "freeTier": "This model needs purchased AI credits — the free credit doesn't cover it right now. Add credits in Vercel → AI Gateway → Credits, then test again."
     },
     "howTitle": "How it works",
     "how1": "The website uses Vercel AI Gateway automatically; you only need AI Gateway credits in your Vercel account (Vercel → AI Gateway → Credits).",
     "how2": "Students use a fast, low-cost model; teachers' workspace uses a stronger model for worksheets and lesson plans. Change them with AI_MODEL and AI_MODEL_TEACHER in Vercel → Settings → Environment Variables.",
     "how3": "The AI only receives the question, the grade, the language and approved school materials — never marks, attendance or names.",
     "how4": "Each person can ask at most 40 questions per hour. Set a monthly budget in Vercel → AI Gateway to cap spending.",
-    "how5": "If credits run out, the assistant keeps guiding students to pages and materials, and the error appears in the Error log."
+    "how5": "If credits run out, the assistant keeps guiding students to pages and materials, and the error appears in the Error log.",
+    "reasonLabel": "Vercel says:"
   },
   "welcome": {
     "step": "First sign-in",

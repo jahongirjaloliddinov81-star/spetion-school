@@ -52,6 +52,14 @@ export async function aiStatus(): Promise<AiStatus> {
 /** Thrown when the provider answers with an error; `status` helps the admin page explain it. */
 export class AiProviderError extends Error {
   constructor(public status: number, public detail: string) { super(`AI provider error ${status}`); }
+  /** The provider's own explanation (error type + message), e.g. "customer_verification_required: …". */
+  get reason(): string {
+    try {
+      const e = (JSON.parse(this.detail) as { error?: { type?: string; message?: string } }).error;
+      if (e) return [e.type, e.message].filter(Boolean).join(": ").slice(0, 240);
+    } catch { /* not JSON */ }
+    return this.detail.replace(/\s+/g, " ").trim().slice(0, 240);
+  }
 }
 
 /**

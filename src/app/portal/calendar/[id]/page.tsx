@@ -7,6 +7,8 @@ import { className, fmtDateTime } from "@/lib/format";
 import { requireSession } from "@/lib/session";
 import { respond } from "../actions";
 
+export const metadata = { title: "Event" };
+
 export default async function EventPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const t = await getTranslations();

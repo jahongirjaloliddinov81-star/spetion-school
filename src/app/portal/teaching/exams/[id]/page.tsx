@@ -11,6 +11,8 @@ import { emptyDraft, type Draft, type QType } from "@/lib/exam-draft";
 import { QuestionBuilder } from "../QuestionBuilder";
 import { ExamActions, MarkForm } from "../ExamControls";
 
+export const metadata = { title: "Exam" };
+
 type Q = { id: string; type: QType; prompt: string; points: number; options: unknown; position: number };
 
 function toDraft(q: Q, key: Record<string, unknown> | undefined): Draft {

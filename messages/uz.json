@@ -1681,14 +1681,17 @@
       "credits": "AI krediti qolmagan. Vercel → AI Gateway (yoki Anthropic hisobingiz) orqali kredit qo‘shing.",
       "rate": "Hozir so‘rovlar juda ko‘p. Bir daqiqadan keyin urinib ko‘ring.",
       "provider": "AI xizmati xato qaytardi.",
-      "network": "AI xizmati javob bermadi (vaqt tugadi yoki tarmoq muammosi)."
+      "network": "AI xizmati javob bermadi (vaqt tugadi yoki tarmoq muammosi).",
+      "card": "AI Gateway javob berishi uchun Vercel hisobingizga bank kartasi qo‘shilishi kerak (bu bepul oylik kreditni ham ochadi). Vercel → Settings → Billing bo‘limida qo‘shing va qayta tekshiring.",
+      "freeTier": "Bu model uchun sotib olingan AI krediti kerak — bepul kredit hozir uni qoplamaydi. Vercel → AI Gateway → Credits bo‘limida kredit qo‘shing va qayta tekshiring."
     },
     "howTitle": "Qanday ishlaydi",
     "how1": "Sayt Vercel AI Gateway’dan avtomatik foydalanadi; sizga faqat Vercel hisobingizda AI Gateway krediti kerak (Vercel → AI Gateway → Credits).",
     "how2": "O‘quvchilar tez va arzon modeldan, o‘qituvchilar ish maydoni esa ishchi varaqlar va dars rejalari uchun kuchliroq modeldan foydalanadi. Ularni Vercel → Settings → Environment Variables’dagi AI_MODEL va AI_MODEL_TEACHER orqali o‘zgartiring.",
     "how3": "AI faqat savol, sinf, til va tasdiqlangan maktab materiallarini oladi — hech qachon baholar, davomat yoki ismlarni emas.",
     "how4": "Har bir kishi soatiga ko‘pi bilan 40 ta savol bera oladi. Xarajatni cheklash uchun Vercel → AI Gateway’da oylik byudjet belgilang.",
-    "how5": "Kredit tugasa, yordamchi o‘quvchilarni sahifalar va materiallarga yo‘naltirishda davom etadi, xato esa Xatolar jurnalida ko‘rinadi."
+    "how5": "Kredit tugasa, yordamchi o‘quvchilarni sahifalar va materiallarga yo‘naltirishda davom etadi, xato esa Xatolar jurnalida ko‘rinadi.",
+    "reasonLabel": "Vercel javobi:"
   },
   "welcome": {
     "step": "Birinchi kirish",

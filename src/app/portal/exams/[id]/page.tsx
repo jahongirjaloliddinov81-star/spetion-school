@@ -10,6 +10,8 @@ import { ExamRunner } from "../ExamRunner";
 import { StartButton } from "./StartButton";
 import { ReviewList } from "./ReviewList";
 
+export const metadata = { title: "Exam" };
+
 export default async function ExamPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<Record<string, string | undefined>> }) {
   const { id } = await params;
   const sp = await searchParams;

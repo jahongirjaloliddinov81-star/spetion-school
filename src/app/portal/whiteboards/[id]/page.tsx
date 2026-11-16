@@ -8,6 +8,8 @@ import type { BoardData } from "@/components/whiteboard/Board";
 import { BoardClient, NoteBox } from "../BoardClient";
 import { restoreVersion, setShared } from "../actions";
 
+export const metadata = { title: "Whiteboard" };
+
 export default async function BoardPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const t = await getTranslations();
