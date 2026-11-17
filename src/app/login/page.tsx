@@ -9,6 +9,7 @@ import { isSupabaseConfigured } from "@/lib/supabase/env";
 import { getSession } from "@/lib/session";
 import { Backdrop } from "@/components/shell/Backdrop";
 import { LoginForm } from "./LoginForm";
+import { InstallAppButton } from "@/components/shell/InstallApp";
 
 export const metadata = { title: "Login" };
 
@@ -32,7 +33,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
       <section className="relative flex flex-col px-5 py-6 sm:px-10">
         <div className="flex items-center justify-between">
           <Link href="/" className="lg:invisible"><Logo /></Link>
-          <LanguageSwitcher />
+          <div className="flex items-center gap-2"><InstallAppButton variant="pill" /><LanguageSwitcher /></div>
         </div>
         <div className="mx-auto my-auto w-full max-w-sm py-10">
           {!isSupabaseConfigured && <div className="mb-4"><Alert tone="warning">{t("notConfigured")}</Alert></div>}

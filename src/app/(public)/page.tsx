@@ -9,6 +9,7 @@ import { Badge, EmptyState } from "@/components/ui";
 import { Logo } from "@/components/shell/Logo";
 import { Backdrop } from "@/components/shell/Backdrop";
 import { LanguageSwitcher } from "@/components/shell/LanguageSwitcher";
+import { InstallAppButton } from "@/components/shell/InstallApp";
 import { createClient } from "@/lib/supabase/server";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
 import { isStaticMedia, staticMediaUrl } from "@/lib/media";
@@ -93,6 +94,7 @@ export default async function HomePage() {
           </nav>
           <div className="ml-auto flex items-center gap-2 lg:ml-0">
             <LanguageSwitcher />
+            <InstallAppButton variant="icon" className="hidden sm:grid" />
             <Link href="/login" className="group relative inline-flex h-10 items-center justify-center overflow-hidden rounded-full bg-white/5 px-4 transition-transform active:scale-95 sm:px-5">
               <span className="absolute inset-0 rounded-full border border-white/10" />
               <span className="absolute inset-[-100%] animate-[spin_3s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,transparent_0%,transparent_75%,#ef233c_100%)] opacity-0 transition-opacity group-hover:opacity-100 motion-reduce:hidden" />
@@ -138,6 +140,7 @@ export default async function HomePage() {
             <Link href="/login" className="inline-flex items-center gap-2 rounded-full border border-zinc-800 bg-zinc-900 px-7 py-3.5 font-medium text-zinc-300 transition-colors hover:bg-zinc-800 hover:text-white">
               <GraduationCap className="size-5" />{t("hero.portal")}
             </Link>
+            <InstallAppButton variant="hero" />
           </div>
           <div className="mt-24 w-full border-y border-white/5 bg-white/[0.02] py-6 backdrop-blur-sm">
             <ul className="mx-auto flex max-w-5xl flex-wrap items-center justify-center gap-x-10 gap-y-3 px-4 text-sm font-semibold text-zinc-400">

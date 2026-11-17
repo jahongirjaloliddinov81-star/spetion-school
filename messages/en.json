@@ -1874,5 +1874,24 @@
       "achievement": "Badges already given to students must be removed first.",
       "bell": "If lessons in the timetable use this period, it cannot be deleted."
     }
+  },
+  "install": {
+    "button": "Download the app",
+    "short": "App",
+    "sub": "For phone and computer · free",
+    "title": "Install the Spetion app",
+    "intro": "Open the portal on your phone or computer as its own app, with one tap.",
+    "ios1": "Tap the Share button at the bottom of Safari.",
+    "ios2": "Choose “Add to Home Screen”.",
+    "ios3": "Tap “Add” — the Spetion icon appears on your home screen.",
+    "android1": "Open the ⋮ menu in the top-right corner of the browser.",
+    "android2": "Choose “Install app” or “Add to Home screen”.",
+    "android3": "Tap “Install” — Spetion appears with your other apps.",
+    "desktop1": "Click the install icon at the right of the address bar.",
+    "desktop2": "Or choose “Install Spetion” from the browser menu.",
+    "desktop3": "Click “Install” — Spetion opens in its own window.",
+    "inApp": "If this page is open inside Telegram or Instagram, open it in Chrome or Safari first. Installing is free and safe: personal data is not stored on the device.",
+    "ok": "Got it",
+    "close": "Close"
   }
 }

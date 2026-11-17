@@ -1874,5 +1874,24 @@
       "achievement": "Avval o‘quvchilarga berilgan nishonlarni olib tashlash kerak.",
       "bell": "Agar dars jadvalida bu dars soati ishlatilsa, uni o‘chirib bo‘lmaydi."
     }
+  },
+  "install": {
+    "button": "Ilovani yuklab olish",
+    "short": "Ilova",
+    "sub": "Telefon va kompyuter uchun · bepul",
+    "title": "Spetion ilovasini o‘rnating",
+    "intro": "Portal telefoningiz yoki kompyuteringizda alohida ilova sifatida, bir bosishda ochiladi.",
+    "ios1": "Safari’ning pastki qismidagi «Ulashish» tugmasini bosing.",
+    "ios2": "«Ekranga qo‘shish» (Add to Home Screen) bandini tanlang.",
+    "ios3": "«Qo‘shish»ni bosing — Spetion belgisi ekranda paydo bo‘ladi.",
+    "android1": "Brauzerning yuqori o‘ng burchagidagi ⋮ menyusini oching.",
+    "android2": "«Ilovani o‘rnatish» yoki «Bosh ekranga qo‘shish»ni tanlang.",
+    "android3": "«O‘rnatish»ni bosing — Spetion ilovalar ro‘yxatida paydo bo‘ladi.",
+    "desktop1": "Manzil satrining o‘ng tomonidagi o‘rnatish belgisini bosing.",
+    "desktop2": "Yoki brauzer menyusidan «Spetion’ni o‘rnatish»ni tanlang.",
+    "desktop3": "«O‘rnatish»ni bosing — Spetion alohida oynada ochiladi.",
+    "inApp": "Sahifa Telegram yoki Instagram ichida ochilgan bo‘lsa, avval uni Chrome yoki Safari’da oching. O‘rnatish bepul va xavfsiz: shaxsiy ma’lumotlar qurilmada saqlanmaydi.",
+    "ok": "Tushunarli",
+    "close": "Yopish"
   }
 }

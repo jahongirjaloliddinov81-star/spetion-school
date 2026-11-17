@@ -10,6 +10,7 @@ import { Avatar } from "@/components/ui";
 import { navFor, type NavItem } from "./nav";
 import { NotificationBell } from "./NotificationBell";
 import { LanguageSwitcher } from "./LanguageSwitcher";
+import { InstallAppButton } from "./InstallApp";
 import { Logo } from "./Logo";
 import { Backdrop } from "./Backdrop";
 import { setSidebarCollapsed, signOut } from "@/app/actions";
@@ -134,6 +135,7 @@ export function Shell({ role, userId, fullName, collapsed: initialCollapsed, unr
             <div className="ml-auto flex items-center gap-1.5 sm:gap-2">
               <QuickSearch items={items} />
               <LanguageSwitcher />
+              <InstallAppButton variant="icon" />
               <NotificationBell userId={userId} initialUnread={unread} />
             </div>
           </div>
