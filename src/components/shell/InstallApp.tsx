@@ -20,7 +20,24 @@ const subscribe = (l: () => void) => { listeners.add(l); return () => { listener
 const getPrompt = () => (typeof window === "undefined" ? null : window.__spetionInstall ?? null);
 const isStandalone = () =>
   typeof window !== "undefined" &&
-  (window.matchMedia("(display-mode: standalone)").matches || (navigator as Navigator & { standalone?: boolean }).standalone === true);
+  (["standalone", "fullscreen", "minimal-ui", "window-controls-overlay"].some((m) => window.matchMedia(`(display-mode: ${m})`).matches) ||
+    (navigator as Navigator & { standalone?: boolean }).standalone === true ||
+    document.referrer.startsWith("android-app://") ||
+    launchedFromIcon());
+
+/* The home-screen icon opens /portal?app=1. Some phones add a plain shortcut that opens in a normal
+   browser tab instead of an app window, so this marker is how we still recognise an app launch. */
+function launchedFromIcon() {
+  try {
+    if (new URLSearchParams(location.search).get("app") === "1") sessionStorage.setItem("spetion_app_session", "1");
+    return sessionStorage.getItem("spetion_app_session") === "1";
+  } catch { return false; }
+}
+
+/* Remembers on this device that the app is installed, so the browser tab stops offering it too. */
+const FLAG = "spetion_app_installed";
+const markInstalled = (v: boolean) => { try { if (v) localStorage.setItem(FLAG, "1"); else localStorage.removeItem(FLAG); } catch {} };
+const knownInstalled = () => { try { return localStorage.getItem(FLAG) === "1"; } catch { return false; } };
 
 /** Inline script for <head>: catches the install event even if it fires before React loads. */
 export const installCaptureScript =
@@ -30,8 +47,11 @@ export const installCaptureScript =
 export function PwaRegister() {
   useEffect(() => {
     const onReady = () => emit();
-    const onInstalled = () => { window.__spetionInstall = null; emit(); toast("done"); };
-    const onPrompt = (e: Event) => { e.preventDefault(); window.__spetionInstall = e as InstallPromptEvent; emit(); };
+    const onInstalled = () => { window.__spetionInstall = null; markInstalled(true); emit(); toast("done"); };
+    // the browser only offers installing when the app is NOT installed, so this also clears an old flag
+    const onPrompt = (e: Event) => { e.preventDefault(); window.__spetionInstall = e as InstallPromptEvent; markInstalled(false); emit(); };
+    if (isStandalone()) markInstalled(true);
+    if (window.__spetionInstall) markInstalled(false);
     addEventListener("spetion:installable", onReady);
     addEventListener("beforeinstallprompt", onPrompt);
     addEventListener("appinstalled", onInstalled);
@@ -63,11 +83,30 @@ function detectPlatform(): Platform {
 export function InstallAppButton({ variant = "icon", className }: { variant?: "icon" | "hero" | "pill"; className?: string }) {
   const t = useTranslations("install");
   const prompt = useSyncExternalStore(subscribe, getPrompt, () => null);
-  const [standalone, setStandalone] = useState(true); // render nothing until we know (avoids a flash in the installed app)
+  const [installed, setInstalled] = useState(true); // render nothing until we know (avoids a flash in the installed app)
   const [help, setHelp] = useState<Platform | null>(null);
 
-  useEffect(() => { setStandalone(isStandalone()); }, []);
-  if (standalone) return null;
+  useEffect(() => {
+    const check = async () => {
+      if (isStandalone()) return setInstalled(true);
+      if (getPrompt()) return setInstalled(false); // installable right now = not installed
+      if (knownInstalled()) return setInstalled(true);
+      // Chrome on Android/desktop can tell us directly whether this web app is installed
+      const nav = navigator as Navigator & { getInstalledRelatedApps?: () => Promise<unknown[]> };
+      if (nav.getInstalledRelatedApps) {
+        const apps = await nav.getInstalledRelatedApps().catch(() => []);
+        if (apps.length) { markInstalled(true); return setInstalled(true); }
+      }
+      setInstalled(false);
+    };
+    check();
+    const mq = window.matchMedia("(display-mode: standalone)");
+    const onMode = () => { void check(); };
+    mq.addEventListener("change", onMode);
+    const unsub = subscribe(onMode);
+    return () => { mq.removeEventListener("change", onMode); unsub(); };
+  }, []);
+  if (installed) return null;
 
   async function install() {
     const p = getPrompt();
