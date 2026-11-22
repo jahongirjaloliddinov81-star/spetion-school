@@ -70,7 +70,7 @@ Run the 96 automated checks: `npm run test:db` (see README).
 
 - React escapes all output; study-note Markdown is rendered **without raw HTML**.
 - All writes go through Server Actions with Zod validation; Next.js Server Actions check the request origin (CSRF protection).
-- Security headers: HSTS, X-Frame-Options DENY, nosniff, strict referrer policy, permissions policy.
+- Security headers: HSTS, frame-ancestors (only this site and the owner's portfolio jahongir-jaloliddinov.vercel.app may embed it), nosniff, strict referrer policy, permissions policy.
 - SQL injection: the app never builds SQL strings; PostgREST parameterises every query; database functions use `search_path = ''`.
 - The contact form uses a honeypot field and a per-visitor limit (a salted hash of the IP — the IP itself is never stored).
 - Rate limits enforced in the database (cannot be bypassed through the API): Help Centre 10/hour, messages 60/10 min, lost & found 10/hour, error reports 30/10 min.
